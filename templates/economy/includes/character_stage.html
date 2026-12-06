@@ -5,12 +5,19 @@
   {% elif shown.backdrop %}
     <span class="character-piece character-piece-backdrop">◇</span>
   {% endif %}
-  <div class="character-figure">
+  <div class="character-figure{% if shown.head.grant.unlock.visual_key == 'star-hat' %} character-figure-star-hat{% endif %}">
     {% if shown.cape %}<span class="character-piece character-cape" data-visual="{{ shown.cape.grant.unlock.visual_key }}">{% include "economy/includes/character_visual.html" with item=shown.cape only %}</span>{% endif %}
-    <span class="character-face"></span>
-    <span class="character-torso{% if shown.body.visual %} has-character-tunic{% endif %}">{% if shown.body %}{% include "economy/includes/character_visual.html" with item=shown.body only %}{% elif character_style %}{{ character_style.0 }}{% endif %}</span>
-    <span class="character-boots"></span>
-    {% if shown.head %}<span class="character-piece character-piece-hat">{% include "economy/includes/character_visual.html" with item=shown.head only %}</span>{% endif %}
+    {% with appearance=child.character_appearance %}
+    {% if appearance == 'moss' %}{% static 'character/kawaii-v1/explorer-moss.webp' as explorer %}{% elif appearance == 'ocean' %}{% static 'character/kawaii-v1/explorer-ocean.webp' as explorer %}{% else %}{% static 'character/kawaii-v1/explorer.webp' as explorer %}{% endif %}
+    <img class="character-base" alt="" src="{{ explorer }}">
+    {% if shown.main_hand.visual %}<img class="character-base character-grip" alt="" src="{{ explorer }}">{% endif %}
+    {% endwith %}
+    {% if shown.body %}<span class="character-piece character-tunic">{% include "economy/includes/character_visual.html" with item=shown.body only %}</span>{% endif %}
+    {% if shown.head.grant.unlock.visual_key == 'star-hat' %}
+      <img class="character-hatted-head" alt="" src="{% static 'character/kawaii-v1/explorer-star-hat.webp' %}">
+    {% elif shown.head %}
+      <span class="character-piece character-piece-hat">{% include "economy/includes/character_visual.html" with item=shown.head only %}</span>
+    {% endif %}
     {% if shown.accessory %}<span class="character-piece character-piece-accessory">{% include "economy/includes/character_visual.html" with item=shown.accessory only %}</span>{% endif %}
     {% if shown.main_hand %}<span class="character-piece character-piece-main-hand">{% include "economy/includes/character_visual.html" with item=shown.main_hand only %}</span>{% endif %}
     {% if shown.off_hand %}<span class="character-piece character-piece-off-hand">{% include "economy/includes/character_visual.html" with item=shown.off_hand only %}</span>{% endif %}
@@ -18,4 +25,5 @@
   {% if shown.decoration %}<span class="character-piece character-piece-decoration">{% include "economy/includes/character_visual.html" with item=shown.decoration only %}</span>{% endif %}
   {% if shown.pet %}<span class="character-piece character-piece-pet">{% include "economy/includes/character_visual.html" with item=shown.pet only %}</span>{% endif %}
 </div>
+{% if character_style %}<p class="character-class-emblem"><span aria-hidden="true">{{ character_style.0 }}</span> {{ child.get_character_class_display }}</p>{% endif %}
 {% if equipment_title %}<p class="character-active-title">{{ equipment_title.grant.unlock }}</p>{% endif %}

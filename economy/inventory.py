@@ -16,6 +16,7 @@ ITEM_VISUALS = frozenset({
     "camp-lantern",
     "starlit-theme",
     "fox-companion",
+    "trail-brooch",
 })
 
 
@@ -27,8 +28,9 @@ def item_slot(unlock):
 
 
 def item_visual(unlock):
-    if unlock.visual_key in ITEM_VISUALS:
-        return f"character/cosmetics/{unlock.visual_key}.webp"
+    key = "trail-brooch" if unlock.code == "trail-brooch" else unlock.visual_key
+    if key in ITEM_VISUALS:
+        return f"character/kawaii-v1/{key}.webp"
     return ""
 
 

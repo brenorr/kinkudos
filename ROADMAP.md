@@ -461,8 +461,10 @@ A tela **Meu personagem** usa as concessões por nível e por compra.
 As regras de conquistas entram na Fase 11 e as interações dos mascotes
 na Fase 10. [Plano técnico e entrega](docs/INVENTORY_PLAN.md)
 
-- [ ] Revisar o visual provisório do personagem e dos cosméticos antes
+- [x] Revisar o visual provisório do personagem e dos cosméticos antes
   de iniciar a [Fase 10 — Mascotes virtuais](#fase-10--mascotes-virtuais).
+  A [direção visual kawaii](docs/CHARACTER_ART_DIRECTION.md) foi
+  aprovada na prancha piloto e aplicada ao personagem e à coleção.
 - [x] Editor de personagem.
 - [x] Seleção de classe.
 - [x] Seleção de aparência.

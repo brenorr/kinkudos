@@ -73,6 +73,7 @@ class CharacterInventoryTests(TestCase):
         self.assertContains(page, "No items equipped.")
         signature = self.second_device.get(reverse("child_state")).json()["signature"]
         preview = self.client.get(self.equipment_url("preview", self.cape))
+        self.assertContains(preview, static("character/kawaii-v1/explorer.webp"))
         cape_image = static(item_visual(self.cape.unlock))
         self.assertContains(preview, f'data-visual="adventurer-cape"><img src="{cape_image}"')
         self.assertFalse(EquippedCosmetic.objects.exists())
@@ -166,6 +167,17 @@ class CharacterInventoryTests(TestCase):
         self.profile.unlock_grants.all().delete()
         self.assertContains(self.client.get(reverse("child_character")), "Your collection is empty.")
 
+    def test_star_hat_uses_the_fitted_head_only_when_shown(self):
+        hat = LevelUnlock.objects.get(code="star-hat")
+        grant = self.profile.unlock_grants.create(unlock=hat)
+        fitted = "character/kawaii-v1/explorer-star-hat.webp"
+        self.assertIsNotNone(finders.find(fitted))
+        page = reverse("child_character")
+        self.assertNotContains(self.client.get(page), static(fitted))
+        self.assertContains(self.client.get(self.equipment_url("preview", grant)), static(fitted))
+        self.client.post(self.equipment_url("equip", grant))
+        self.assertContains(self.client.get(page), static(fitted))
+
     def test_catalog_cosmetics_have_packaged_artwork(self):
         cosmetics = LevelUnlock.objects.filter(kind="cosmetic").exclude(visual_key="")
         self.assertEqual(cosmetics.count(), 11)
@@ -173,3 +185,6 @@ class CharacterInventoryTests(TestCase):
             with self.subTest(cosmetic=cosmetic.code):
                 self.assertTrue(item_visual(cosmetic))
                 self.assertIsNotNone(finders.find(item_visual(cosmetic)))
+        brooch = LevelUnlock.objects.get(code="trail-brooch")
+        compass = LevelUnlock.objects.get(code="compass-charm")
+        self.assertNotEqual(item_visual(brooch), item_visual(compass))

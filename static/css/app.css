@@ -2164,7 +2164,8 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 236px;
+  height: clamp(230px, 39vw, 310px);
+  padding-block: clamp(37px, 6vw, 49px) 22px;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -2186,56 +2187,41 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   object-fit: cover;
   object-position: right center;
 }
+.character-class-emblem { font-size: 1.35rem; }
 .character-figure {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-rows: 58px 66px 18px;
-  justify-items: center;
-  width: 112px;
-  margin-top: 17px;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 0.514;
+  margin-inline: auto;
 }
-.character-face {
-  width: 59px;
-  border: 5px solid var(--character-color);
-  border-radius: 48%;
-  background:
-    radial-gradient(circle at 33% 52%, #29213c 2px, transparent 3px),
-    radial-gradient(circle at 67% 52%, #29213c 2px, transparent 3px),
-    radial-gradient(ellipse at 50% 72%, #735250 4px, transparent 5px),
-    #ffdfc2;
-}
-.character-torso {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 74px;
-  border-radius: 21px 21px 14px 14px;
-  background: var(--character-color);
-  color: #fff;
-  font-size: 2.2rem;
-}
-.character-torso.has-character-tunic {
-  background: transparent;
-}
-.character-torso img {
+.character-base {
   position: absolute;
-  inset-block-start: -7px;
-  width: 82px;
-  height: 80px;
-  max-width: none;
-  object-fit: contain;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
-.character-boots {
-  width: 52px;
-  border-inline: 17px solid #2c2540;
-  border-radius: 4px;
+.character-grip {
+  z-index: 4;
+  clip-path: polygon(0 54%, 11% 54%, 17% 57%, 9% 62%, 0 61%);
+}
+.character-figure::before {
+  content: "";
+  position: absolute;
+  inset: auto 9% -2% 9%;
+  height: 7%;
+  border-radius: 50%;
+  background: #30233928;
+  z-index: -2;
 }
 .character-piece {
   position: absolute;
   z-index: 2;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
   font-size: 2rem;
   line-height: 1;
@@ -2246,14 +2232,40 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   height: 100%;
   object-fit: contain;
 }
-.character-cape { z-index: -1; top: 43px; width: 139px; height: 107px; }
-.character-piece-hat { top: -44px; width: 84px; height: 64px; }
-.character-piece-main-hand { top: 14px; inset-inline-start: -16px; width: 36px; height: 132px; }
-.character-piece-off-hand { top: 67px; inset-inline-end: -20px; width: 51px; height: 70px; }
-.character-piece-accessory { top: 63px; width: 20px; height: 26px; font-size: 1.2rem; }
+.character-cape { z-index: -1; top: 31%; left: -4%; width: 108%; height: 54%; }
+.character-tunic { top: 32%; left: 12%; width: 76%; height: 39%; }
+.character-piece-hat { top: -11%; left: 2%; width: 96%; height: 32%; }
+.character-figure-star-hat > .character-base:not(.character-grip) {
+  clip-path: polygon(0 34%, 43% 34%, 43% 31%, 61% 31%, 61% 34%, 100% 34%, 100% 100%, 0 100%);
+}
+.character-hatted-head {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 67%;
+  width: 110%;
+  max-width: none;
+  height: 46%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translateX(-50%);
+}
+.character-piece-main-hand { top: 27%; left: -11%; width: 39%; height: 73%; }
+.character-piece-off-hand { top: 48%; right: -18%; width: 36%; height: 26%; }
+.character-piece-accessory { z-index: 3; top: 35%; left: 43%; width: 15%; height: 15%; font-size: 1.2rem; }
 .character-piece-backdrop { top: 13%; inset-inline-end: 13%; }
-.character-piece-decoration { bottom: 12%; inset-inline-start: 7%; width: 37px; height: 54px; }
-.character-piece-pet { bottom: 10%; inset-inline-end: 6%; width: 67px; height: 69px; }
+.character-piece-decoration {
+  bottom: 22px;
+  right: calc(50% + clamp(62px, 13vw, 102px));
+  width: clamp(26px, 12%, 58px);
+  height: 21%;
+}
+.character-piece-pet {
+  bottom: 22px;
+  left: calc(50% + clamp(61px, 13vw, 99px));
+  width: clamp(28px, 20%, 96px);
+  height: 24%;
+}
 .character-active-title {
   font-size: 1.2rem;
   font-weight: 750;
@@ -2322,8 +2334,8 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   .character-editor { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) {
-  .character-piece-decoration { inset-inline-start: 4%; width: 29px; }
-  .character-piece-pet { bottom: 5%; inset-inline-end: 2%; width: 40px; height: 48px; }
+  .character-piece-decoration { width: 11%; }
+  .character-piece-pet { width: 17%; }
 }
 
 .guardian-workspace {
