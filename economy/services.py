@@ -186,7 +186,10 @@ def credit_occurrence(*, child, occurrence_key, xp, coins, description, actor=No
     credit = OccurrenceCredit.objects.create(
         child=child, occurrence_key=occurrence_key, xp=xp, coin_entry=entry, actor=actor,
     )
+    from .achievements import schedule_reconcile
+
     progression.record_credit_progression(credit, skills)
+    schedule_reconcile(child.pk)
     return credit
 
 

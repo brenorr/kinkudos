@@ -1,0 +1,30 @@
+{% extends "economy/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Review achievement" %} · {{ project_name }}{% endblock %}
+{% block content %}
+<div class="guardian-workspace">
+  <nav class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'parent_achievements' %}">{% translate "Achievements" %}</a>
+  </nav>
+  <h1>{{ claim.achievement.display_title }}</h1>
+  <section class="panel">
+    <p><strong>{{ claim.child.name }}</strong> · {{ claim.get_status_display }}</p>
+    {% if claim.achievement.display_description %}<p>{{ claim.achievement.display_description }}</p>{% endif %}
+    <p>{{ claim.note }}</p>
+    {% if claim.mission %}
+      <p>{% translate "Completed mission" %} · {{ claim.mission.title }}</p>
+      {% if claim.mission.cooperative_participants %}<p>{% translate "Participants" %} · {{ claim.mission.cooperative_participants }}</p>{% endif %}
+    {% endif %}
+    {% if claim.chapter %}<p>{% translate "Completed chapter" %} · {{ claim.chapter.chapter.display_title }}</p>{% endif %}
+    {% if claim.story %}<p>{% translate "Finished RPG session" %} · {{ claim.story.title }}</p>{% endif %}
+    {% if claim.feedback %}<p>{{ claim.feedback }}</p>{% endif %}
+    {% if claim.status == "pending" %}
+      <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="button button-primary" type="submit">{% translate "Save decision" %}</button>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

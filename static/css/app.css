@@ -2484,6 +2484,7 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
 }
 .pet-portrait img { width: min(100%, 150px); }
 .pet-equipment-form { margin-top: 12px; }
+.achievement-celebration { display: inline-block; }
 @media (prefers-reduced-motion: no-preference) {
   .pet-celebration { animation: pet-celebration 550ms ease-out; }
   @keyframes pet-celebration {

@@ -175,6 +175,12 @@ msgstr "Tipo de conta"
 msgid "Accounts"
 msgstr "Contas"
 
+msgid "Achievement"
+msgstr "Conquista"
+
+msgid "Achievements"
+msgstr "Conquistas"
+
 msgid "Acquired in the virtual shop"
 msgstr "Adquirido na loja virtual"
 
@@ -190,8 +196,14 @@ msgstr "Ativo"
 msgid "Active guests"
 msgstr "Convidados ativos"
 
+msgid "Activities needed"
+msgstr "Quantidade necessária"
+
 msgid "Activities together"
 msgstr "Atividades em conjunto"
+
+msgid "Activity"
+msgstr "Atividade"
 
 msgid "Activity Log"
 msgstr "Registro de Atividade"
@@ -337,6 +349,9 @@ msgstr "Endereços IP e redes permitidas"
 msgid "Already owned"
 msgstr "Já adquirido"
 
+msgid "An achievement is awaiting approval"
+msgstr "Uma conquista aguarda aprovação"
+
 msgid "An assigned task was completed"
 msgstr "Uma tarefa atribuída foi concluída"
 
@@ -345,6 +360,9 @@ msgstr "Celular Android"
 
 msgid "Android tablet"
 msgstr "Tablet Android"
+
+msgid "Animal friend"
+msgstr "Amiga dos animais"
 
 msgid "Annual Blockville Gift!"
 msgstr "Presente anual de Blockville!"
@@ -406,6 +424,9 @@ msgstr "Arquivar desbloqueio"
 msgid "Art Studio"
 msgstr "Estúdio Art"
 
+msgid "Ask a guardian to confirm a completed cooperative mission."
+msgstr "Peça a um guardião para confirmar uma missão cooperativa concluída."
+
 msgid "Ask a parent to allow child access on this device or open the private pairing link they created."
 msgstr "Peça a um pai para permitir o acesso dos filhos neste dispositivo ou abra o link de pareamento privado que eles criaram."
 
@@ -414,6 +435,9 @@ msgstr "Pedir ajuda"
 
 msgid "Ask for help again"
 msgstr "Pedir ajuda novamente"
+
+msgid "Ask for recognition"
+msgstr "Pedir reconhecimento"
 
 msgid "Ask to improve"
 msgstr "Pedir para melhorar"
@@ -679,6 +703,9 @@ msgstr "Campanha"
 msgid "Campaign catalog"
 msgstr "Catálogo de campanhas"
 
+msgid "Campaign completed"
+msgstr "Campanha concluída"
+
 msgid "Campaign edition published."
 msgstr "Edição da campanha publicada."
 
@@ -739,6 +766,9 @@ msgstr "Categoria"
 msgid "Category saved."
 msgstr "Categoria salva."
 
+msgid "Celebrate %(medal)s"
+msgstr "Celebrar %(medal)s"
+
 msgid "Celebrate the adventure"
 msgstr "Celebrar a aventura"
 
@@ -784,6 +814,9 @@ msgstr "Abertura do capítulo"
 msgid "Chapters"
 msgstr "Capítulos"
 
+msgid "Chapters with a pet"
+msgstr "Capítulos com um mascote"
+
 msgid "Character appearance saved."
 msgstr "Aparência do personagem salva."
 
@@ -795,6 +828,9 @@ msgstr "Classe do personagem"
 
 msgid "Character class saved."
 msgstr "Classe do personagem salva."
+
+msgid "Character level"
+msgstr "Nível do personagem"
 
 msgid "Character preview"
 msgstr "Prévia do personagem"
@@ -958,6 +994,9 @@ msgstr "Escolha Salvar separadamente antes de adicionar pontos."
 msgid "Choose a class"
 msgstr "Escolha uma classe"
 
+msgid "Choose a completed cooperative mission with participants recorded."
+msgstr "Escolha uma missão cooperativa concluída com participantes registrados."
+
 msgid "Choose a day of the month between 1 and 31."
 msgstr "Escolha um dia do mês entre 1 e 31."
 
@@ -1024,11 +1063,17 @@ msgstr "Escolha um dia de semana para o conjunto semanal."
 msgid "Choose a world"
 msgstr "Escolher um mundo"
 
+msgid "Choose an achievement that requires review."
+msgstr "Escolha uma conquista que precisa de aprovação."
+
 msgid "Choose an active behavior category."
 msgstr "Escolha uma categoria ativa."
 
 msgid "Choose an activity for the chapter."
 msgstr "Escolha uma atividade para o capítulo."
+
+msgid "Choose an edition to add a medal, or enter dates to create one."
+msgstr "Escolha uma edição para adicionar uma medalha ou informe as datas para criar uma edição."
 
 msgid "Choose an emoji or enter one using your device keyboard."
 msgstr "Escolha um emoji ou digite um usando o teclado do dispositivo."
@@ -1066,6 +1111,9 @@ msgstr "Escolha pelo menos um dia da semana."
 msgid "Choose between 1 and 20 child profiles."
 msgstr "Escolha entre 1 e 20 perfis infantis."
 
+msgid "Choose completed evidence for this child."
+msgstr "Escolha uma atividade concluída deste perfil."
+
 msgid "Choose completed tasks"
 msgstr "Escolha as tarefas concluídas"
 
@@ -1095,6 +1143,9 @@ msgstr "Escolha um emoji curto."
 
 msgid "Choose one task to add another occurrence."
 msgstr "Escolha uma tarefa para adicionar outra ocorrência."
+
+msgid "Choose only one source of evidence."
+msgstr "Escolha apenas uma atividade como referência."
 
 msgid "Choose penalties"
 msgstr "Escolha as penalidades"
@@ -1180,6 +1231,9 @@ msgstr "Limites de moedas"
 msgid "Coins"
 msgstr "Moedas"
 
+msgid "Collect five different cosmetics."
+msgstr "Colecione cinco cosméticos diferentes."
+
 msgid "Comment"
 msgstr "Comentário"
 
@@ -1191,6 +1245,9 @@ msgstr "Comum"
 
 msgid "Compass charm"
 msgstr "Pingente de bússola"
+
+msgid "Complete a chapter with your pet."
+msgstr "Conclua um capítulo com seu mascote."
 
 msgid "Complete challenge"
 msgstr "Desafio completo"
@@ -1222,6 +1279,9 @@ msgstr "Complete tarefas, ganhe pontos e escolha sua recompensa."
 msgid "Complete tasks, earn tokens, and choose your reward."
 msgstr "Complete tarefas, ganhe fichas e escolha sua recompensa."
 
+msgid "Complete ten missions."
+msgstr "Conclua dez missões."
+
 msgid "Complete the assigned tasks before buying a surprise card."
 msgstr "Complete as tarefas atribuídas antes de comprar um cartão surpresa."
 
@@ -1240,11 +1300,32 @@ msgstr "Preencha este campo para jogar no modo livre."
 msgid "Complete today's priority missions before midnight."
 msgstr "Complete as missões prioritárias de hoje antes da meia-noite."
 
+msgid "Complete your first adventure chapter."
+msgstr "Conclua seu primeiro capítulo de aventura."
+
+msgid "Complete your first mission."
+msgstr "Conclua sua primeira missão."
+
 msgid "Completed"
 msgstr "Concluído"
 
+msgid "Completed campaigns"
+msgstr "Campanhas concluídas"
+
+msgid "Completed chapter"
+msgstr "Capítulo concluído"
+
+msgid "Completed chapters"
+msgstr "Capítulos concluídos"
+
 msgid "Completed goal: %(title)s"
 msgstr "Meta concluída: %(title)s"
+
+msgid "Completed mission"
+msgstr "Missão concluída"
+
+msgid "Completed missions"
+msgstr "Missões concluídas"
 
 msgid "Completed task"
 msgstr "Tarefa concluída"
@@ -1303,6 +1384,9 @@ msgstr "Cooperação"
 msgid "Cooperative"
 msgstr "Cooperativa"
 
+msgid "Cooperative achievement"
+msgstr "Conquista cooperativa"
+
 msgid "Cooperative mission"
 msgstr "Missão cooperativa"
 
@@ -1329,6 +1413,9 @@ msgstr "Oferta de cosmético salva."
 
 msgid "Cosmetic purchase"
 msgstr "Compra de cosmético"
+
+msgid "Cosmetics in the collection"
+msgstr "Cosméticos na coleção"
 
 msgid "Cost"
 msgstr "Custo"
@@ -1582,6 +1669,9 @@ msgstr "Descreva o problema ou sugestão com um pouco mais de detalhes."
 msgid "Describe what happened. Emotions and involuntary difficulties are not grounds for a penalty."
 msgstr "Descreva o que aconteceu. Emoções e dificuldades involuntárias não são motivo de penalidade."
 
+msgid "Describe what the child can add or clarify."
+msgstr "Descreva o que a criança pode acrescentar ou esclarecer."
+
 msgid "Description"
 msgstr "Descrição"
 
@@ -1647,6 +1737,9 @@ msgstr "Cada criança recebe tantos pontos uma vez por ano em seu aniversário. 
 
 msgid "Earned on an adventure"
 msgstr "Ganho em uma aventura"
+
+msgid "Earned with a medal"
+msgstr "Recebido com uma medalha"
 
 msgid "Edit"
 msgstr "Editar"
@@ -1750,11 +1843,17 @@ msgstr "Encerrar prévia"
 msgid "End session"
 msgstr "Encerrar sessão"
 
+msgid "Ends on"
+msgstr "Data de término"
+
 msgid "English"
 msgstr "Inglês"
 
 msgid "Enter a device name."
 msgstr "Indique o nome de um dispositivo."
+
+msgid "Enter a name and dates for the new edition."
+msgstr "Informe um nome e as datas para a nova edição."
 
 msgid "Enter a name for this saved set."
 msgstr "Digite um nome para este conjunto salvo."
@@ -1855,6 +1954,15 @@ msgstr "Equipado"
 msgid "Estimated cost in cents"
 msgstr "Custo estimado em centavos"
 
+msgid "Event in progress"
+msgstr "Evento em andamento"
+
+msgid "Event medal published."
+msgstr "Medalha do evento publicada."
+
+msgid "Event name"
+msgstr "Nome do evento"
+
 msgid "Every day"
 msgstr "Todos os dias"
 
@@ -1869,6 +1977,9 @@ msgstr "Galeões de troca"
 
 msgid "Existing accounts"
 msgstr "Contas existentes"
+
+msgid "Existing edition"
+msgstr "Edição existente"
 
 msgid "Existing mission"
 msgstr "Missão existente"
@@ -1900,6 +2011,9 @@ msgstr "Família"
 msgid "Family accounts and application settings"
 msgstr "Contas da família e configurações do aplicativo"
 
+msgid "Family adventure"
+msgstr "Aventura em família"
+
 msgid "Family created."
 msgstr "Família criada."
 
@@ -1929,6 +2043,9 @@ msgstr "Alimente o panda"
 
 msgid "Feedback"
 msgstr "Feedback"
+
+msgid "Feedback for the child"
+msgstr "Comentário para a criança"
 
 msgid "Feedback is saved in KinKudos, but email notifications are not configured."
 msgstr "O feedback é salvo em KinKudos, mas as notificações de e-mail não são configuradas."
@@ -1966,6 +2083,9 @@ msgstr "Procurar uma tarefa"
 msgid "Finds clues in nature and cares for living things."
 msgstr "Encontra pistas na natureza e cuida dos seres vivos."
 
+msgid "Finish an adventure campaign."
+msgstr "Conclua uma campanha de aventura."
+
 msgid "Finish every project before the studio closes at midnight."
 msgstr "Termine todos os projetos antes que o estúdio feche à meia-noite."
 
@@ -1996,6 +2116,15 @@ msgstr "Termine a lista de hoje antes que a magia desapareça à noite."
 msgid "Finish your open surprise card before buying another."
 msgstr "Termine de revelar o cartão surpresa aberto antes de comprar outro."
 
+msgid "Finished RPG session"
+msgstr "Sessão de RPG encerrada"
+
+msgid "First adventure"
+msgstr "Primeira aventura"
+
+msgid "First mission"
+msgstr "Primeira missão"
+
 msgid "Fix and resubmit"
 msgstr "Corrigir e reenviar"
 
@@ -2004,6 +2133,9 @@ msgstr "Temporizador de foco"
 
 msgid "Focus timer (minutes)"
 msgstr "Temporizador de foco (minutos)"
+
+msgid "For a cooperative medal, choose a completed mission with its participants recorded."
+msgstr "Para uma medalha cooperativa, escolha uma missão concluída com participantes registrados."
 
 msgid "For example, kitchen tablet"
 msgstr "Por exemplo, tablet de cozinha"
@@ -2139,6 +2271,9 @@ msgstr "Pelagem dourada"
 
 msgid "Got it"
 msgstr "Entendido."
+
+msgid "Great discovery"
+msgstr "Grande descoberta"
 
 msgid "Greet the fox"
 msgstr "Cumprimentar"
@@ -2353,6 +2488,9 @@ msgstr "Crédito de ocorrência inválido."
 msgid "Inventory"
 msgstr "Inventário"
 
+msgid "Inventory master"
+msgstr "Mestre do inventário"
+
 msgid "Invite link:"
 msgstr "Ligação para convites:"
 
@@ -2524,6 +2662,18 @@ msgstr "Marcar como entregue"
 msgid "Mark repair complete"
 msgstr "Marcar reparação como concluída"
 
+msgid "Medal description"
+msgstr "Descrição da medalha"
+
+msgid "Medal earned"
+msgstr "Medalha recebida"
+
+msgid "Medal name"
+msgstr "Nome da medalha"
+
+msgid "Medals in progress"
+msgstr "Medalhas em andamento"
+
 msgid "Meet your pet"
 msgstr "Conhecer meu mascote"
 
@@ -2625,6 +2775,9 @@ msgstr "Meu cantinho aconchegante"
 
 msgid "My magic"
 msgstr "Minha magia"
+
+msgid "My medals"
+msgstr "Minhas medalhas"
 
 msgid "My panda face"
 msgstr "Meu rosto de panda"
@@ -2740,6 +2893,9 @@ msgstr "Novo episódio"
 msgid "New every day"
 msgstr "Novo todos os dias"
 
+msgid "New explorer"
+msgstr "Explorador iniciante"
+
 msgid "New lock"
 msgstr "Novo bloqueio"
 
@@ -2829,6 +2985,9 @@ msgstr "Não há pedidos pendentes."
 
 msgid "No points were taken away."
 msgstr "Você não perdeu pontos."
+
+msgid "No recognition requests yet."
+msgstr "Ainda não há pedidos de reconhecimento."
 
 msgid "No separate fixes in this release."
 msgstr "Sem correções separadas nesta versão."
@@ -2935,6 +3094,9 @@ msgstr "Uma ou mais tarefas selecionadas não estão mais disponíveis hoje."
 msgid "One-time recovery code (save it in your password manager):"
 msgstr "Código de recuperação de uma vez (salve-o em seu gerenciador de senha):"
 
+msgid "Only a guardian with a full account can review achievements."
+msgstr "Apenas guardiões com conta completa podem avaliar conquistas."
+
 msgid "Only a parent administrator can change backup settings."
 msgstr "Apenas um responsável com permissão de administrador pode alterar as configurações de backup."
 
@@ -3022,11 +3184,17 @@ msgstr "Abertura do modo livre"
 msgid "Optional IP restrictions add another layer on top of device pairing and sign-in limits."
 msgstr "Restrições IP opcionais adicionam outra camada em cima do pareamento do dispositivo e limites de entrada."
 
+msgid "Optional cosmetic reward"
+msgstr "Cosmético opcional como recompensa"
+
 msgid "Optional for providers that do not require a region."
 msgstr "Opcional para fornecedores que não necessitam de uma região."
 
 msgid "Optional photo"
 msgstr "Foto opcional"
+
+msgid "Optional praise for the guardian wall"
+msgstr "Elogio opcional para o mural"
 
 msgid "Optional — a short note for your parents"
 msgstr "Opcional — uma pequena nota para seus responsáveis"
@@ -3184,6 +3352,9 @@ msgstr "Reiniciar senha por IP"
 msgid "Password reset by account"
 msgstr "Reiniciar senha por conta"
 
+msgid "Past event"
+msgstr "Evento encerrado"
+
 msgid "Pause"
 msgstr "Pausar"
 
@@ -3334,6 +3505,12 @@ msgstr "Pontos a dar"
 msgid "Points were saved for this goal."
 msgstr "Pontos foram salvos para esta meta."
 
+msgid "Practice organization in three credited activities."
+msgstr "Pratique organização em três atividades contabilizadas."
+
+msgid "Practicing organization"
+msgstr "Praticando organização"
+
 msgid "Praise"
 msgstr "Elogio"
 
@@ -3397,6 +3574,12 @@ msgstr "Configuração do projeto"
 msgid "Propose a secret plan"
 msgstr "Propor um plano secreto"
 
+msgid "Propose achievement"
+msgstr "Propor conquista"
+
+msgid "Propose an achievement"
+msgstr "Propor uma conquista"
+
 msgid "Proposed by"
 msgstr "Proposta por"
 
@@ -3411,6 +3594,9 @@ msgstr "Fornecedor"
 
 msgid "Publish edition"
 msgstr "Publicar edição"
+
+msgid "Publish event medal"
+msgstr "Publicar medalha do evento"
 
 msgid "Publish passage"
 msgstr "Publicar trecho"
@@ -3438,6 +3624,9 @@ msgstr "Raro"
 
 msgid "Rarity: %(rarity)s"
 msgstr "Raridade: %(rarity)s"
+
+msgid "Reach character level 3."
+msgstr "Alcance o nível 3 do personagem."
 
 msgid "Reached goal"
 msgstr "Meta alcançada"
@@ -3477,6 +3666,9 @@ msgstr "Resgates reais recentes"
 
 msgid "Recipient"
 msgstr "Destinatário"
+
+msgid "Recognition requests"
+msgstr "Pedidos de reconhecimento"
 
 msgid "Recognize effort, a strategy, cooperation, or asking for help."
 msgstr "Reconheça o esforço, uma estratégia, a cooperação ou um pedido de ajuda."
@@ -3549,6 +3741,9 @@ msgstr "Atualize o painel antes de adicionar outra ocorrência."
 
 msgid "Reload the dashboard before recording a new episode."
 msgstr "Atualize o painel antes de registrar outro episódio."
+
+msgid "Reload the page to propose another achievement."
+msgstr "Recarregue a página para propor outra conquista."
 
 msgid "Reload the shop before making a purchase."
 msgstr "Atualize a loja antes de comprar."
@@ -3760,6 +3955,9 @@ msgstr "Estornado por"
 msgid "Review"
 msgstr "Revisar"
 
+msgid "Review achievement"
+msgstr "Avaliar conquista"
+
 msgid "Review feedback submitted by family members."
 msgstr "Rever comentários apresentados por familiares."
 
@@ -3897,6 +4095,9 @@ msgstr "Salvar código"
 
 msgid "Save credit"
 msgstr "Salvar crédito"
+
+msgid "Save decision"
+msgstr "Salvar decisão"
 
 msgid "Save for a dream"
 msgstr "Juntar pontos para um sonho"
@@ -4168,6 +4369,9 @@ msgstr "Sinal recebido! As provas da missão foram entregues ao QG."
 msgid "Silver Mystery Canvas"
 msgstr "Tela Misteriosa de Prata"
 
+msgid "Skill practice"
+msgstr "Prática de habilidades"
+
 msgid "Skills practiced"
 msgstr "Habilidades praticadas"
 
@@ -4191,6 +4395,9 @@ msgstr "Dia do Spawn"
 
 msgid "Special"
 msgstr "Especial"
+
+msgid "Special achievement"
+msgstr "Conquista especial"
 
 msgid "Special mission"
 msgstr "Missão especial"
@@ -4230,6 +4437,9 @@ msgstr "Iniciar sessão"
 
 msgid "Start timer"
 msgstr "Iniciar temporizador"
+
+msgid "Starts on"
+msgstr "Data de início"
 
 msgid "Status"
 msgstr "Status"
@@ -4420,6 +4630,9 @@ msgstr "As tarefas foram atribuídas a %(name)s por hoje."
 msgid "Tasks, penalties and rewards"
 msgstr "Tarefas, penalidades e recompensas"
 
+msgid "Tell a guardian about something you discovered."
+msgstr "Conte a um guardião sobre algo que você descobriu."
+
 msgid "Tell the child what should be improved."
 msgstr "Diga à criança o que deve ser melhorado."
 
@@ -4431,6 +4644,9 @@ msgstr "Bloqueado temporariamente"
 
 msgid "Temporary access for grandparents, relatives, or babysitters. They sign in with a PIN. They do not receive notifications."
 msgstr "Acesso temporário para avós, parentes ou babás. Convidados entram com um PIN e não recebem notificações."
+
+msgid "Ten missions completed"
+msgstr "10 missões concluídas"
 
 msgid "Thank you. Your feedback was sent."
 msgstr "Obrigado. O seu feedback foi enviado."
@@ -4503,6 +4719,9 @@ msgstr "A senha do pai atual está incorreta."
 
 msgid "The curve can be changed while every profile stays at level 1."
 msgstr "A curva pode mudar enquanto todos os perfis permanecem no nível 1."
+
+msgid "The end date must be on or after the start date."
+msgstr "A data de término deve ser igual ou posterior à data de início."
 
 msgid "The end date must not precede the start date."
 msgstr "A data final deve ser igual ou posterior à inicial."
@@ -4696,6 +4915,9 @@ msgstr "Tema"
 msgid "Theme changed."
 msgstr "O tema mudou."
 
+msgid "Themed events"
+msgstr "Eventos temáticos"
+
 msgid "Themes"
 msgstr "Temas"
 
@@ -4824,6 +5046,9 @@ msgstr "É uma surpresa! Revele todos os campos para descobrir o resultado."
 
 msgid "This item has no equipment slot."
 msgstr "Este item não tem um encaixe."
+
+msgid "This medal has already been earned."
+msgstr "Esta medalha já foi recebida."
 
 msgid "This message request has already been used."
 msgstr "Esta solicitação de mensagem já foi usada."
@@ -5110,6 +5335,9 @@ msgstr "Até"
 msgid "Up to 150 characters. Letters, numbers, and @ . + - _ are allowed."
 msgstr "Até 150 caracteres. Cartas, números e @ . + - _ são permitidas."
 
+msgid "Upcoming event"
+msgstr "Próximo evento"
+
 msgid "Upload avatar"
 msgstr "Enviar o avatar"
 
@@ -5284,6 +5512,9 @@ msgstr "O que aconteceu ou o que gostarias?"
 msgid "What should be improved?"
 msgstr "O que deve ser melhorado?"
 
+msgid "What would you like to recognize?"
+msgstr "O que você quer reconhecer?"
+
 msgid "What's fixed?"
 msgstr "O que está arranjado?"
 
@@ -5389,11 +5620,17 @@ msgstr "Você ainda não tem moedas suficientes para este cosmético."
 msgid "You do not have enough points for this reward."
 msgstr "Não tem pontos suficientes para esta recompensa."
 
+msgid "You earned the medal %(medal)s!"
+msgstr "Você recebeu a medalha %(medal)s!"
+
 msgid "You have already used all %(limit)s surprise cards this week."
 msgstr "Você já usou todos os %(limit)s cartões surpresa esta semana."
 
 msgid "You have not bought a surprise card this week. It costs %(cost)s. Your points may go up, stay the same, or go down."
 msgstr "Você ainda não comprou um cartão surpresa nesta semana. Ele custa %(cost)s. Você pode ganhar pontos, perder pontos ou ficar com o mesmo saldo."
+
+msgid "You haven't received any medals yet."
+msgstr "Você ainda não recebeu medalhas."
 
 msgid "You may add a comment that the child will see."
 msgstr "Você pode adicionar um comentário que a criança verá."
@@ -5410,8 +5647,14 @@ msgstr "Recebeste %(amount)s nseu aniversário."
 msgid "You received a gift!"
 msgstr "Você recebeu um presente!"
 
+msgid "You've earned all the automatic medals."
+msgstr "Você já recebeu todas as medalhas automáticas."
+
 msgid "Your account password"
 msgstr "Senha da sua conta"
+
+msgid "Your achievement was reviewed"
+msgstr "Seu pedido de conquista foi avaliado"
 
 msgid "Your artwork was sent to the review gallery!"
 msgstr "A sua obra de arte foi enviada para a galeria de críticas!"

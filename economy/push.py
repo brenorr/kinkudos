@@ -378,3 +378,35 @@ def notify_lottery_reminder(child):
         },
         _child_subscriptions(child),
     )
+
+
+@in_family_language
+def notify_achievement_claim(claim_id, revision):
+    from .models import AchievementClaim, RequestStatus
+
+    claim = AchievementClaim.objects.filter(
+        pk=claim_id, revision=revision, status=RequestStatus.PENDING, child__is_active=True,
+    ).select_related("child", "achievement").first()
+    if claim:
+        _send({
+            "title": _("An achievement is awaiting approval"),
+            "body": f"{claim.child.name}: {claim.achievement.display_title}",
+            "url": reverse("parent_achievement_decision", args=[claim.pk]),
+            "tag": f"achievement-claim-{claim.pk}",
+        }, _parent_subscriptions())
+
+
+@in_family_language
+def notify_achievement_decision(claim_id, revision):
+    from .models import AchievementClaim, RequestStatus
+
+    claim = AchievementClaim.objects.filter(
+        pk=claim_id, revision=revision, child__is_active=True,
+    ).exclude(status=RequestStatus.PENDING).select_related("child", "achievement").first()
+    if claim:
+        _send({
+            "title": _("Your achievement was reviewed"),
+            "body": f"{claim.achievement.display_title}: {claim.get_status_display()}",
+            "url": reverse("child_achievements"),
+            "tag": f"achievement-decision-{claim.pk}",
+        }, _child_subscriptions(claim.child))

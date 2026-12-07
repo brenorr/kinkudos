@@ -48,8 +48,12 @@ def story_companion(story):
 def adopt_fox(child):
     child = ChildProfile.objects.select_for_update().get(pk=child.pk, is_active=True)
     unlock = LevelUnlock.objects.get(code=FOX_CODE)
-    grant, _created = UnlockGrant.objects.get_or_create(child=child, unlock=unlock)
+    from economy.achievements import schedule_reconcile
+
+    grant, created = UnlockGrant.objects.get_or_create(child=child, unlock=unlock)
     pet, _created = CompanionPet.objects.get_or_create(grant=grant)
+    if created:
+        schedule_reconcile(child.pk)
     return pet
 
 

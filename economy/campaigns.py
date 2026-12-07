@@ -92,6 +92,7 @@ def reconcile(run_id):
 
 
 def _advance(run):
+    from economy.achievements import schedule_reconcile
     from economy.pets import record_chapter_completion
 
     if run.status == CampaignRunStatus.ACTIVE:
@@ -107,15 +108,18 @@ def _advance(run):
                 for requirement in requirements
             ):
                 return run
-            completion, _created = ChapterCompletion.objects.get_or_create(run=run, chapter=chapter)
+            completion, created = ChapterCompletion.objects.get_or_create(run=run, chapter=chapter)
             record_chapter_completion(completion)
             if chapter.reward_id:
                 UnlockGrant.objects.get_or_create(
                     child=run.child, unlock=chapter.reward, defaults={"campaign_completion": completion},
                 )
+            if created:
+                schedule_reconcile(run.child_id)
         run.status = CampaignRunStatus.FINISHED
         run.finished_at = timezone.now()
         run.save(update_fields=["status", "finished_at"])
+        schedule_reconcile(run.child_id)
     return run
 
 

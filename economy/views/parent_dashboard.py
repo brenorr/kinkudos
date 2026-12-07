@@ -43,6 +43,7 @@ from economy.lottery import (
     lottery_state,
 )
 from economy.models import (
+    AchievementClaim,
     AssignedTask,
     AssignedTaskStatus,
     BackupAuditEvent,
@@ -80,7 +81,7 @@ from economy.services import (
 from economy.views.caregiver import caregiver_settings_context
 
 
-def _pending_request_items(goals_by_child, *, child_ids=None):
+def _pending_request_items(goals_by_child, *, child_ids=None, include_achievements=True):
     pending_requests = []
     child_filter = {"child_id__in": child_ids} if child_ids is not None else {}
     pending_claims = list(
@@ -190,6 +191,14 @@ def _pending_request_items(goals_by_child, *, child_ids=None):
                 "submitted_at": change.requested_at,
             }
         )
+    if include_achievements:
+        claims = AchievementClaim.objects.filter(
+            status=RequestStatus.PENDING, child__is_active=True, **child_filter,
+        ).select_related("child", "achievement")
+        pending_requests.extend({
+            "kind": "achievement", "child": claim.child,
+            "achievement_claim": claim, "submitted_at": claim.submitted_at,
+        } for claim in claims)
     pending_requests.sort(
         key=lambda item: (item["submitted_at"], item["kind"]),
     )
@@ -262,6 +271,9 @@ def _pending_request_revision(pending_requests):
                     goal.target_amount,
                 ]
             )
+        elif item["kind"] == "achievement":
+            claim = item["achievement_claim"]
+            state.append([*common, claim.pk, claim.revision, claim.achievement.display_title])
         else:
             change = item["change"]
             state.append(
@@ -300,7 +312,9 @@ def _parent_pending_state_data(request=None):
     goals_by_child = {child.pk: [] for child in children}
     for goal in goals:
         goals_by_child.setdefault(goal.child_id, []).append(goal)
-    pending_requests = _pending_request_items(goals_by_child, child_ids=child_ids)
+    pending_requests = _pending_request_items(
+        goals_by_child, child_ids=child_ids, include_achievements=getattr(request, "caregiver", None) is None,
+    )
     return pending_requests, _pending_request_revision(pending_requests)
 
 def _pending_requests_fragment(request, pending_requests, pending_revision):
@@ -745,7 +759,9 @@ def parent_dashboard(request):
         "scratch": _("Surprise cards"),
         "adjustments": _("Point adjustments"),
     }.get(history_activity, "")
-    pending_requests = _pending_request_items(goals_by_child, child_ids=child_ids)
+    pending_requests = _pending_request_items(
+        goals_by_child, child_ids=child_ids, include_achievements=not is_caregiver,
+    )
     pending_revision = _pending_request_revision(pending_requests)
     parent_accounts = list(
         get_user_model()

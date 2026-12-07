@@ -617,15 +617,19 @@ Mascotes iniciais:
 
 **Prioridade: P2**
 
-- [ ] Sistema de medalhas.
-- [ ] Conquistas por quantidade de missões.
-- [ ] Conquistas por habilidades praticadas.
-- [ ] Conquistas por evolução.
-- [ ] Conquistas cooperativas.
-- [ ] Conquistas personalizadas pelos guardiões.
-- [ ] Eventos temáticos.
-- [ ] Celebrações opcionais.
-- [ ] Histórico de conquistas.
+O [plano técnico da Fase 11](docs/ACHIEVEMENTS_PLAN.md) usa
+missões, aventuras e atividades em conjunto para liberar medalhas
+e encaminhar conquistas especiais à fila dos guardiões.
+
+- [x] Sistema de medalhas.
+- [x] Conquistas por quantidade de missões.
+- [x] Conquistas por habilidades praticadas.
+- [x] Conquistas por evolução.
+- [x] Conquistas cooperativas.
+- [x] Conquistas personalizadas pelos guardiões.
+- [x] Eventos temáticos.
+- [x] Celebrações opcionais.
+- [x] Histórico de conquistas.
 
 Exemplos:
 

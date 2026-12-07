@@ -116,6 +116,7 @@ from .views import (
     submit_feedback,
     task_evidence,
 )
+from .views import achievements as achievement_views
 from .views import campaigns as campaign_views
 from .views import guardians as guardian_views
 from .views import pets as pet_views
@@ -231,6 +232,7 @@ urlpatterns = [
     path("child/", child_select, name="child_select"),
     path("child/home/", child_dashboard, name="child_dashboard"),
     path("child/adventures/", campaign_views.child_adventures, name="child_adventures"),
+    path("child/achievements/", achievement_views.child_achievements, name="child_achievements"),
     path("child/pet/", pet_views.child_pet, name="child_pet"),
     path("child/adventures/run/<int:run_id>/chapter/<int:chapter_id>/pet/", pet_views.child_chapter_pet,
          name="child_chapter_pet"),
@@ -326,6 +328,9 @@ urlpatterns = [
          name="parent_campaign_run_action"),
     path("parents/adventures/child/<int:child_id>/run/<int:run_id>/step/<int:requirement_id>/",
          campaign_views.parent_campaign_link, name="parent_campaign_link"),
+    path("parents/achievements/", achievement_views.parent_achievements, name="parent_achievements"),
+    path("parents/achievements/claim/<int:claim_id>/", achievement_views.parent_achievement_decision,
+         name="parent_achievement_decision"),
     path("parents/guardians/", guardian_views.parent_guardians, name="parent_guardians"),
     path("parents/guardians/profile/", guardian_views.parent_guardian_profile, name="parent_guardian_profile"),
     path("parents/guardians/child/<int:child_id>/", guardian_views.parent_guardian_child, name="parent_guardian_child"),

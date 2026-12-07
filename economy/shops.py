@@ -136,4 +136,8 @@ def purchase_cosmetic(*, child, offer, token, confirmed_price):
         child=child, delta=-offer.cost, kind=LedgerKind.COSMETIC_PURCHASE, description=str(item),
         source_id=offer.pk, source_type="virtual_offer", operation_key=key, enforce_limit=True,
     )
-    return UnlockGrant.objects.create(child=child, unlock=item, purchase_entry=entry)
+    from economy.achievements import schedule_reconcile
+
+    grant = UnlockGrant.objects.create(child=child, unlock=item, purchase_entry=entry)
+    schedule_reconcile(child.pk)
+    return grant

@@ -17,7 +17,7 @@
               {% endif %}
             </div>
             <div class="pending-request-copy">
-              <p class="pending-request-meta"><strong>{{ pending_item.child.name }}</strong><span class="pending-request-sep" aria-hidden="true">·</span><span class="eyebrow">{% if pending_item.kind == "task" %}{% translate "Task" %}{% elif pending_item.kind == "reward" %}{% translate "Reward" %}{% elif pending_item.kind == "proposal" %}{{ pending_item.proposal.get_proposal_type_display }}{% elif pending_item.kind == "goal" %}{% translate "Reached goal" %}{% else %}{% translate "Birthday change" %}{% endif %}</span></p>
+              <p class="pending-request-meta"><strong>{{ pending_item.child.name }}</strong><span class="pending-request-sep" aria-hidden="true">·</span><span class="eyebrow">{% if pending_item.kind == "task" %}{% translate "Task" %}{% elif pending_item.kind == "reward" %}{% translate "Reward" %}{% elif pending_item.kind == "proposal" %}{{ pending_item.proposal.get_proposal_type_display }}{% elif pending_item.kind == "goal" %}{% translate "Reached goal" %}{% elif pending_item.kind == "achievement" %}{% translate "Achievement" %}{% else %}{% translate "Birthday change" %}{% endif %}</span></p>
               {% if pending_item.kind == "task" %}
                 <h3>{{ pending_item.claim.task_title }}</h3>
                 <p class="amount positive">+{{ pending_item.claim.reward_snapshot }} {{ pending_item.claim.reward_snapshot|currency_unit:"neutral" }}</p>
@@ -44,6 +44,8 @@
                 <h3>{{ pending_item.completion.goal.title }}</h3>
                 <p class="amount">{{ pending_item.completion.goal.progress_amount }} / {{ pending_item.completion.goal.target_amount }} {% translate "Points" %}</p>
                 <small>{% if pending_item.completion.goal.mode == "saved" %}{% translate "Saved separately" %}{% else %}{% translate "Uses available points" %}{% endif %}</small>
+              {% elif pending_item.kind == "achievement" %}
+                <h3>{{ pending_item.achievement_claim.achievement.display_title }}</h3>
               {% else %}
                 <h3>{% translate "Birthday change" %}</h3>
                 <p class="amount"><del>{{ pending_item.change.previous_birth_date|date:"SHORT_DATE_FORMAT"|default:"–" }}</del> <span aria-hidden="true">→</span> <strong>{{ pending_item.change.requested_birth_date|date:"SHORT_DATE_FORMAT"|default:"–" }}</strong></p>
@@ -69,6 +71,8 @@
               {% elif pending_item.kind == "goal" %}
                 <form method="post" action="{% url 'parent_decide_goal_completion' pending_item.completion.pk 'complete' %}">{% csrf_token %}<button class="decision-icon-button decision-approve" type="submit" aria-label="{% translate "Complete goal" %}" title="{% translate "Complete goal" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-circle-check"></use></svg></button></form>
                 <form method="post" action="{% url 'parent_decide_goal_completion' pending_item.completion.pk 'keep_active' %}">{% csrf_token %}<button class="decision-icon-button decision-reject" type="submit" aria-label="{% translate "Keep active" %}" title="{% translate "Keep active" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-circle-xmark"></use></svg></button></form>
+              {% elif pending_item.kind == "achievement" %}
+                <a class="button button-secondary" href="{% url 'parent_achievement_decision' pending_item.achievement_claim.pk %}">{% translate "Review achievement" %}</a>
               {% else %}
                 <form method="post" action="{% url 'parent_decide_birth_date' pending_item.change.pk 'approve' %}">{% csrf_token %}<button class="decision-icon-button decision-approve" type="submit" aria-label="{% translate "Approve birthday change" %}" title="{% translate "Approve" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-circle-check"></use></svg></button></form>
                 <form method="post" action="{% url 'parent_decide_birth_date' pending_item.change.pk 'reject' %}">{% csrf_token %}<button class="decision-icon-button decision-reject" type="submit" aria-label="{% translate "Reject birthday change" %}" title="{% translate "Reject" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-circle-xmark"></use></svg></button></form>

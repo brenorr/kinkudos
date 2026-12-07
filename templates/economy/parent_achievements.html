@@ -1,0 +1,44 @@
+{% extends "economy/base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Achievements" %} · {{ project_name }}{% endblock %}
+{% block content %}
+<div class="guardian-workspace">
+  <nav class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'parent_dashboard' %}">{% translate "Back to dashboard" %}</a>
+  </nav>
+  <h1>{% translate "Achievements" %}</h1>
+  <div class="guardian-grid">
+    <section class="panel">
+      <h2>{% translate "Themed events" %}</h2>
+      <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ event_form.as_p }}
+        <button class="button button-primary" name="action" value="event">{% translate "Publish event medal" %}</button>
+      </form>
+      {% for event in events %}
+        <h3>{{ event.title }}</h3>
+        <p>{{ event.starts_on|date:"SHORT_DATE_FORMAT" }} – {{ event.ends_on|date:"SHORT_DATE_FORMAT" }}</p>
+        <ul class="guardian-links">
+          {% for medal in event.medals.all %}
+            <li>{{ medal.display_title }} · {{ medal.get_kind_display }} · {{ medal.target }}</li>
+          {% endfor %}
+        </ul>
+      {% endfor %}
+    </section>
+    <section class="panel">
+      <h2>{% translate "Propose an achievement" %}</h2>
+      <form method="post" class="stack-form">
+        {% csrf_token %}
+        {{ personal_form.as_p }}
+        <button class="button button-primary" name="action" value="personal">{% translate "Propose achievement" %}</button>
+      </form>
+      <h2>{% translate "Recognition requests" %}</h2>
+      <ul class="guardian-links">
+        {% for claim in claims %}
+          <li><a href="{% url 'parent_achievement_decision' claim.pk %}">{{ claim.child.name }} · {{ claim.achievement.display_title }}</a> · {{ claim.get_status_display }}</li>
+        {% empty %}<li>{% translate "No recognition requests yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

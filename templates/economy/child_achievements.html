@@ -1,0 +1,80 @@
+{% extends "economy/base.html" %}
+{% load i18n l10n %}
+{% block title %}{% translate "Achievements" %} · {{ project_name }}{% endblock %}
+{% block body_class %}theme-{{ child.theme }} child-area{% endblock %}
+{% block content %}
+<div class="guardian-workspace">
+  <nav class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'child_dashboard' %}">{% translate "Back to dashboard" %}</a>
+    <a class="button button-secondary" href="{% url 'child_adventures' %}">{% translate "Adventure map" %}</a>
+  </nav>
+  <h1>{% translate "Achievements" %}</h1>
+  <div class="guardian-grid">
+    <section class="panel">
+      <h2>{% translate "My medals" %}</h2>
+      {% if celebration %}
+        <p class="notice-block notice-info" id="celebration">
+          <span class="achievement-celebration pet-celebration" aria-hidden="true">{{ celebration.achievement.icon }}</span>
+          {% blocktranslate with medal=celebration.achievement.display_title %}You earned the medal {{ medal }}!{% endblocktranslate %}
+        </p>
+      {% endif %}
+      <ul class="guardian-links">
+        {% for award in awards %}
+          <li>
+            <strong><span aria-hidden="true">{{ award.achievement.icon }}</span> {{ award.achievement.display_title }}</strong>
+            <div>{{ award.granted_at|date:"SHORT_DATE_FORMAT" }}{% if award.achievement.event %} · {{ award.achievement.event.title }}{% endif %}</div>
+            <a href="?celebrate={{ award.pk|unlocalize }}#celebration">{% blocktranslate with medal=award.achievement.display_title %}Celebrate {{ medal }}{% endblocktranslate %}</a>
+          </li>
+        {% empty %}<li>{% translate "You haven't received any medals yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+    <section class="panel">
+      <h2>{% translate "Medals in progress" %}</h2>
+      <ul class="guardian-links">
+        {% for row in progress %}
+          <li><strong>{{ row.medal.display_title }}</strong><div>{{ row.medal.display_description }}</div>
+            <span>{{ row.amount }} / {{ row.medal.target }}</span>
+          </li>
+        {% empty %}<li>{% translate "You've earned all the automatic medals." %}</li>{% endfor %}
+      </ul>
+    </section>
+    {% if events %}
+      <section class="panel">
+        <h2>{% translate "Themed events" %}</h2>
+        {% for edition in events %}
+          {% with event=edition.event %}
+          <h3>{{ event.title }}</h3>
+          <p>{{ event.starts_on|date:"SHORT_DATE_FORMAT" }} – {{ event.ends_on|date:"SHORT_DATE_FORMAT" }} · {% if edition.upcoming %}{% translate "Upcoming event" %}{% elif edition.ended %}{% translate "Past event" %}{% else %}{% translate "Event in progress" %}{% endif %}</p>
+          <ul class="guardian-links">
+            {% for row in edition.medals %}
+              <li><strong>{{ row.medal.display_title }}</strong>
+                <div>{{ row.medal.get_kind_display }} · {{ row.amount }} / {{ row.medal.target }}{% if row.earned %} · {% translate "Medal earned" %}{% endif %}</div>
+              </li>
+            {% endfor %}
+          </ul>
+          {% endwith %}
+        {% endfor %}
+      </section>
+    {% endif %}
+    <section class="panel">
+      <h2>{% translate "Recognition requests" %}</h2>
+      {% if can_submit or form.errors %}
+        <p>{% translate "For a cooperative medal, choose a completed mission with its participants recorded." %}</p>
+        <form method="post" class="stack-form">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="button button-primary" type="submit">{% translate "Ask for recognition" %}</button>
+        </form>
+      {% endif %}
+      <ul class="guardian-links">
+        {% for claim in claims %}
+          <li><strong>{{ claim.achievement.display_title }}</strong> · {{ claim.get_status_display }}
+            <div>{{ claim.note }}</div>
+            {% if claim.feedback %}<div>{{ claim.feedback }}</div>{% endif %}
+          </li>
+        {% empty %}<li>{% translate "No recognition requests yet." %}</li>{% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

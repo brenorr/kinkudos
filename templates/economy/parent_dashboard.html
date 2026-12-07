@@ -164,7 +164,7 @@
   <div class="parent-workspace">
   <section id="parent-home" class="parent-panel parent-home-panel" data-parent-panel="home">
     {% if not is_caregiver %}
-      <p><a class="button button-secondary" href="{% url 'parent_guardians' %}">{% translate "Guardians" %}</a></p>
+      <p><a class="button button-secondary" href="{% url 'parent_guardians' %}">{% translate "Guardians" %}</a> <a class="button button-secondary" href="{% url 'parent_achievements' %}">{% translate "Achievements" %}</a></p>
     {% endif %}
     {% if mission_help %}
       <div class="notice-block notice-info">

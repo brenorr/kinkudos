@@ -1494,6 +1494,9 @@ class UnlockGrant(models.Model):
     campaign_completion = models.ForeignKey(
         "ChapterCompletion", on_delete=models.PROTECT, null=True, blank=True, related_name="grants",
     )
+    achievement_award = models.ForeignKey(
+        "AchievementAward", on_delete=models.PROTECT, null=True, blank=True, related_name="grants",
+    )
     granted_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -1658,6 +1661,95 @@ class ChapterCompanion(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["run", "chapter"], name="unique_pet_per_adventure_chapter"),
         ]
+
+
+class AchievementEvent(models.Model):
+    title = models.CharField(max_length=100)
+    timezone_name = models.CharField(max_length=64, blank=True)
+    starts_on = models.DateField()
+    ends_on = models.DateField()
+
+    class Meta:
+        ordering = ["-starts_on", "-pk"]
+        constraints = [models.CheckConstraint(condition=Q(ends_on__gte=models.F("starts_on")),
+                                              name="achievement_event_valid_dates")]
+
+
+    def __str__(self):
+        return f"{self.title} ({self.starts_on:%Y-%m-%d} – {self.ends_on:%Y-%m-%d})"
+
+
+class AchievementKind(models.TextChoices):
+    MISSIONS = "missions", _("Completed missions")
+    SKILL = "skill", _("Skill practice")
+    LEVEL = "level", _("Character level")
+    CHAPTERS = "chapters", _("Completed chapters")
+    CAMPAIGNS = "campaigns", _("Completed campaigns")
+    PET = "pet", _("Chapters with a pet")
+    COLLECTION = "collection", _("Cosmetics in the collection")
+    COOPERATIVE = "cooperative", _("Cooperative achievement")
+    SPECIAL = "special", _("Special achievement")
+
+
+class Achievement(models.Model):
+    code = models.SlugField(max_length=64)
+    version = models.PositiveIntegerField(default=1)
+    title = models.CharField(max_length=100)
+    icon = models.CharField(max_length=8, default="🏅")
+    description = models.CharField(max_length=240, blank=True)
+    kind = models.CharField(max_length=16, choices=AchievementKind.choices)
+    target = models.PositiveIntegerField(default=1)
+    skill = models.CharField(max_length=32, blank=True, choices=PracticeSkill.choices)
+    event = models.ForeignKey(AchievementEvent, on_delete=models.PROTECT, null=True, blank=True, related_name="medals")
+    child = models.ForeignKey(ChildProfile, on_delete=models.PROTECT, null=True, blank=True)
+    reward = models.ForeignKey(LevelUnlock, on_delete=models.PROTECT, null=True, blank=True)
+    builtin = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["pk"]
+        constraints = [models.UniqueConstraint(fields=["code", "version"], name="unique_achievement_version")]
+
+    @property
+    def display_title(self):
+        return gettext(self.title) if self.builtin else self.title
+
+    @property
+    def display_description(self):
+        return gettext(self.description) if self.builtin else self.description
+
+    @property
+    def needs_review(self):
+        return self.kind in (AchievementKind.COOPERATIVE, AchievementKind.SPECIAL)
+
+
+class AchievementClaim(models.Model):
+    child = models.ForeignKey(ChildProfile, on_delete=models.PROTECT, related_name="achievement_claims")
+    achievement = models.ForeignKey(Achievement, on_delete=models.PROTECT)
+    status = models.CharField(max_length=16, choices=RequestStatus.choices, default=RequestStatus.PENDING)
+    note = models.CharField(max_length=240)
+    feedback = models.CharField(max_length=240, blank=True)
+    mission = models.ForeignKey(MissionOccurrence, on_delete=models.PROTECT, null=True, blank=True)
+    chapter = models.ForeignKey(ChapterCompletion, on_delete=models.PROTECT, null=True, blank=True)
+    story = models.ForeignKey(StorySession, on_delete=models.PROTECT, null=True, blank=True)
+    submitted_at = models.DateTimeField(default=timezone.now)
+    revision = models.PositiveIntegerField(default=1)
+    decided_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True)
+
+    class Meta:
+        ordering = ["-submitted_at", "-pk"]
+        constraints = [models.UniqueConstraint(fields=["child", "achievement"], name="unique_achievement_claim")]
+
+
+class AchievementAward(models.Model):
+    child = models.ForeignKey(ChildProfile, on_delete=models.PROTECT, related_name="achievement_awards")
+    achievement = models.ForeignKey(Achievement, on_delete=models.PROTECT)
+    key = models.CharField(max_length=100)
+    reference = models.JSONField(default=dict)
+    granted_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-granted_at", "-pk"]
+        constraints = [models.UniqueConstraint(fields=["child", "key"], name="unique_medal_per_child")]
 
 
 class EquippedCosmetic(models.Model):
