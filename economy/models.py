@@ -1636,6 +1636,30 @@ class ChapterCompletion(models.Model):
         ]
 
 
+class CompanionPet(models.Model):
+    grant = models.OneToOneField(UnlockGrant, on_delete=models.PROTECT, related_name="pet_profile")
+    species = models.SlugField(max_length=32, default="fox")
+    name = models.CharField(max_length=40, blank=True)
+    gold_coat = models.BooleanField(default=False)
+    wears_scarf = models.BooleanField(default=False)
+
+    @property
+    def display_name(self):
+        return self.name or _("Fox")
+
+
+class ChapterCompanion(models.Model):
+    run = models.ForeignKey(CampaignRun, on_delete=models.PROTECT, related_name="companions")
+    chapter = models.ForeignKey(CampaignChapter, on_delete=models.PROTECT)
+    pet = models.ForeignKey(CompanionPet, on_delete=models.PROTECT, related_name="chapter_visits")
+    completion = models.OneToOneField(ChapterCompletion, on_delete=models.PROTECT, null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["run", "chapter"], name="unique_pet_per_adventure_chapter"),
+        ]
+
+
 class EquippedCosmetic(models.Model):
     child = models.ForeignKey(ChildProfile, on_delete=models.CASCADE, related_name="equipped_cosmetics")
     grant = models.OneToOneField(UnlockGrant, on_delete=models.CASCADE, related_name="equipped_cosmetic")

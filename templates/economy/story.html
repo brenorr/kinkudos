@@ -85,6 +85,7 @@
     <section class="panel guardian-story-character">
       <h2>{{ child.name }}</h2>
       {% include "economy/includes/character_stage.html" %}
+      {% if chapter_companion %}<p>{% translate "Adventure companion" %} · {{ chapter_companion.display_name }}</p>{% endif %}
       {% if shown_items %}
         <ul>{% for label, item in shown_items %}<li>{{ label }} · {{ item.grant.unlock }}</li>{% endfor %}</ul>
       {% endif %}

@@ -1,0 +1,54 @@
+{% extends "economy/base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Pet" %} · {{ project_name }}{% endblock %}
+{% block body_class %}theme-{{ child.theme }} child-area{% endblock %}
+{% block content %}
+<div class="guardian-workspace">
+  <nav class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'child_character' %}">{% translate "My character" %}</a>
+    <a class="button button-secondary" href="{% url 'child_adventures' %}">{% translate "Adventure map" %}</a>
+  </nav>
+  <h1>{% translate "Pet" %}</h1>
+  <div class="guardian-grid">
+    <section class="panel">
+      <h2>{% if pet %}{{ pet.display_name }}{% else %}{% translate "Fox" %}{% endif %}</h2>
+      <div class="pet-portrait">
+        <img{% if celebrate %} class="pet-celebration"{% endif %} src="{% static visual %}" alt="{% translate 'Fox' %}">
+      </div>
+      {% if pet %}
+        <p>{% blocktranslate %}Pet experience {{ xp }}{% endblocktranslate %}</p>
+        {% if equipped %}<p class="status-pill">{% translate "Equipped" %}</p>{% endif %}
+        <form method="post" class="guardian-actions">
+          {% csrf_token %}
+          <button class="button button-secondary" name="action" value="pet">{% translate "Pet the fox" %}</button>
+          <button class="button button-secondary" name="action" value="greet">{% translate "Greet the fox" %}</button>
+          {% if xp %}<button class="button button-secondary" name="action" value="celebrate">{% translate "Celebrate the adventure" %}</button>{% endif %}
+        </form>
+        <form class="pet-equipment-form" method="post" action="{% if equipped %}{% url 'child_unequip_cosmetic' pet.grant_id %}{% else %}{% url 'child_equip_cosmetic' pet.grant_id %}{% endif %}">
+          {% csrf_token %}
+          <input type="hidden" name="from_pet" value="1">
+          <button class="button button-secondary">{% if equipped %}{% translate "Unequip" %}{% else %}{% translate "Equip" %}{% endif %}</button>
+        </form>
+      {% else %}
+        <form method="post">
+          {% csrf_token %}
+          <button class="button button-primary" name="action" value="adopt">{% if already_owns_fox %}{% translate "Adopt my fox" %}{% else %}{% translate "Adopt the fox for free" %}{% endif %}</button>
+        </form>
+      {% endif %}
+    </section>
+    {% if pet %}
+      <section class="panel">
+        <h2>{% translate "Customize your pet" %}</h2>
+        <form method="post" class="stack-form">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+          {{ form.name.as_field_group }}
+          {% if scarf_unlocked %}{{ form.wears_scarf.as_field_group }}{% else %}<p>{% translate "The scarf unlocks after one chapter together." %}</p>{% endif %}
+          {% if gold_unlocked %}{{ form.gold_coat.as_field_group }}{% else %}<p>{% translate "The golden coat unlocks after two chapters together." %}</p>{% endif %}
+          <button class="button button-primary" name="action" value="style">{% translate "Save appearance" %}</button>
+        </form>
+      </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

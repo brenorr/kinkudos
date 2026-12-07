@@ -92,6 +92,8 @@ def reconcile(run_id):
 
 
 def _advance(run):
+    from economy.pets import record_chapter_completion
+
     if run.status == CampaignRunStatus.ACTIVE:
         completed = set(run.completions.values_list("chapter_id", flat=True))
         activities = {
@@ -106,6 +108,7 @@ def _advance(run):
             ):
                 return run
             completion, _created = ChapterCompletion.objects.get_or_create(run=run, chapter=chapter)
+            record_chapter_completion(completion)
             if chapter.reward_id:
                 UnlockGrant.objects.get_or_create(
                     child=run.child, unlock=chapter.reward, defaults={"campaign_completion": completion},

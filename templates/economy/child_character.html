@@ -7,6 +7,7 @@
 <div class="character-page">
   <h1>{% translate "My character" %}</h1>
   <nav class="character-actions character-nav">
+    <a class="button button-secondary" href="{% url 'child_pet' %}">{% translate "Pet" %}</a>
     <a class="button button-secondary" href="{% url 'child_dashboard' %}">← {% translate "Back to dashboard" %}</a>
     <a class="button button-secondary" href="#collection">{% translate "My collection" %} ↓</a>
   </nav>

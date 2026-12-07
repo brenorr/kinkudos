@@ -581,14 +581,18 @@ disponíveis para configurar novos capítulos.
 
 **Prioridade: P2**
 
-- [ ] Adotar mascote.
-- [ ] Escolher nome.
-- [ ] Evolução por experiência.
-- [ ] Desbloquear aparências.
-- [ ] Equipar acessórios.
-- [ ] Animações de celebração.
-- [ ] Participação em aventuras.
-- [ ] Interações simples.
+O [plano técnico e a entrega da Fase 10](docs/PETS_PLAN.md) registram
+a adoção da raposa kawaii, a preservação das compras e equipamentos
+e a evolução junto com os capítulos das aventuras.
+
+- [x] Adotar mascote.
+- [x] Escolher nome.
+- [x] Evolução por experiência.
+- [x] Desbloquear aparências.
+- [x] Equipar acessórios.
+- [x] Animação opcional de celebração com alternativa estática.
+- [x] Participação em aventuras.
+- [x] Interações simples.
 
 Mascotes iniciais:
 

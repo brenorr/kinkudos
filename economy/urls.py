@@ -118,6 +118,7 @@ from .views import (
 )
 from .views import campaigns as campaign_views
 from .views import guardians as guardian_views
+from .views import pets as pet_views
 from .views.character import child_change_equipment, child_character, child_preview_cosmetic
 
 
@@ -230,6 +231,9 @@ urlpatterns = [
     path("child/", child_select, name="child_select"),
     path("child/home/", child_dashboard, name="child_dashboard"),
     path("child/adventures/", campaign_views.child_adventures, name="child_adventures"),
+    path("child/pet/", pet_views.child_pet, name="child_pet"),
+    path("child/adventures/run/<int:run_id>/chapter/<int:chapter_id>/pet/", pet_views.child_chapter_pet,
+         name="child_chapter_pet"),
     path("child/adventures/state/", campaign_views.child_adventure_state, name="child_adventure_state"),
     path("child/adventures/run/<int:run_id>/", campaign_views.child_campaign_run_action, name="child_campaign_run_action"),
     path("child/guardians/", guardian_views.child_guardian_wall, name="child_guardian_wall"),

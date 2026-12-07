@@ -241,8 +241,20 @@ msgstr "Ajuste"
 msgid "Admin login by IP"
 msgstr "Autenticação do administrador por IP"
 
+msgid "Adopt my fox"
+msgstr "Adotar minha raposa"
+
+msgid "Adopt the fox first."
+msgstr "Adote a raposa primeiro."
+
+msgid "Adopt the fox for free"
+msgstr "Adotar a raposa de graça"
+
 msgid "Adventure campaigns"
 msgstr "Campanhas de aventura"
+
+msgid "Adventure companion"
+msgstr "Companhia de aventura"
 
 msgid "Adventure completed"
 msgstr "Aventura concluída"
@@ -622,6 +634,9 @@ msgstr "Corpo"
 msgid "Brazilian Portuguese"
 msgstr "Português (Brasil)"
 
+msgid "Bring my pet"
+msgstr "Levar meu mascote"
+
 msgid "Bucket name"
 msgstr "Nome do baldeador"
 
@@ -723,6 +738,9 @@ msgstr "Categoria"
 
 msgid "Category saved."
 msgstr "Categoria salva."
+
+msgid "Celebrate the adventure"
+msgstr "Celebrar a aventura"
 
 msgid "Celebration day"
 msgstr "Dia de celebração"
@@ -951,6 +969,9 @@ msgstr "Escolha uma missão desta criança."
 
 msgid "Choose a mission that can still be completed."
 msgstr "Escolha uma missão que ainda possa ser concluída."
+
+msgid "Choose a pet for the active chapter."
+msgstr "Escolha um mascote para o capítulo ativo."
 
 msgid "Choose a profile"
 msgstr "Escolha um perfil"
@@ -1465,6 +1486,9 @@ msgstr "Personalizar"
 msgid "Customize your character"
 msgstr "Personalize seu personagem"
 
+msgid "Customize your pet"
+msgstr "Personalizar meu mascote"
+
 msgid "Daily coin earnings limit"
 msgstr "Limite diário de ganhos em moedas"
 
@@ -1816,6 +1840,9 @@ msgstr "Episódios"
 msgid "Equip"
 msgstr "Equipar"
 
+msgid "Equip an adopted pet first."
+msgstr "Equipe um mascote adotado primeiro."
+
 msgid "Equip world"
 msgstr "Usar este mundo"
 
@@ -1990,6 +2017,9 @@ msgstr "Capa da floresta"
 msgid "Forgot password"
 msgstr "Esqueceu a senha?"
 
+msgid "Fox"
+msgstr "Raposa"
+
 msgid "Fox companion"
 msgstr "Raposa companheira"
 
@@ -2040,6 +2070,9 @@ msgstr "Dar pontos"
 
 msgid "Go to this world"
 msgstr "Ir para este mundo"
+
+msgid "Go without my pet"
+msgstr "Ir sem meu mascote"
 
 msgid "Goal"
 msgstr "Meta"
@@ -2101,8 +2134,14 @@ msgstr "Meta atualizada."
 msgid "Goals"
 msgstr "Metas"
 
+msgid "Golden coat"
+msgstr "Pelagem dourada"
+
 msgid "Got it"
 msgstr "Entendido."
+
+msgid "Greet the fox"
+msgstr "Cumprimentar"
 
 msgid "Guardian"
 msgstr "Guardião"
@@ -2484,6 +2523,9 @@ msgstr "Marcar como entregue"
 
 msgid "Mark repair complete"
 msgstr "Marcar reparação como concluída"
+
+msgid "Meet your pet"
+msgstr "Conhecer meu mascote"
 
 msgid "Message from the owl post"
 msgstr "Mensagem do post da coruja"
@@ -3195,6 +3237,15 @@ msgstr "Pessoas e dispositivos"
 
 msgid "Pet"
 msgstr "Mascote"
+
+msgid "Pet experience %(xp)s"
+msgstr "Experiência do mascote %(xp)s"
+
+msgid "Pet name"
+msgstr "Nome do mascote"
+
+msgid "Pet the fox"
+msgstr "Fazer carinho"
 
 msgid "Pets"
 msgstr "Mascotes"
@@ -4489,6 +4540,9 @@ msgstr "A meta foi enviado aos responsáveis para aprovação."
 msgid "The goal will stay active."
 msgstr "A meta continuará ativa."
 
+msgid "The golden coat unlocks after two chapters together."
+msgstr "A pelagem dourada fica disponível depois de dois capítulos juntos."
+
 msgid "The image cannot be larger than 12 MB."
 msgstr "A imagem não pode ser maior que 12 MB."
 
@@ -4593,6 +4647,9 @@ msgstr "O catálogo de recompensas está vazio."
 
 msgid "The saved amount no longer reaches this goal."
 msgstr "A quantidade salva não atinge mais esta meta."
+
+msgid "The scarf unlocks after one chapter together."
+msgstr "O lenço fica disponível depois de um capítulo juntos."
 
 msgid "The scene has changed. Read the latest version and try again."
 msgstr "A cena mudou. Leia a versão mais recente e tente novamente."
@@ -4803,6 +4860,9 @@ msgstr "Esta operação excederia o limite permitido de %(limit)s token."
 
 msgid "This pairing link is invalid or has expired."
 msgstr "Este link de pareamento é inválido ou expirou."
+
+msgid "This pet style is still locked."
+msgstr "Esta opção do mascote ainda está bloqueada."
 
 msgid "This prerequisite would create a cycle."
 msgstr "Esta missão necessária criaria uma dependência circular."
@@ -5176,6 +5236,9 @@ msgstr "Guerreira"
 msgid "We received a request to reset the password for the %(family_display_name)s parent account."
 msgstr "Recebemos um pedido para redefinir a senha da conta de responsável %(family_display_name)s."
 
+msgid "Wear a scarf"
+msgstr "Usar lenço"
+
 msgid "Wed"
 msgstr "Qua"
 
@@ -5373,6 +5436,18 @@ msgstr "Seu limite de crédito protegeu parte dos seus pontos."
 
 msgid "Your enchanted duties are waiting"
 msgstr "Seus deveres encantados estão à espera"
+
+msgid "Your fox celebrates your adventure together!"
+msgstr "Sua raposa celebra a aventura de vocês!"
+
+msgid "Your fox greets you with a smile."
+msgstr "Sua raposa cumprimenta você com um sorriso."
+
+msgid "Your fox is ready to join you."
+msgstr "Sua raposa está pronta para acompanhar você."
+
+msgid "Your fox wags its tail."
+msgstr "Sua raposa balança a cauda."
 
 msgid "Your guest PIN is ready. Sign in to continue."
 msgstr "Seu PIN de convidado está pronto. Entre para continuar."

@@ -11,6 +11,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 from economy.auth import ensure_child_accessible, parent_account_required
 from economy.forms import RealShopSettingsForm, VirtualOfferForm
 from economy.models import LotteryTicket, LotteryTicketStatus, RequestStatus, RewardRequest, VirtualOffer
+from economy.pets import FOX_CODE
 from economy.services import reverse_ledger_entry
 from economy.shops import fulfill_real_reward, shop_day, shop_family
 
@@ -31,7 +32,7 @@ def _update_shops(request):
                 form.save(commit=False).save(update_fields=form.changed_data)
             messages.success(request, _("Reward shop settings saved."))
     elif action == "offer":
-        offer = get_object_or_404(VirtualOffer, pk=request.POST.get("offer_id"))
+        offer = get_object_or_404(VirtualOffer.objects.exclude(unlock__code=FOX_CODE), pk=request.POST.get("offer_id"))
         form = VirtualOfferForm(request.POST, instance=offer)
         if form.is_valid():
             form.save()
@@ -66,7 +67,7 @@ def parent_reward_shops(request):
     ).order_by("-decided_at", "-pk")
     return render(request, "economy/reward_shops.html", {
         "shop_settings": RealShopSettingsForm(instance=shop_family()),
-        "offers": VirtualOffer.objects.select_related("unlock").order_by("category", "unlock__name"),
+        "offers": VirtualOffer.objects.exclude(unlock__code=FOX_CODE).select_related("unlock").order_by("category", "unlock__name"),
         "orders": Paginator(orders, 30).get_page(request.GET.get("page")),
         "tickets_for_review": LotteryTicket.objects.filter(status=LotteryTicketStatus.REVIEW).select_related("child")[:30],
     })

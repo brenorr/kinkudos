@@ -12,7 +12,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from economy import campaigns, guardians
+from economy import campaigns, guardians, pets
 from economy.auth import (
     accessible_children_qs,
     child_required,
@@ -98,9 +98,11 @@ def _run_cards(child, *, parent):
     for run in child.campaign_runs.select_related("edition").prefetch_related(
         "activities__mission", "activities__story__narrator__guardian_profile", "completions", "edition__chapters__requirements",
         "edition__chapters__region", "edition__chapters__reward",
+        "companions__pet",
     ):
         completed = {entry.chapter_id: entry for entry in run.completions.all()}
         activities = {activity.requirement_id: activity for activity in run.activities.all()}
+        companions = {visit.chapter_id: visit.pet for visit in run.companions.all()}
         current = None
         chapters = []
         edition_chapters = list(run.edition.chapters.all())
@@ -113,7 +115,8 @@ def _run_cards(child, *, parent):
             if completion is None and not is_current:
                 continue
             steps = []
-            chapters.append({"chapter": chapter, "completion": completion, "current": is_current, "steps": steps})
+            chapters.append({"chapter": chapter, "completion": completion, "current": is_current,
+                             "steps": steps, "companion": companions.get(chapter.pk)})
             counts = {kind: 0 for kind in CampaignActivityKind.values}
             for requirement in chapter.requirements.all():
                 counts[requirement.kind] += 1
@@ -241,7 +244,7 @@ def child_adventures(request):
             location["chapters"].append({"row": row, "run": card["run"]})
     return render(request, "economy/child_campaigns.html", {
         "child": child, "cards": cards, "regions": list(regions.values()),
-        "state_signature": state,
+        "state_signature": state, "equipped_pet": pets.equipped_pet_for(child),
     })
 
 
@@ -249,10 +252,13 @@ def _adventure_signature(child):
     progress = list(child.campaign_runs.order_by("pk", "completions__pk").values_list(
         "pk", "status", "completions__pk",
     ))
+    companions = list(child.campaign_runs.order_by("pk", "companions__pk").values_list(
+        "companions__chapter_id", "companions__pet_id", "companions__pet__name",
+    ))
     activities = list(CampaignActivity.objects.filter(run__child=child).order_by("pk").values_list(
         "pk", "mission_id", "mission__status", "story_id", "story__version",
     ))
-    state = json.dumps([timezone.localdate().isoformat(), progress, activities])
+    state = json.dumps([timezone.localdate().isoformat(), progress, activities, companions])
     return hashlib.sha256(state.encode("utf-8")).hexdigest()
 
 

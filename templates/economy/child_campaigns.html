@@ -74,6 +74,21 @@
             {% endif %}
             {% if row.chapter.reward %}<p>{% translate "Chapter cosmetic" %} · {{ row.chapter.reward }}</p>{% endif %}
             {% if row.completion %}<p>{{ row.completion.completed_at|date:"SHORT_DATETIME_FORMAT" }}</p>{% endif %}
+            {% if row.companion %}<p>{% translate "Adventure companion" %} · {{ row.companion.display_name }}</p>{% endif %}
+            {% if not parent_view and row.current and card.run.status == "active" %}
+              {% if row.companion or equipped_pet %}
+                <form method="post" action="{% url 'child_chapter_pet' card.run.pk row.chapter.pk %}">
+                  {% csrf_token %}
+                  {% if row.companion %}
+                    <button class="button button-secondary" name="action" value="leave">{% translate "Go without my pet" %}</button>
+                  {% else %}
+                    <button class="button button-secondary" name="action" value="bring">{% translate "Bring my pet" %}</button>
+                  {% endif %}
+                </form>
+              {% else %}
+                <a href="{% url 'child_pet' %}">{% translate "Meet your pet" %}</a>
+              {% endif %}
+            {% endif %}
             {% for step in row.steps %}
               {% include "economy/includes/campaign_step.html" with run=card.run %}
             {% endfor %}

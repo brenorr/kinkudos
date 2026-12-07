@@ -12,7 +12,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
-from economy import guardians
+from economy import guardians, pets
 from economy.auth import (
     accessible_children_qs,
     child_required,
@@ -281,8 +281,10 @@ def _story_page(request, *, session_id, child_view):
             else:
                 return redirect("child_story" if child_view else "parent_story", session_id=session_id)
 
+    companion = pets.story_companion(story)
     return render(request, "economy/story.html", {
-        **equipped_character(story.child),
+        **equipped_character(story.child, companion=companion),
+        "chapter_companion": companion,
         "story": story, "child": story.child, "child_view": child_view, "advance_form": advance,
         "finish_form": finish, "choice_form": choice, "character_style": CHARACTER_STYLES.get(story.child.character_class),
         "narrator_name": guardians.guardian_name(story.narrator),

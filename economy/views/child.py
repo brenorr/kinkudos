@@ -18,7 +18,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
-from economy import guardians, missions, progression, shops
+from economy import guardians, missions, pets, progression, shops
 from economy.auth import (
     child_object_or_404,
     child_required,
@@ -124,7 +124,7 @@ def child_dashboard(request):
     real_shop_enabled = FamilySettings.load().real_shop_enabled
     rewards = list(Reward.objects.filter(is_active=True, is_deleted=False)) if real_shop_enabled else []
     owned_ids = set(child.unlock_grants.values_list("unlock_id", flat=True))
-    offers = list(VirtualOffer.objects.filter(
+    offers = list(VirtualOffer.objects.exclude(unlock__code=pets.FOX_CODE).filter(
         is_active=True, unlock__is_active=True, unlock__earned_by_level=False, unlock__campaign_reward=False,
     ).select_related("unlock").order_by("category", "unlock__name"))
     for offer in offers:

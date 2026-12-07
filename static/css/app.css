@@ -2472,3 +2472,21 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   .adventure-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .adventure-pin { min-height: 78px; padding: 10px; }
 }
+
+.pet-portrait {
+  display: grid;
+  place-items: center;
+  min-height: 205px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at bottom, color-mix(in srgb, var(--primary) 19%, transparent), var(--surface-solid));
+}
+.pet-portrait img { width: min(100%, 150px); }
+.pet-equipment-form { margin-top: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-celebration { animation: pet-celebration 550ms ease-out; }
+  @keyframes pet-celebration {
+    45% { transform: translateY(-8px) rotate(-4deg); }
+  }
+}

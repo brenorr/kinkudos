@@ -7,7 +7,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
-from economy import inventory
+from economy import inventory, pets
 from economy.auth import child_required
 from economy.forms import CharacterStyleForm
 from economy.models import CharacterSlot, UnlockGrant
@@ -22,12 +22,19 @@ def _character_look(shown):
     }
 
 
-def equipped_character(child):
+def _grant_item(grant):
+    pet = getattr(grant, "pet_profile", None)
+    return {"grant": grant, "visual": pets.visual(pet) if pet else inventory.item_visual(grant.unlock)}
+
+
+def equipped_character(child, *, companion=None):
     shown = {}
-    for outfit in child.equipped_cosmetics.filter(grant__child=child).select_related("grant__unlock"):
+    for outfit in child.equipped_cosmetics.filter(grant__child=child).select_related("grant__unlock", "grant__pet_profile"):
         unlock = outfit.grant.unlock
         if inventory.item_slot(unlock) == outfit.slot:
-            shown[outfit.slot] = {"grant": outfit.grant, "visual": inventory.item_visual(unlock)}
+            shown[outfit.slot] = _grant_item(outfit.grant)
+    if companion is not None:
+        shown[CharacterSlot.PET] = {"grant": companion.grant, "visual": pets.visual(companion)}
     return _character_look(shown)
 
 
@@ -63,14 +70,13 @@ def _character_page(request, preview_id=None):
     groups[""] = []
     equipped = {}
     preview = None
-    grants = child.unlock_grants.select_related("unlock").order_by("required_level", "unlock__code")
+    grants = child.unlock_grants.select_related("unlock", "pet_profile").order_by("required_level", "unlock__code")
     for grant in grants:
         slot = inventory.item_slot(grant.unlock)
         is_equipped = equipped_ids.get(slot) == grant.pk
         item = {
-            "grant": grant,
+            **_grant_item(grant),
             "slot": slot,
-            "visual": inventory.item_visual(grant.unlock),
             "equipped": is_equipped,
             "replaces": slot in equipped_ids and not is_equipped,
         }
@@ -113,4 +119,6 @@ def child_change_equipment(request, grant_id, equip):
             messages.success(request, _("%(item)s unequipped.") % options)
         else:
             messages.info(request, _("%(item)s is already unequipped.") % options)
+        if request.POST.get("from_pet") == "1" and grant.unlock.code == pets.FOX_CODE:
+            return redirect("child_pet")
     return redirect(f"{reverse('child_character')}#collection")
