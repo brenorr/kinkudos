@@ -652,7 +652,7 @@ como integrar o resumo diário ao painel atual e reaproveitar os registros
 de missões, aventuras, conquistas e solicitações.
 
 - [x] Resumo diário.
-- [ ] Resumo semanal.
+- [x] Resumo semanal.
 - [ ] Missões pendentes de aprovação.
 - [ ] Recompensas pendentes.
 - [ ] Histórico de XP.

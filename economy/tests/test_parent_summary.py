@@ -28,7 +28,7 @@ from economy.models import (
     TaskClaim,
     TaskCompletion,
 )
-from economy.parent_summary import DETAIL_LIMIT, daily_activity
+from economy.parent_summary import DETAIL_LIMIT, daily_activity, weekly_activity
 from economy.services import approve_task_claim
 
 ZONE = ZoneInfo("America/Sao_Paulo")
@@ -160,7 +160,7 @@ class ParentSummaryTests(TestCase):
         TaskClaim.objects.create(child=self.child, task=task, task_title=task.title, reward_snapshot=9)
         self.client.force_login(guest)
         with patch("django.utils.timezone.now", return_value=NOW):
-            response = self.client.get(self.url, {"summary-child": self.sibling.pk})
+            response = self.client.get(self.url, {"summary-child": self.sibling.pk, "summary-period": "week"})
             self.assertNotContains(response, 'id="parent-daily-summary"')
             self.assertContains(response, "Pedido da criança autorizada")
         caregiver.access_until = DAY - timedelta(days=1)
@@ -168,3 +168,71 @@ class ParentSummaryTests(TestCase):
         with patch("django.utils.timezone.now", return_value=NOW):
             expired = self.client.get(self.url)
         self.assertEqual(expired.status_code, 302)
+
+
+    def test_week_uses_local_monday_boundary_and_includes_sunday(self):
+        following_monday = START + timedelta(days=7)
+        for instant in (START - timedelta(microseconds=1), START,
+                        following_monday - timedelta(microseconds=1), following_monday):
+            self.complete_mission(instant)
+        self.complete_mission(START, self.sibling)
+
+        with patch("django.utils.timezone.now", return_value=following_monday):
+            response = self.client.get(self.url, {
+                "summary-period": "week", "summary-date": "2026-12-09", "summary-child": self.child.pk,
+            }, HTTP_ACCEPT_LANGUAGE="pt-BR")
+        self.assertContains(response, "Resumo semanal")
+        self.assertContains(response, "Segunda a domingo")
+        self.assertContains(response, "Semana anterior")
+        self.assertContains(response, "Próxima semana")
+        self.assertContains(response, f"summary-date=2026-12-13&amp;summary-child={self.child.pk}")
+        self.assertEqual(response.context["summary_monday"], DAY)
+        self.assertEqual(response.context["summary_sunday"], DAY + timedelta(days=6))
+        row, = response.context["summary_rows"]
+        self.assertEqual(row["child"], self.child)
+        self.assertEqual([day["missions"] for day in row["days"]], [1, 0, 0, 0, 0, 0, 1])
+        self.assertEqual(row["totals"]["missions"], 2)
+
+    def test_current_week_only_shows_elapsed_days_and_keeps_queue(self):
+        task = Task.objects.create(title="Pendência atual", reward=9)
+        TaskClaim.objects.create(child=self.sibling, task=task, task_title=task.title, reward_snapshot=9)
+        self.complete_mission(NOW)
+        self.complete_mission(END)
+
+        with patch("django.utils.timezone.now", return_value=NOW):
+            response = self.client.get(self.url, {"summary-period": "week", "summary-child": self.child.pk})
+            invalid = self.client.get(self.url, {"summary-period": "week", "summary-child": "999999"})
+        self.assertContains(response, "Activity through today")
+        self.assertNotContains(response, "Next week")
+        self.assertContains(response, "Pendência atual")
+        self.assertEqual(response.context["pending_count"], 1)
+        row, = response.context["summary_rows"]
+        self.assertEqual([day["date"] for day in row["days"]], [DAY])
+        self.assertEqual(row["totals"]["missions"], 1)
+        self.assertTrue(invalid.context["summary_form"].errors)
+        self.assertIsNone(invalid.context.get("summary_rows"))
+
+    def test_week_reuses_daily_sources_and_deduplicates_help_in_weekly_total(self):
+        mission = self.complete_mission(NOW)
+        for moment in (START, NOW, END):
+            MissionHelpRequest.objects.create(occurrence=mission, requested_at=moment, answered_at=moment)
+        edition = CampaignEdition.objects.get(is_builtin=True)
+        run = campaigns.start_run(child=self.child, edition=edition)
+        with patch("django.utils.timezone.now", return_value=END):
+            ChapterCompletion.objects.create(run=run, chapter=edition.chapters.first())
+            AchievementAward.objects.create(
+                child=self.child, achievement=Achievement.objects.get(code="first-adventure"), key="0:first-adventure",
+            )
+        CampaignRun.objects.filter(pk=run.pk).update(status=CampaignRunStatus.FINISHED, finished_at=END)
+
+        tuesday = DAY + timedelta(days=1)
+        with self.assertNumQueries(6):
+            row, sibling = weekly_activity([self.child, self.sibling], DAY, tuesday, ZONE)
+        for entry in row["days"]:
+            daily, = daily_activity([self.child], entry["date"], ZONE)
+            self.assertEqual(entry, {
+                "date": entry["date"], **{category: daily[category]["count"] for category in row["totals"]},
+            })
+        self.assertEqual([day["help"] for day in row["days"]], [1, 1])
+        self.assertEqual(row["totals"], {"missions": 1, "chapters": 1, "campaigns": 1, "medals": 1, "help": 1})
+        self.assertEqual(sibling["totals"], dict.fromkeys(row["totals"], 0))

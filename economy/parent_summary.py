@@ -2,7 +2,7 @@ from datetime import datetime, time, timedelta
 
 from django import forms
 from django.db.models import Count, F, OuterRef, Subquery, Window
-from django.db.models.functions import RowNumber
+from django.db.models.functions import RowNumber, TruncDate
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -22,7 +22,7 @@ from economy.models import (
 DETAIL_LIMIT = 5
 
 
-class DailySummaryForm(StyledFormMixin, forms.Form):
+class SummaryFilterForm(StyledFormMixin, forms.Form):
     date = forms.DateField(
         label=_("Date"), required=False,
         widget=ConstrainedDateInput(format="%Y-%m-%d", attrs={"type": "date"}),
@@ -70,46 +70,57 @@ def _grouped_activity(query, child_field, timestamp_field):
     return groups
 
 
-def daily_activity(children, day, zone):
-    if not children:
-        return []
-    start = timezone.make_aware(datetime.combine(day, time.min), zone)
-    end = timezone.make_aware(datetime.combine(day + timedelta(days=1), time.min), zone)
-    child_ids = [child.pk for child in children]
-    occurrences = MissionOccurrence.objects.filter(child_id__in=child_ids)
-    help_requests = MissionHelpRequest.objects.filter(
-        occurrence_id=OuterRef("pk"), requested_at__gte=start, requested_at__lt=end,
-    ).order_by("-requested_at", "-pk")
-    # Group help requests by occurrence before applying the daily detail limit.
-    helped_missions = occurrences.annotate(
-        last_help_at=Subquery(help_requests.values("requested_at")[:1]),
-    ).filter(last_help_at__isnull=False)
-    groups = {
-        "missions": _grouped_activity(
-            credited_occurrences(occurrences.filter(completed_at__gte=start, completed_at__lt=end)),
+def _activity_sources(child_ids, first_day, last_day, zone):
+    start = timezone.make_aware(datetime.combine(first_day, time.min), zone)
+    end = timezone.make_aware(datetime.combine(last_day + timedelta(days=1), time.min), zone)
+    return {
+        "missions": (
+            credited_occurrences(MissionOccurrence.objects.filter(
+                child_id__in=child_ids, completed_at__gte=start, completed_at__lt=end,
+            )),
             "child_id", "completed_at",
         ),
-        "chapters": _grouped_activity(
+        "chapters": (
             ChapterCompletion.objects.filter(
                 run__child_id__in=child_ids, completed_at__gte=start, completed_at__lt=end,
             ).select_related("chapter__edition"),
             "run__child_id", "completed_at",
         ),
-        "campaigns": _grouped_activity(
+        "campaigns": (
             CampaignRun.objects.filter(
                 child_id__in=child_ids, status=CampaignRunStatus.FINISHED,
                 finished_at__gte=start, finished_at__lt=end,
             ).select_related("edition"),
             "child_id", "finished_at",
         ),
-        "medals": _grouped_activity(
+        "medals": (
             AchievementAward.objects.filter(
                 child_id__in=child_ids, granted_at__gte=start, granted_at__lt=end,
             ).select_related("achievement__event"),
             "child_id", "granted_at",
         ),
-        "help": _grouped_activity(helped_missions, "child_id", "last_help_at"),
+        "help": (
+            MissionHelpRequest.objects.filter(
+                occurrence__child_id__in=child_ids, requested_at__gte=start, requested_at__lt=end,
+            ),
+            "occurrence__child_id", "requested_at",
+        ),
     }
+
+
+def daily_activity(children, day, zone):
+    if not children:
+        return []
+    child_ids = [child.pk for child in children]
+    sources = _activity_sources(child_ids, day, day, zone)
+    help_requests, _, _ = sources["help"]
+    latest_help = help_requests.filter(occurrence_id=OuterRef("pk")).order_by("-requested_at", "-pk")
+    helped_missions = MissionOccurrence.objects.filter(child_id__in=child_ids).annotate(
+        last_help_at=Subquery(latest_help.values("requested_at")[:1]),
+    ).filter(last_help_at__isnull=False)
+    sources["help"] = (helped_missions, "child_id", "last_help_at")
+
+    groups = {category: _grouped_activity(*source) for category, source in sources.items()}
     return [
         {
             "child": child,
@@ -117,3 +128,32 @@ def daily_activity(children, day, zone):
         }
         for child in children
     ]
+
+
+def weekly_activity(children, first_day, last_day, zone):
+    if not children:
+        return []
+    sources = _activity_sources([child.pk for child in children], first_day, last_day, zone)
+    counts = {}
+    for category, (query, child_field, timestamp_field) in sources.items():
+        counter = Count("occurrence_id", distinct=True) if category == "help" else Count("pk")
+        grouped = query.order_by().values(child_field).annotate(
+            activity_date=TruncDate(timestamp_field, tzinfo=zone),
+        ).values_list(child_field, "activity_date").annotate(total=counter)
+        counts[category] = {(child_id, day): total for child_id, day, total in grouped}
+
+    help_requests, child_field, _ = sources["help"]
+    weekly_help = dict(help_requests.order_by().values_list(child_field).annotate(
+        total=Count("occurrence_id", distinct=True),
+    ))
+    days = [first_day + timedelta(days=offset) for offset in range((last_day - first_day).days + 1)]
+    rows = []
+    for child in children:
+        activity = [
+            {"date": day, **{category: values.get((child.pk, day), 0) for category, values in counts.items()}}
+            for day in days
+        ]
+        totals = {category: sum(entry[category] for entry in activity) for category in counts}
+        totals["help"] = weekly_help.get(child.pk, 0)
+        rows.append({"child": child, "days": activity, "totals": totals})
+    return rows

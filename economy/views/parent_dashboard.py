@@ -75,7 +75,12 @@ from economy.models import (
     TaskClaim,
 )
 from economy.net import client_ip
-from economy.parent_summary import DailySummaryForm, daily_activity, outstanding_deliveries
+from economy.parent_summary import (
+    SummaryFilterForm,
+    daily_activity,
+    outstanding_deliveries,
+    weekly_activity,
+)
 from economy.services import (
     unavailable_assignment_task_ids,
 )
@@ -894,10 +899,14 @@ def parent_dashboard(request):
         }
     if not is_caregiver:
         summary_filters = request.GET if {"summary-date", "summary-child"} & request.GET.keys() else None
-        summary_form = DailySummaryForm(history_children, today, summary_filters, prefix="summary")
+        summary_form = SummaryFilterForm(history_children, today, summary_filters, prefix="summary")
+        summary_weekly = request.GET.get("summary-period") == "week"
+        if summary_weekly:
+            summary_form.fields["date"].label = _("A date in the week")
         context.update(
             caregiver_settings_context(request),
             summary_form=summary_form,
+            summary_weekly=summary_weekly,
             deliveries_pending=outstanding_deliveries(child_ids),
         )
         if not summary_form.is_bound or summary_form.is_valid():
@@ -905,10 +914,22 @@ def parent_dashboard(request):
             summary_day = filters.get("date", today)
             selected = filters.get("child")
             profiles = [child for child in history_children if not selected or str(child.pk) == selected]
-            context.update(
-                summary_day=summary_day,
-                summary_rows=daily_activity(profiles, summary_day, timezone.get_current_timezone()),
-            )
+            zone = timezone.get_current_timezone()
+            context.update(summary_day=summary_day, summary_child=selected)
+            if summary_weekly:
+                monday = summary_day - timedelta(days=summary_day.weekday())
+                sunday = monday + timedelta(days=6)
+                previous_week = monday - timedelta(days=7)
+                next_week = monday + timedelta(days=7)
+                context.update(
+                    summary_monday=monday,
+                    summary_sunday=sunday,
+                    summary_previous_week=previous_week if previous_week.year > 1 else None,
+                    summary_next_week=next_week if next_week <= today else None,
+                    summary_rows=weekly_activity(profiles, monday, min(sunday, today), zone),
+                )
+            else:
+                context["summary_rows"] = daily_activity(profiles, summary_day, zone)
     return render(
         request,
         "economy/parent_dashboard.html",

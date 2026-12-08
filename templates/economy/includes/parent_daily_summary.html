@@ -3,13 +3,23 @@
   <p class="notice-block notice-info"><a href="{% url 'parent_reward_shops' %}#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a></p>
 {% endif %}
 <section class="panel parent-daily-summary" id="parent-daily-summary" aria-labelledby="daily-summary-heading">
-  <h2 id="daily-summary-heading">{% translate "Daily summary" %}</h2>
+  <h2 id="daily-summary-heading">{% if summary_weekly %}{% translate "Weekly summary" %}{% else %}{% translate "Daily summary" %}{% endif %}</h2>
+  <nav class="guardian-actions parent-summary-nav" aria-label="{% translate 'Summary period' %}">
+    {% if summary_weekly %}
+      <a class="button button-secondary" href="?summary-date={{ summary_day|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "View daily summary" %}</a>
+    {% else %}
+      <a class="button button-secondary" href="?summary-period=week&amp;summary-date={{ summary_day|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "View weekly summary" %}</a>
+    {% endif %}
+  </nav>
   <form action="{% url 'parent_dashboard' %}#parent-daily-summary" method="get" class="stack-form parent-summary-filters">
+    {% if summary_weekly %}<input type="hidden" name="summary-period" value="week">{% endif %}
     <div>{{ summary_form.date.as_field_group }}</div>
     <div>{{ summary_form.child.as_field_group }}</div>
     <button type="submit" class="button button-secondary">{% translate "Apply" %}</button>
   </form>
-  {% if summary_day %}
+  {% if summary_day and summary_weekly %}
+    {% include "economy/includes/parent_weekly_summary.html" %}
+  {% elif summary_day %}
     <p>{% if summary_day == today %}{% translate "Today" %} · {% endif %}<time datetime="{{ summary_day|date:'Y-m-d' }}">{{ summary_day|date:"SHORT_DATE_FORMAT" }}</time></p>
     {% if summary_day != today %}<p>{% translate "The pending requests above are current." %}</p>{% endif %}
     <div class="guardian-grid">

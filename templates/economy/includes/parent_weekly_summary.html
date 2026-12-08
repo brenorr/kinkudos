@@ -1,0 +1,65 @@
+{% load i18n l10n %}
+<p>
+  {% translate "Monday to Sunday" %} ·
+  <time datetime="{{ summary_monday|date:'Y-m-d' }}">{{ summary_monday|date:"SHORT_DATE_FORMAT" }}</time>
+  –
+  <time datetime="{{ summary_sunday|date:'Y-m-d' }}">{{ summary_sunday|date:"SHORT_DATE_FORMAT" }}</time>
+  {% if summary_sunday >= today %}· {% translate "Activity through today" %}{% endif %}
+</p>
+<nav class="guardian-actions" aria-label="{% translate 'Browse weeks' %}">
+  {% if summary_previous_week %}
+    <a class="button button-secondary" href="?summary-period=week&amp;summary-date={{ summary_previous_week|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "Previous week" %}</a>
+  {% endif %}
+  {% if summary_next_week %}
+    <a class="button button-secondary" href="?summary-period=week&amp;summary-date={{ summary_next_week|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "Next week" %}</a>
+  {% endif %}
+</nav>
+<p>{% translate "The pending requests above are current." %}</p>
+{% for row in summary_rows %}
+  <div class="parent-weekly-table" tabindex="0" role="region" aria-labelledby="summary-week-child-{{ row.child.pk|unlocalize }}">
+    <table>
+      <caption id="summary-week-child-{{ row.child.pk|unlocalize }}">{{ row.child.name }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Date" %}</th>
+          <th scope="col">{% translate "Missions" %}</th>
+          <th scope="col"><span class="parent-weekly-label">{% translate "Chapters" %}</span><span class="parent-weekly-short" aria-hidden="true">{% translate "Ch." %}</span></th>
+          <th scope="col"><span class="parent-weekly-label">{% translate "Campaigns" %}</span><span class="parent-weekly-short" aria-hidden="true">{% translate "Camp." %}</span></th>
+          <th scope="col"><span class="parent-weekly-label">{% translate "Medals" %}</span><span class="parent-weekly-short" aria-hidden="true">{% translate "Med." %}</span></th>
+          <th scope="col"><span aria-hidden="true">{% translate "Help" %}</span><span class="sr-only">{% translate "Missions with help requests" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in row.days %}
+          <tr>
+            <th scope="row">
+              <a href="?summary-date={{ entry.date|date:'Y-m-d' }}&amp;summary-child={{ row.child.pk|unlocalize }}#parent-daily-summary">
+                <time datetime="{{ entry.date|date:'Y-m-d' }}">{{ entry.date|date:"D d/m" }}</time>
+              </a>
+            </th>
+            <td>{{ entry.missions }}</td>
+            <td>{{ entry.chapters }}</td>
+            <td>{{ entry.campaigns }}</td>
+            <td>{{ entry.medals }}</td>
+            <td>{{ entry.help }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{% translate "Weekly total" %}</th>
+          <td>{{ row.totals.missions }}</td>
+          <td>{{ row.totals.chapters }}</td>
+          <td>{{ row.totals.campaigns }}</td>
+          <td>{{ row.totals.medals }}</td>
+          <td>{{ row.totals.help }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+{% empty %}
+  <p>{% translate "No children available." %}</p>
+{% endfor %}
+{% if summary_rows %}
+  <p class="helptext">{% translate "The weekly help total counts each mission occurrence once." %}</p>
+{% endif %}

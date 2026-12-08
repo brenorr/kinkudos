@@ -37,9 +37,14 @@ Manter o acesso ao histórico legado no painel. `TaskCompletion` também é escr
 
 A primeira entrega está disponível na aba **Início** para contas completas. As consultas retornam totais por criança e até cinco registros recentes por categoria. A fila mantém o recorte atual ao consultar datas passadas.
 
+## Resumo semanal
+
+A aba **Início** alterna entre dia e semana e conserva o filtro de criança. A semana começa na segunda e termina no domingo do calendário familiar. Na semana corrente, a tabela inclui os dias até hoje. Cada linha leva ao resumo diário da criança. As semanas anteriores exibem os sete dias.
+
+Os totais por dia e por criança reaproveitam os mesmos critérios e datas do resumo diário. Pedidos de ajuda contam uma vez por ocorrência em cada dia e uma vez no total semanal, mesmo quando houve pedidos em dias diferentes. As pendências continuam com o recorte atual.
+
 ## Entregas seguintes da Fase 12
 
-- **Resumo semanal.** Reusar as mesmas regras de contagem num intervalo de segunda a domingo do calendário familiar. Exibir a semana corrente até hoje e permitir consultar semanas anteriores. Usar totais por dia e por criança, sem ranking ou comparação entre irmãos.
 - **XP, moedas e consequências.** Apresentar XP efetivamente concedido por `OccurrenceCredit.created_at` e moedas efetivamente movimentadas por `LedgerEntry.delta`. Usar `local_date` do lançamento quando registrada e a data local de `created_at` para o legado sem essa informação. Identificar estornos como operações próprias. Exibir consequências a partir de `ConsequenceEpisode`, `RepairAction` e do débito associado, preservando a distinção entre advertência, reparação e efeito no saldo.
 - **Acompanhamento por rotina.** Agrupar ocorrências registradas pela rotina armazenada na própria missão. Propor uma janela inicial de quatro semanas para mostrar, por tarefa, algo como “houve pedido de ajuda em 3 de 5 ocorrências registradas”. Usar o identificador da tarefa quando disponível e contar pedidos repetidos da mesma ocorrência uma vez. Algumas ocorrências de catálogo só existem depois de iniciadas, então a amostra cobre o que foi registrado. Evitar inferir ausências, atribuir notas ou usar esses números como critério de premiação.
 - **Orçamento de recompensas e configurações.** Reusar `FamilySettings.reward_budget_cents`, a moeda configurada e a regra de consumo mensal da loja real. Propor extrair a consulta compartilhada de `check_real_policy` para exibir o comprometido e o disponível com as mesmas regras de estorno da aprovação. Mostrar orçamento ausente, loja desativada e entregas pendentes com estados claros. A centralização começa por links para os formulários existentes.

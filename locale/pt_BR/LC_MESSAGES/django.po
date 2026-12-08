@@ -88,6 +88,9 @@ msgstr "Já existe um perfil infantil com este nome."
 msgid "A choice was already recorded for this passage."
 msgstr "Já foi registrada uma escolha para este trecho."
 
+msgid "A date in the week"
+msgstr "Uma data da semana"
+
 msgid "A different theme will be selected automatically once a day."
 msgstr "Um tema diferente será selecionado automaticamente uma vez por dia."
 
@@ -213,6 +216,9 @@ msgstr "Histórico de atividades"
 
 msgid "Activity history pages"
 msgstr "Páginas de histórico de atividades"
+
+msgid "Activity through today"
+msgstr "Atividade até hoje"
 
 msgid "Activity type"
 msgstr "Tipo de atividade"
@@ -661,6 +667,9 @@ msgstr "Português (Brasil)"
 msgid "Bring my pet"
 msgstr "Levar meu mascote"
 
+msgid "Browse weeks"
+msgstr "Navegar entre semanas"
+
 msgid "Bucket name"
 msgstr "Nome do baldeador"
 
@@ -697,6 +706,9 @@ msgstr "Câmera"
 msgid "Camp lantern"
 msgstr "Lanterna de acampamento"
 
+msgid "Camp."
+msgstr "Camp."
+
 msgid "Campaign"
 msgstr "Campanha"
 
@@ -708,6 +720,9 @@ msgstr "Campanha concluída"
 
 msgid "Campaign edition published."
 msgstr "Edição da campanha publicada."
+
+msgid "Campaigns"
+msgstr "Campanhas"
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -774,6 +789,9 @@ msgstr "Celebrar a aventura"
 
 msgid "Celebration day"
 msgstr "Dia de celebração"
+
+msgid "Ch."
+msgstr "Cap."
 
 msgid "Challenge complete! Pending parent verification."
 msgstr "Desafio completo! Na pendência da verificação dos responsáveis."
@@ -2371,6 +2389,9 @@ msgstr "Olá!"
 msgid "Hello, %(name)s!"
 msgstr "Olá, %(name)s!"
 
+msgid "Help"
+msgstr "Ajuda"
+
 msgid "Help requested."
 msgstr "Pedido de ajuda enviado."
 
@@ -2677,6 +2698,9 @@ msgstr "Marcar como entregue"
 msgid "Mark repair complete"
 msgstr "Marcar reparação como concluída"
 
+msgid "Med."
+msgstr "Med."
+
 msgid "Medal description"
 msgstr "Descrição da medalha"
 
@@ -2685,6 +2709,9 @@ msgstr "Medalha recebida"
 
 msgid "Medal name"
 msgstr "Nome da medalha"
+
+msgid "Medals"
+msgstr "Medalhas"
 
 msgid "Medals in progress"
 msgstr "Medalhas em andamento"
@@ -2748,6 +2775,9 @@ msgstr "Missões com pedidos de ajuda"
 
 msgid "Mon"
 msgstr "Seg"
+
+msgid "Monday to Sunday"
+msgstr "Segunda a domingo"
 
 msgid "Monthly family budget in cents"
 msgstr "Orçamento familiar mensal em centavos"
@@ -2952,6 +2982,9 @@ msgstr "Próximo trecho"
 
 msgid "Next step for the child"
 msgstr "Próximo passo para a criança"
+
+msgid "Next week"
+msgstr "Próxima semana"
 
 msgid "No"
 msgstr "Não"
@@ -3555,6 +3588,9 @@ msgstr "Apresentar a arte"
 
 msgid "Previous"
 msgstr "Anterior"
+
+msgid "Previous week"
+msgstr "Semana anterior"
 
 msgid "Price in coins"
 msgstr "Preço em moedas"
@@ -4537,6 +4573,9 @@ msgstr "Sugestão aprovada."
 msgid "Suggestion rejected."
 msgstr "Sugestão rejeitada."
 
+msgid "Summary period"
+msgstr "Período do resumo"
+
 msgid "Sun"
 msgstr "Dom"
 
@@ -4944,6 +4983,9 @@ msgstr "Os valores não correspondem."
 
 msgid "The way to your treasure is temporarily closed."
 msgstr "O caminho para o seu tesouro está temporariamente fechado."
+
+msgid "The weekly help total counts each mission occurrence once."
+msgstr "O total semanal de ajuda conta cada ocorrência de missão uma vez."
 
 msgid "Theme"
 msgstr "Tema"
@@ -5443,6 +5485,12 @@ msgstr "Verificar e salvar"
 msgid "Version"
 msgstr "Versão"
 
+msgid "View daily summary"
+msgstr "Ver resumo diário"
+
+msgid "View weekly summary"
+msgstr "Ver resumo semanal"
+
 msgid "Village guide"
 msgstr "Guia da vila"
 
@@ -5529,6 +5577,12 @@ msgstr "Limite semanal atingido"
 
 msgid "Weekly redemption limit"
 msgstr "Limite semanal de resgates"
+
+msgid "Weekly summary"
+msgstr "Resumo semanal"
+
+msgid "Weekly total"
+msgstr "Total da semana"
 
 msgid "Welcome – %(family_display_name)s"
 msgstr "Boas-vindas – %(family_display_name)s"
