@@ -697,6 +697,9 @@ msgstr "Comprar cosmético"
 msgid "Buy for %(cost)s %(unit)s"
 msgstr "Comprar por %(cost)s %(unit)s"
 
+msgid "By routine"
+msgstr "Por rotina"
+
 msgid "Cake day"
 msgstr "Dia do bolo"
 
@@ -1336,6 +1339,9 @@ msgstr "Conclua sua primeira missão."
 msgid "Completed"
 msgstr "Concluído"
 
+msgid "Completed %(completed)s of %(registered)s recorded occurrences"
+msgstr "Conclusões registradas em %(completed)s de %(registered)s ocorrências"
+
 msgid "Completed campaigns"
 msgstr "Campanhas concluídas"
 
@@ -1455,6 +1461,9 @@ msgstr "Não foi possível alterar a configuração da notificação."
 
 msgid "Could not create a guest sign-in link."
 msgstr "Não foi possível criar um link de entrada do convidado."
+
+msgid "Counts use the missions recorded in these four weeks. Repeated help requests for the same occurrence count once."
+msgstr "O resumo considera as missões registradas nessas quatro semanas. Pedidos de ajuda repetidos na mesma ocorrência contam uma vez."
 
 msgid "Cover surface"
 msgstr "Área a revelar"
@@ -1869,6 +1878,9 @@ msgstr "Incentivo enviado."
 
 msgid "Encryption"
 msgstr "Criptografia"
+
+msgid "End of period"
+msgstr "Fim do período"
 
 msgid "End preview"
 msgstr "Encerrar prévia"
@@ -2397,6 +2409,9 @@ msgstr "Olá, %(name)s!"
 
 msgid "Help"
 msgstr "Ajuda"
+
+msgid "Help requested in %(helped)s of %(registered)s recorded occurrences"
+msgstr "Houve pedido de ajuda em %(helped)s de %(registered)s ocorrências registradas"
 
 msgid "Help requested."
 msgstr "Pedido de ajuda enviado."
@@ -3040,8 +3055,14 @@ msgstr "Sem encaixe"
 msgid "No guardian messages yet."
 msgstr "Ainda não há mensagens dos guardiões."
 
+msgid "No help requests recorded in this period."
+msgstr "Nenhum pedido de ajuda registrado neste período."
+
 msgid "No items equipped."
 msgstr "Nenhum item equipado."
+
+msgid "No mission occurrences recorded in this period."
+msgstr "Nenhuma ocorrência de missão registrada neste período."
 
 msgid "No new features in this release."
 msgstr "Nenhuma nova funcionalidade neste lançamento."
@@ -3057,6 +3078,9 @@ msgstr "Você não perdeu pontos."
 
 msgid "No recognition requests yet."
 msgstr "Ainda não há pedidos de reconhecimento."
+
+msgid "No routine"
+msgstr "Sem rotina"
 
 msgid "No separate fixes in this release."
 msgstr "Sem correções separadas nesta versão."
@@ -4102,6 +4126,9 @@ msgstr "Cards redondos, fáceis de tocar com dedinhos."
 msgid "Routine"
 msgstr "Rotina"
 
+msgid "Routine activity"
+msgstr "Acompanhamento por rotina"
+
 msgid "Rub the silver surface with your finger. Three matching numbers reveal the result."
 msgstr "Esfregue a superfície de prata com o dedo. Três números correspondentes revelam o resultado."
 
@@ -4719,6 +4746,9 @@ msgstr "Tarefas de seus responsáveis"
 
 msgid "Tasks were assigned to %(name)s for today."
 msgstr "As tarefas foram atribuídas a %(name)s por hoje."
+
+msgid "Tasks with the most help requests"
+msgstr "Tarefas com mais pedidos de ajuda"
 
 msgid "Tasks, penalties and rewards"
 msgstr "Tarefas, penalidades e recompensas"
@@ -5508,6 +5538,9 @@ msgstr "Versão"
 
 msgid "View daily summary"
 msgstr "Ver resumo diário"
+
+msgid "View routine activity"
+msgstr "Ver acompanhamento por rotina"
 
 msgid "View weekly summary"
 msgstr "Ver resumo semanal"

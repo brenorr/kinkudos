@@ -51,9 +51,16 @@ A aba **Histórico** usa os filtros existentes de criança, atividade e período
 - Moedas aparecem pelo valor efetivo de `LedgerEntry.delta`. Para filtros e ordenação vale a data contábil em `local_date`, com a data local de `created_at` para registros legados. Os atalhos de sete e trinta dias incluem hoje e usam dias do calendário familiar.
 - A linha do tempo de consequências mostra o registro do episódio, a advertência, a proposta e a conclusão da reparação na data de cada ação. Débitos e estornos entram pelo extrato, uma vez por lançamento. O estorno tem data própria e referência ao lançamento original. A ação existente de estornar retorna aos filtros selecionados.
 
+## Acompanhamento por rotina
+
+O painel **Início** permite alternar para **Acompanhamento por rotina** mantendo o filtro de criança. A data selecionada encerra as quatro semanas do relatório, com Hoje como padrão. A janela usa a data local da ocorrência registrada. Para cada rotina, o painel mostra as ocorrências registradas, as conclusões com crédito confirmado e as ocorrências com pedidos de ajuda no período.
+
+A rotina vem do registro histórico da missão. As tarefas do catálogo são agrupadas pelo identificador, mesmo quando o título muda. Missões sem tarefa vinculada são agrupadas pelo título dentro da rotina. Os destaques de ajuda reúnem os registros da mesma tarefa do catálogo entre rotinas e mostram até cinco tarefas por criança, com a contagem e o total de ocorrências. Pedidos repetidos na mesma ocorrência contam uma vez.
+
+Algumas missões do catálogo só passam a ter uma ocorrência quando a criança as inicia. O painel usa os registros disponíveis e serve para ajustar rotinas e oferecer apoio.
+
 ## Entregas seguintes da Fase 12
 
-- **Acompanhamento por rotina.** Agrupar ocorrências registradas pela rotina armazenada na própria missão. Propor uma janela inicial de quatro semanas para mostrar, por tarefa, algo como “houve pedido de ajuda em 3 de 5 ocorrências registradas”. Usar o identificador da tarefa quando disponível e contar pedidos repetidos da mesma ocorrência uma vez. Algumas ocorrências de catálogo só existem depois de iniciadas, então a amostra cobre o que foi registrado. Evitar inferir ausências, atribuir notas ou usar esses números como critério de premiação.
 - **Orçamento de recompensas e configurações.** Reusar `FamilySettings.reward_budget_cents`, a moeda configurada e a regra de consumo mensal da loja real. Propor extrair a consulta compartilhada de `check_real_policy` para exibir o comprometido e o disponível com as mesmas regras de estorno da aprovação. Mostrar orçamento ausente, loja desativada e entregas pendentes com estados claros. A centralização começa por links para os formulários existentes.
 - **Exportação.** Propor CSV por criança e período, acessível a contas completas, usando os mesmos recortes do relatório. Começar com data, categoria e valores. Preservar escopo, evitar dados sensíveis das evidências e neutralizar fórmulas em colunas de texto livre antes de exportar.
 

@@ -75,9 +75,11 @@ from economy.models import (
 from economy.net import client_ip
 from economy.parent_history import HISTORY_FILTERS, activity_filters, history_date_range, history_page
 from economy.parent_summary import (
+    ROUTINE_PERIOD_DAYS,
     SummaryFilterForm,
     daily_activity,
     outstanding_deliveries,
+    routine_activity,
     weekly_activity,
 )
 from economy.services import (
@@ -748,15 +750,23 @@ def parent_dashboard(request):
             ],
         }
     if not is_caregiver:
+        summary_period = request.GET.get("summary-period")
+        summary_weekly = summary_period == "week"
+        summary_routines = summary_period == "routines"
         summary_filters = request.GET if {"summary-date", "summary-child"} & request.GET.keys() else None
+        if summary_routines and summary_filters is not None and not summary_filters.get("summary-date"):
+            summary_filters = summary_filters.copy()
+            summary_filters["summary-date"] = today.isoformat()
         summary_form = SummaryFilterForm(history_children, today, summary_filters, prefix="summary")
-        summary_weekly = request.GET.get("summary-period") == "week"
         if summary_weekly:
             summary_form.fields["date"].label = _("A date in the week")
+        elif summary_routines:
+            summary_form.fields["date"].label = _("End of period")
         context.update(
             caregiver_settings_context(request),
             summary_form=summary_form,
             summary_weekly=summary_weekly,
+            summary_routines=summary_routines,
             deliveries_pending=outstanding_deliveries(child_ids),
         )
         if not summary_form.is_bound or summary_form.is_valid():
@@ -777,6 +787,12 @@ def parent_dashboard(request):
                     summary_previous_week=previous_week if previous_week.year > 1 else None,
                     summary_next_week=next_week if next_week <= today else None,
                     summary_rows=weekly_activity(profiles, monday, min(sunday, today), zone),
+                )
+            elif summary_routines:
+                first_day = summary_day - timedelta(days=ROUTINE_PERIOD_DAYS - 1)
+                context.update(
+                    summary_routine_start=first_day,
+                    summary_rows=routine_activity(profiles, first_day, summary_day, zone),
                 )
             else:
                 context["summary_rows"] = daily_activity(profiles, summary_day, zone)

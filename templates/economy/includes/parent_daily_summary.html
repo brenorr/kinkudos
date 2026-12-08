@@ -3,21 +3,27 @@
   <p class="notice-block notice-info"><a href="{% url 'parent_reward_shops' %}#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a></p>
 {% endif %}
 <section class="panel parent-daily-summary" id="parent-daily-summary" aria-labelledby="daily-summary-heading">
-  <h2 id="daily-summary-heading">{% if summary_weekly %}{% translate "Weekly summary" %}{% else %}{% translate "Daily summary" %}{% endif %}</h2>
+  <h2 id="daily-summary-heading">{% if summary_routines %}{% translate "Routine activity" %}{% elif summary_weekly %}{% translate "Weekly summary" %}{% else %}{% translate "Daily summary" %}{% endif %}</h2>
   <nav class="guardian-actions parent-summary-nav" aria-label="{% translate 'Summary period' %}">
-    {% if summary_weekly %}
+    {% if summary_weekly or summary_routines %}
       <a class="button button-secondary" href="?summary-date={{ summary_day|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "View daily summary" %}</a>
-    {% else %}
+    {% endif %}
+    {% if not summary_weekly %}
       <a class="button button-secondary" href="?summary-period=week&amp;summary-date={{ summary_day|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "View weekly summary" %}</a>
+    {% endif %}
+    {% if not summary_routines %}
+      <a class="button button-secondary" href="?summary-period=routines&amp;summary-date={{ summary_day|date:'Y-m-d' }}&amp;summary-child={{ summary_child|default_if_none:''|urlencode }}#parent-daily-summary">{% translate "View routine activity" %}</a>
     {% endif %}
   </nav>
   <form action="{% url 'parent_dashboard' %}#parent-daily-summary" method="get" class="stack-form parent-summary-filters">
-    {% if summary_weekly %}<input type="hidden" name="summary-period" value="week">{% endif %}
+    {% if summary_weekly %}<input type="hidden" name="summary-period" value="week">{% elif summary_routines %}<input type="hidden" name="summary-period" value="routines">{% endif %}
     <div>{{ summary_form.date.as_field_group }}</div>
     <div>{{ summary_form.child.as_field_group }}</div>
     <button type="submit" class="button button-secondary">{% translate "Apply" %}</button>
   </form>
-  {% if summary_day and summary_weekly %}
+  {% if summary_day and summary_routines %}
+    {% include "economy/includes/parent_routine_summary.html" %}
+  {% elif summary_day and summary_weekly %}
     {% include "economy/includes/parent_weekly_summary.html" %}
   {% elif summary_day %}
     <p>{% if summary_day == today %}{% translate "Today" %} · {% endif %}<time datetime="{{ summary_day|date:'Y-m-d' }}">{{ summary_day|date:"SHORT_DATE_FORMAT" }}</time></p>

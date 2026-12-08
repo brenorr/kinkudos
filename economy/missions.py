@@ -23,12 +23,15 @@ EDITABLE = (MissionStatus.AVAILABLE, MissionStatus.IN_PROGRESS)
 WAITING = (MissionStatus.PENDING_APPROVAL, MissionStatus.IN_REVIEW)
 
 
-def credited_occurrences(occurrences):
-    credits = OccurrenceCredit.objects.filter(
+def has_occurrence_credit():
+    return Exists(OccurrenceCredit.objects.filter(
         child_id=OuterRef("child_id"),
         occurrence_key=Concat(Value("mission:"), Cast(OuterRef("pk"), CharField())),
-    )
-    return occurrences.filter(status=MissionStatus.COMPLETED).filter(Exists(credits))
+    ))
+
+
+def credited_occurrences(occurrences):
+    return occurrences.filter(status=MissionStatus.COMPLETED).filter(has_occurrence_credit())
 
 
 def _lock_child(child):

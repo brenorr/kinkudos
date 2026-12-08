@@ -1993,5 +1993,16 @@
   "Original transaction": "Lançamento original",
   "Last 7 days": "Últimos 7 dias",
   "Last 30 days": "Últimos 30 dias",
-  "Repair completed": "Reparação concluída"
+  "Repair completed": "Reparação concluída",
+  "Routine activity": "Acompanhamento por rotina",
+  "View routine activity": "Ver acompanhamento por rotina",
+  "End of period": "Fim do período",
+  "By routine": "Por rotina",
+  "No routine": "Sem rotina",
+  "Tasks with the most help requests": "Tarefas com mais pedidos de ajuda",
+  "Help requested in %(helped)s of %(registered)s recorded occurrences": "Houve pedido de ajuda em %(helped)s de %(registered)s ocorrências registradas",
+  "Completed %(completed)s of %(registered)s recorded occurrences": "Conclusões registradas em %(completed)s de %(registered)s ocorrências",
+  "Counts use the missions recorded in these four weeks. Repeated help requests for the same occurrence count once.": "O resumo considera as missões registradas nessas quatro semanas. Pedidos de ajuda repetidos na mesma ocorrência contam uma vez.",
+  "No help requests recorded in this period.": "Nenhum pedido de ajuda registrado neste período.",
+  "No mission occurrences recorded in this period.": "Nenhuma ocorrência de missão registrada neste período."
 }

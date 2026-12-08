@@ -658,8 +658,8 @@ de missões, aventuras, conquistas e solicitações.
 - [x] Histórico de XP.
 - [x] Histórico de moedas.
 - [x] Histórico de consequências.
-- [ ] Desempenho por rotina.
-- [ ] Identificação de tarefas que frequentemente exigem ajuda.
+- [x] Acompanhamento por rotina.
+- [x] Identificação de tarefas que frequentemente exigem ajuda.
 - [ ] Controle de orçamento de recompensas.
 - [ ] Configuração centralizada.
 - [ ] Exportação de dados.

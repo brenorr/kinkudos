@@ -1,0 +1,52 @@
+{% load i18n %}
+<p>
+  <time datetime="{{ summary_routine_start|date:'Y-m-d' }}">{{ summary_routine_start|date:"SHORT_DATE_FORMAT" }}</time>
+  –
+  <time datetime="{{ summary_day|date:'Y-m-d' }}">{{ summary_day|date:"SHORT_DATE_FORMAT" }}</time>
+</p>
+<p>{% translate "Counts use the missions recorded in these four weeks. Repeated help requests for the same occurrence count once." %}</p>
+<div class="guardian-grid parent-routine-grid">
+  {% for row in summary_rows %}
+    <section class="parent-summary-child">
+      <h3>{{ row.child.name }}</h3>
+      {% if row.routines %}
+        {% if row.help_highlights %}
+          <h4>{% translate "Tasks with the most help requests" %}</h4>
+          <ul class="guardian-links parent-routine-tasks">
+            {% for task in row.help_highlights %}
+              <li><strong>{{ task.title }}</strong>
+                <div>{% blocktranslate with helped=task.helped registered=task.registered %}Help requested in {{ helped }} of {{ registered }} recorded occurrences{% endblocktranslate %}</div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p>{% translate "No help requests recorded in this period." %}</p>
+        {% endif %}
+        <h4>{% translate "By routine" %}</h4>
+        {% for routine in row.routines %}
+          <details>
+            <summary>
+              <strong>{{ routine.name|default:_("No routine") }}</strong>
+              <span class="parent-routine-stats">
+                <span>{% blocktranslate with completed=routine.completed registered=routine.registered %}Completed {{ completed }} of {{ registered }} recorded occurrences{% endblocktranslate %}</span>
+                <span>{% blocktranslate with helped=routine.helped registered=routine.registered %}Help requested in {{ helped }} of {{ registered }} recorded occurrences{% endblocktranslate %}</span>
+              </span>
+            </summary>
+            <ul class="guardian-links parent-routine-tasks">
+              {% for task in routine.tasks %}
+                <li><strong>{{ task.title }}</strong>
+                  <div>{% blocktranslate with completed=task.completed registered=task.registered %}Completed {{ completed }} of {{ registered }} recorded occurrences{% endblocktranslate %}</div>
+                  <div>{% blocktranslate with helped=task.helped registered=task.registered %}Help requested in {{ helped }} of {{ registered }} recorded occurrences{% endblocktranslate %}</div>
+                </li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+      {% else %}
+        <p>{% translate "No mission occurrences recorded in this period." %}</p>
+      {% endif %}
+    </section>
+  {% empty %}
+    <p>{% translate "No children available." %}</p>
+  {% endfor %}
+</div>

@@ -1353,6 +1353,9 @@ details .stack-form, details .inline-form { margin-top: 14px; }
 .parent-summary-child > :is(p, details) { margin: 0; padding-block: 7px; }
 .parent-summary-child summary { cursor: pointer; }
 .parent-summary-child li small { display: block; }
+.parent-routine-grid > :only-child { grid-column: 1 / -1; }
+.parent-routine-tasks { margin-block: 8px 16px; }
+.parent-routine-stats { display: grid; gap: 2px; margin-inline-start: 1rem; font-size: .875rem; font-weight: 500; }
 .parent-summary-nav { margin-block-end: 12px; }
 .parent-daily-summary .guardian-actions .button { min-height: 44px; white-space: normal; }
 .parent-weekly-table { min-width: 0; overflow-x: auto; margin-block-start: 16px; }
