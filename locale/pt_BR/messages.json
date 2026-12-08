@@ -1984,5 +1984,14 @@
   "The weekly help total counts each mission occurrence once.": "O total semanal de ajuda conta cada ocorrência de missão uma vez.",
   "Ch.": "Cap.",
   "Camp.": "Camp.",
-  "Med.": "Med."
+  "Med.": "Med.",
+  "XP history": "Histórico de XP",
+  "Coin history": "Histórico de moedas",
+  "Consequence history": "Histórico de consequências",
+  "XP earned": "XP recebido",
+  "Repair proposed": "Reparação proposta",
+  "Original transaction": "Lançamento original",
+  "Last 7 days": "Últimos 7 dias",
+  "Last 30 days": "Últimos 30 dias",
+  "Repair completed": "Reparação concluída"
 }

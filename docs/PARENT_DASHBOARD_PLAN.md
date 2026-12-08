@@ -5,7 +5,7 @@ O resumo diário mostra ao responsável o que aconteceu hoje, o que precisa de a
 ## O que já existe
 
 - A aba **Início** já mostra as crianças, os pedidos de ajuda em missões e a fila de solicitações. A fila é renderizada por `pending_requests.html` e atualizada pelo endpoint `parent_pending_state`. Ela já inclui tarefas, recompensas e, para contas completas, conquistas.
-- A aba **Histórico** já reúne movimentos de moedas, recusas de tarefas e resgates, decisões sobre propostas e movimentações de metas. Ela tem filtros por criança, tipo e período. A view carrega e ordena os resultados antes de paginar. O resumo deve consultar as fontes diretamente com recortes pequenos, sem depender dessa lista.
+- A aba **Histórico** já reúne movimentos de moedas, recusas de tarefas e resgates, decisões sobre propostas e movimentações de metas. Ela tem filtros por criança, tipo e período. O histórico pagina no banco e carrega os detalhes da página solicitada. Os resumos consultam as fontes diretamente.
 - Os detalhes de aventuras, conquistas, consequências e loja já têm telas próprias. O resumo pode apontar para elas de acordo com a permissão da conta.
 
 [View do painel](../economy/views/parent_dashboard.py) · [Template do painel](../templates/economy/parent_dashboard.html) · [Fila de solicitações](../templates/economy/includes/pending_requests.html)
@@ -43,9 +43,16 @@ A aba **Início** alterna entre dia e semana e conserva o filtro de criança. A 
 
 Os totais por dia e por criança reaproveitam os mesmos critérios e datas do resumo diário. Pedidos de ajuda contam uma vez por ocorrência em cada dia e uma vez no total semanal, mesmo quando houve pedidos em dias diferentes. As pendências continuam com o recorte atual.
 
+## Histórico de XP, moedas e consequências
+
+A aba **Histórico** usa os filtros existentes de criança, atividade e período. Os tipos **Histórico de XP**, **Histórico de moedas** e **Histórico de consequências** também aparecem no filtro de atividade. A linha do tempo geral reúne essas fontes com as decisões e os eventos já exibidos.
+
+- XP aparece pelo valor efetivamente recebido em `OccurrenceCredit`, na data de concessão. Uma missão com XP e moedas tem registros próprios para cada um.
+- Moedas aparecem pelo valor efetivo de `LedgerEntry.delta`. Para filtros e ordenação vale a data contábil em `local_date`, com a data local de `created_at` para registros legados. Os atalhos de sete e trinta dias incluem hoje e usam dias do calendário familiar.
+- A linha do tempo de consequências mostra o registro do episódio, a advertência, a proposta e a conclusão da reparação na data de cada ação. Débitos e estornos entram pelo extrato, uma vez por lançamento. O estorno tem data própria e referência ao lançamento original. A ação existente de estornar retorna aos filtros selecionados.
+
 ## Entregas seguintes da Fase 12
 
-- **XP, moedas e consequências.** Apresentar XP efetivamente concedido por `OccurrenceCredit.created_at` e moedas efetivamente movimentadas por `LedgerEntry.delta`. Usar `local_date` do lançamento quando registrada e a data local de `created_at` para o legado sem essa informação. Identificar estornos como operações próprias. Exibir consequências a partir de `ConsequenceEpisode`, `RepairAction` e do débito associado, preservando a distinção entre advertência, reparação e efeito no saldo.
 - **Acompanhamento por rotina.** Agrupar ocorrências registradas pela rotina armazenada na própria missão. Propor uma janela inicial de quatro semanas para mostrar, por tarefa, algo como “houve pedido de ajuda em 3 de 5 ocorrências registradas”. Usar o identificador da tarefa quando disponível e contar pedidos repetidos da mesma ocorrência uma vez. Algumas ocorrências de catálogo só existem depois de iniciadas, então a amostra cobre o que foi registrado. Evitar inferir ausências, atribuir notas ou usar esses números como critério de premiação.
 - **Orçamento de recompensas e configurações.** Reusar `FamilySettings.reward_budget_cents`, a moeda configurada e a regra de consumo mensal da loja real. Propor extrair a consulta compartilhada de `check_real_policy` para exibir o comprometido e o disponível com as mesmas regras de estorno da aprovação. Mostrar orçamento ausente, loja desativada e entregas pendentes com estados claros. A centralização começa por links para os formulários existentes.
 - **Exportação.** Propor CSV por criança e período, acessível a contas completas, usando os mesmos recortes do relatório. Começar com data, categoria e valores. Preservar escopo, evitar dados sensíveis das evidências e neutralizar fórmulas em colunas de texto livre antes de exportar.

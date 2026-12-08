@@ -655,9 +655,9 @@ de missões, aventuras, conquistas e solicitações.
 - [x] Resumo semanal.
 - [ ] Missões pendentes de aprovação.
 - [ ] Recompensas pendentes.
-- [ ] Histórico de XP.
-- [ ] Histórico de moedas.
-- [ ] Histórico de consequências.
+- [x] Histórico de XP.
+- [x] Histórico de moedas.
+- [x] Histórico de consequências.
 - [ ] Desempenho por rotina.
 - [ ] Identificação de tarefas que frequentemente exigem ajuda.
 - [ ] Controle de orçamento de recompensas.

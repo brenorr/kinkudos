@@ -3,6 +3,9 @@
   {% elif entry.history_type == "reward_decision" %}<use href="#icon-gift"></use>
   {% elif entry.history_type == "goal_event" %}<use href="#icon-bullseye"></use>
   {% elif entry.history_type == "proposal_decision" %}{% if entry.proposal_type == "goal" %}<use href="#icon-bullseye"></use>{% else %}<use href="#icon-gift"></use>{% endif %}
+  {% elif entry.history_type == "xp" %}<use href="#icon-bullseye"></use>
+  {% elif entry.history_type == "episode" or entry.history_type == "warning" %}<use href="#icon-circle-info"></use>
+  {% elif entry.history_type == "repair_proposed" or entry.history_type == "repair_completed" %}<use href="#icon-list-check"></use>
   {% elif entry.kind == "task" or entry.kind == "assigned_task" %}<use href="#icon-list-check"></use>
   {% elif entry.kind == "penalty" %}<use href="#icon-circle-minus"></use>
   {% elif entry.kind == "reward" %}<use href="#icon-gift"></use>

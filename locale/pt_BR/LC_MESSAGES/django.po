@@ -1249,6 +1249,9 @@ msgstr "Consequência em moedas estornada"
 msgid "Coin debit recorded"
 msgstr "Débito de moedas registrado"
 
+msgid "Coin history"
+msgstr "Histórico de moedas"
+
 msgid "Coin limits"
 msgstr "Limites de moedas"
 
@@ -1380,6 +1383,9 @@ msgstr "Conecte-se através de uma casa permitida ou rede VPN e tente novamente.
 
 msgid "Connect to your home network or VPN and try again."
 msgstr "Conecte-se à sua rede doméstica ou VPN e tente novamente."
+
+msgid "Consequence history"
+msgstr "Histórico de consequências"
 
 msgid "Consequences and encouragement"
 msgstr "Consequências e incentivos"
@@ -2581,6 +2587,12 @@ msgstr "Idioma"
 msgid "Last"
 msgstr "Último"
 
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+msgid "Last 7 days"
+msgstr "Últimos 7 dias"
+
 msgid "Last advance: level %(previous)s to %(current)s"
 msgstr "Último avanço: nível %(previous)s para %(current)s"
 
@@ -3274,6 +3286,9 @@ msgstr "Organização"
 msgid "Origin day"
 msgstr "Dia de origem"
 
+msgid "Original transaction"
+msgstr "Lançamento original"
+
 msgid "Other behavior"
 msgstr "Outro comportamento"
 
@@ -3838,8 +3853,14 @@ msgstr "Mudar o nome do dispositivo"
 msgid "Repair action recorded."
 msgstr "Reparação registrada."
 
+msgid "Repair completed"
+msgstr "Reparação concluída"
+
 msgid "Repair completed."
 msgstr "Reparação concluída."
+
+msgid "Repair proposed"
+msgstr "Reparação proposta"
 
 msgid "Repeat"
 msgstr "Repetir"
@@ -5652,6 +5673,12 @@ msgstr "Fator da curva de XP"
 
 msgid "XP curve saved."
 msgstr "Curva de XP salva."
+
+msgid "XP earned"
+msgstr "XP recebido"
+
+msgid "XP history"
+msgstr "Histórico de XP"
 
 msgid "XP reward"
 msgstr "Recompensa em XP"

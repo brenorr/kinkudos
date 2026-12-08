@@ -1,0 +1,14 @@
+{% load i18n l10n %}
+{% with episode=entry.history_episode %}
+<div>
+  <strong>{{ entry.child.name }} · {{ episode.category_label }}</strong>
+  <small>{{ entry.history_timestamp|date:"SHORT_DATETIME_FORMAT" }} ·
+    {% if entry.history_type == "episode" %}{% translate "Episode recorded" %}
+    {% elif entry.history_type == "warning" %}{% translate "Warning" %}
+    {% elif entry.history_type == "repair_proposed" %}{% translate "Repair proposed" %}
+    {% else %}{% translate "Repair completed" %}{% endif %}
+  </small>
+  <a href="{% url 'parent_child_consequences' entry.child.pk %}?episode={{ episode.pk|unlocalize }}">{% translate "Open episode" %}</a>
+</div>
+<span class="history-row-actions">{% include "economy/includes/history_kind_icon.html" %}</span>
+{% endwith %}

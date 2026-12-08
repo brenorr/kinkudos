@@ -1,4 +1,5 @@
 
+from urllib.parse import urlencode
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from django.contrib import messages
@@ -73,6 +74,7 @@ from economy.push import (
     notify_task_decision,
     notify_task_revision,
 )
+from economy.parent_history import HISTORY_FILTERS
 from economy.services import (
     add_saved_points,
     apply_assignment_preset,
@@ -649,7 +651,11 @@ def parent_reverse_ledger_entry(request, entry_id):
         messages.success(request, _("Transaction reversed."))
     if request.POST.get("from_consequences") == "1" and entry.source_type == "consequence_episode":
         return redirect("parent_child_consequences", child_id=entry.child_id)
-    return redirect(f"{reverse('parent_dashboard')}#parent-history")
+    params = urlencode([(key, request.POST[key]) for key in HISTORY_FILTERS if request.POST.get(key)])
+    dashboard = reverse("parent_dashboard")
+    if params:
+        dashboard = f"{dashboard}?{params}"
+    return redirect(f"{dashboard}#parent-history")
 
 
 def _apply_consequence(request, child, form, *, fixed_penalty_id=None):

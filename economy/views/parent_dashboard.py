@@ -1,6 +1,6 @@
 import hashlib
 import json
-from datetime import date, datetime, time, timedelta
+from datetime import timedelta
 from urllib.parse import urlencode
 
 from django.conf import settings
@@ -59,7 +59,6 @@ from economy.models import (
     GoalCompletionRequest,
     GoalMode,
     GoalStatus,
-    LedgerEntry,
     LedgerKind,
     LevelUnlock,
     MissionHelpRequest,
@@ -70,11 +69,11 @@ from economy.models import (
     Reward,
     RewardRequest,
     SavingsGoal,
-    SavingsGoalEvent,
     Task,
     TaskClaim,
 )
 from economy.net import client_ip
+from economy.parent_history import HISTORY_FILTERS, activity_filters, history_date_range, history_page
 from economy.parent_summary import (
     SummaryFilterForm,
     daily_activity,
@@ -376,34 +375,9 @@ def parent_dashboard(request):
     for child in children:
         child.open_consequence_episodes = list(child.consequence_episodes.filter(debit__isnull=True)[:10])
     today = timezone.localdate()
-    history_date = request.GET.get("history_date", "any").strip()
-    history_custom_start = request.GET.get("history_start", "").strip()
-    history_custom_end = request.GET.get("history_end", "").strip()
-    history_date_error = ""
-    if (history_custom_start or history_custom_end) and history_date != "custom":
-        history_date = "custom"
-    history_cutoff = None
-    history_end_at = None
-    if history_date == "week":
-        history_cutoff = timezone.now() - timedelta(days=7)
-    elif history_date == "month":
-        history_cutoff = timezone.now() - timedelta(days=30)
-    elif history_date == "custom":
-        try:
-            start = date.fromisoformat(history_custom_start) if history_custom_start else None
-            end = date.fromisoformat(history_custom_end) if history_custom_end else None
-            if start and end and start > end:
-                history_date_error = _("From date must not be later than To date.")
-            if start and not history_date_error:
-                history_cutoff = timezone.make_aware(datetime.combine(start, time.min))
-            if end and not history_date_error:
-                history_end_at = timezone.make_aware(datetime.combine(end, time.max))
-        except ValueError:
-            history_date_error = _("Enter a valid date range.")
-    elif history_date != "any":
-        history_date = "any"
-        history_custom_start = ""
-        history_custom_end = ""
+    history_date, history_custom_start, history_custom_end, history_start, history_end, history_date_error = (
+        history_date_range(request.GET, today)
+    )
     all_goals = list(
         SavingsGoal.objects.filter(child__is_active=True, child_id__in=child_ids or [-1])
         .select_related("child")
@@ -486,12 +460,6 @@ def parent_dashboard(request):
                 for item in batch.items.all()
             )
     history_children = list(accessible_children_qs(request).order_by("name"))
-    if child_ids:
-        ledger_child_filter = {"child_id__in": child_ids}
-        goal_child_filter = {"goal__child_id__in": child_ids}
-    else:
-        ledger_child_filter = {"child_id__in": [-1]}
-        goal_child_filter = {"goal__child_id__in": [-1]}
     feedback_status = request.GET.get("feedback_status", "active").strip()
     feedback_type = request.GET.get("feedback_type", "").strip()
     feedback_query = FeedbackReport.objects.select_related("parent", "child")
@@ -512,138 +480,28 @@ def parent_dashboard(request):
     )
     history_child_id = request.GET.get("history_child", "").strip()
     history_activity = request.GET.get("history_activity", "").strip()
-    ledger_query = LedgerEntry.objects.filter(**ledger_child_filter).select_related(
-        "child", "actor", "reversal"
-    )
-    if history_cutoff is not None:
-        ledger_query = ledger_query.filter(created_at__gte=history_cutoff)
-    if history_end_at is not None:
-        ledger_query = ledger_query.filter(created_at__lte=history_end_at)
-    reward_decisions = RewardRequest.objects.filter(
-        status__in=[RequestStatus.APPROVED, RequestStatus.REJECTED],
-        decided_at__isnull=False,
-        **ledger_child_filter,
-    ).select_related("child", "decided_by")
-    if history_cutoff is not None:
-        reward_decisions = reward_decisions.filter(decided_at__gte=history_cutoff)
-    if history_end_at is not None:
-        reward_decisions = reward_decisions.filter(decided_at__lte=history_end_at)
-    task_decisions = TaskClaim.objects.filter(
-        status=RequestStatus.REJECTED,
-        decided_at__isnull=False,
-        **ledger_child_filter,
-    ).select_related("child", "decided_by", "task")
-    if history_cutoff is not None:
-        task_decisions = task_decisions.filter(decided_at__gte=history_cutoff)
-    if history_end_at is not None:
-        task_decisions = task_decisions.filter(decided_at__lte=history_end_at)
-    proposal_decisions = Proposal.objects.filter(
-        status__in=[RequestStatus.APPROVED, RequestStatus.REJECTED],
-        decided_at__isnull=False,
-        **ledger_child_filter,
-    ).select_related("child", "decided_by")
-    if history_cutoff is not None:
-        proposal_decisions = proposal_decisions.filter(decided_at__gte=history_cutoff)
-    if history_end_at is not None:
-        proposal_decisions = proposal_decisions.filter(decided_at__lte=history_end_at)
-    goal_events_query = SavingsGoalEvent.objects.filter(
-        goal__child__is_active=True,
-        **goal_child_filter,
-    ).select_related("goal", "goal__child", "actor")
-    if history_cutoff is not None:
-        goal_events_query = goal_events_query.filter(created_at__gte=history_cutoff)
-    if history_end_at is not None:
-        goal_events_query = goal_events_query.filter(created_at__lte=history_end_at)
-    activity_kinds = {
-        "tasks": [LedgerKind.TASK, LedgerKind.ASSIGNED_TASK],
-        "penalties": [LedgerKind.PENALTY],
-        "rewards": [LedgerKind.REWARD],
-        "gifts": [LedgerKind.GIFT],
-        "scratch": [LedgerKind.LOTTERY],
-        "adjustments": [LedgerKind.ADJUSTMENT, LedgerKind.BIRTHDAY, LedgerKind.REFUND],
-        "goals": [
-            LedgerKind.SAVINGS_TRANSFER,
-            LedgerKind.SAVINGS_RETURN,
-            LedgerKind.GOAL_COMPLETION,
-        ],
-    }
-    if history_activity in activity_kinds:
-        ledger_query = ledger_query.filter(kind__in=activity_kinds[history_activity])
-        if history_activity != "goals":
-            goal_events_query = goal_events_query.none()
-        if history_activity != "rewards":
-            reward_decisions = reward_decisions.none()
-        if history_activity != "tasks":
-            task_decisions = task_decisions.none()
-        if history_activity == "goals":
-            proposal_decisions = proposal_decisions.filter(proposal_type=ProposalType.GOAL)
-        elif history_activity == "rewards":
-            proposal_decisions = proposal_decisions.filter(proposal_type=ProposalType.REWARD)
-        else:
-            proposal_decisions = proposal_decisions.none()
-    elif history_activity:
+    history_options = activity_filters()
+    if history_activity not in history_options:
         history_activity = ""
-    if history_child_id.isdigit() and any(
-        child.pk == int(history_child_id) for child in history_children
-    ):
-        ledger_query = ledger_query.filter(child_id=int(history_child_id))
-        reward_decisions = reward_decisions.filter(child_id=int(history_child_id))
-        task_decisions = task_decisions.filter(child_id=int(history_child_id))
-        proposal_decisions = proposal_decisions.filter(child_id=int(history_child_id))
-        goal_events_query = goal_events_query.filter(
-            goal__child_id=int(history_child_id)
-        )
-    else:
-        history_child_id = ""
-    ledger_entries = list(ledger_query.order_by("-created_at", "-pk"))
-    reward_decisions = list(reward_decisions.order_by("-decided_at", "-pk"))
-    reward_decisions_by_id = {
-        reward_request.pk: reward_request
-        for reward_request in reward_decisions
+    history_children_by_id = {str(child.pk): child for child in history_children}
+    history_child_error = history_child_id and history_child_id not in history_children_by_id
+    history_child_ids = child_ids
+    if history_child_error or history_date_error:
+        history_child_ids = []
+    elif history_child_id:
+        history_child_ids = [history_children_by_id[history_child_id].pk]
+    ledger_page = history_page(
+        history_child_ids, history_activity, request.GET.get("history_page", 1), history_start, history_end,
+    )
+    reward_source_ids = [
+        entry.source_id for entry in ledger_page if entry.history_type == "ledger"
+        and entry.kind == LedgerKind.REWARD and entry.source_type in ("", "reward_request") and entry.source_id
+    ]
+    reward_decisions = {
+        (order.pk, order.child_id): order for order in RewardRequest.objects.filter(
+            pk__in=reward_source_ids, child_id__in=history_child_ids, status=RequestStatus.APPROVED,
+        ).select_related("decided_by")
     }
-    for entry in ledger_entries:
-        entry.history_type = "ledger"
-        entry.reward_request = (
-            reward_decisions_by_id.get(entry.source_id)
-            if entry.kind == LedgerKind.REWARD and entry.source_id
-            else None
-        )
-        entry.history_timestamp = entry.created_at
-    rejected_reward_decisions = []
-    for reward_request in reward_decisions:
-        if reward_request.status != RequestStatus.REJECTED:
-            continue
-        reward_request.history_type = "reward_decision"
-        reward_request.history_timestamp = reward_request.decided_at
-        rejected_reward_decisions.append(reward_request)
-    rejected_task_decisions = []
-    for task_claim in task_decisions.order_by("-decided_at", "-pk"):
-        task_claim.history_type = "task_decision"
-        task_claim.history_timestamp = task_claim.decided_at
-        rejected_task_decisions.append(task_claim)
-    proposal_history = list(proposal_decisions.order_by("-decided_at", "-pk"))
-    for proposal in proposal_history:
-        proposal.history_type = "proposal_decision"
-        proposal.history_timestamp = proposal.decided_at
-    goal_events = list(goal_events_query.order_by("-created_at", "-pk"))
-    for event in goal_events:
-        event.history_type = "goal_event"
-        event.history_timestamp = event.created_at
-        event.child = event.goal.child
-    history_entries = sorted(
-        [
-            *ledger_entries,
-            *rejected_reward_decisions,
-            *rejected_task_decisions,
-            *proposal_history,
-            *goal_events,
-        ],
-        key=lambda entry: (entry.history_timestamp, entry.pk),
-        reverse=True,
-    )
-    ledger_page = Paginator(history_entries, 10).get_page(
-        request.GET.get("history_page", 1)
-    )
     task_source_ids = [
         entry.source_id
         for entry in ledger_page.object_list
@@ -654,13 +512,13 @@ def parent_dashboard(request):
         )
     ]
     history_claims = {
-        claim.pk: claim
+        (claim.pk, claim.child_id): claim
         for claim in TaskClaim.objects.filter(pk__in=task_source_ids).select_related(
             "decided_by"
         )
     }
     occurrence_claims = {
-        claim.occurrence_id: claim
+        (claim.occurrence_id, claim.child_id): claim
         for claim in TaskClaim.objects.filter(occurrence_id__in=[
             entry.source_id for entry in ledger_page.object_list
             if entry.history_type == "ledger" and entry.source_type == "occurrence"
@@ -676,21 +534,28 @@ def parent_dashboard(request):
         )
     ]
     history_assigned_tasks = {
-        item.pk: item
+        (item.pk, item.batch.child_id): item
         for item in AssignedTask.objects.filter(pk__in=assigned_task_source_ids).select_related(
             "batch__assigned_by"
         )
     }
     for entry in ledger_page.object_list:
         if entry.history_type == "ledger":
+            entry.reward_request = None
+            if entry.kind == LedgerKind.REWARD:
+                order = getattr(entry, "real_redemption", None)
+                if order and order.child_id == entry.child_id:
+                    entry.reward_request = order
+                else:
+                    entry.reward_request = reward_decisions.get((entry.source_id, entry.child_id))
             entry.task_claim = (
-                history_claims.get(entry.source_id)
+                history_claims.get((entry.source_id, entry.child_id))
                 if entry.kind == LedgerKind.TASK and entry.source_type in ("", "task_claim")
                 else None
             )
             if entry.source_type == "occurrence":
-                entry.task_claim = occurrence_claims.get(entry.source_id)
-            entry.assigned_task = history_assigned_tasks.get(entry.source_id)
+                entry.task_claim = occurrence_claims.get((entry.source_id, entry.child_id))
+            entry.assigned_task = history_assigned_tasks.get((entry.source_id, entry.child_id))
             actor = entry.actor
             actor_label = ""
             if entry.kind == LedgerKind.TASK:
@@ -715,29 +580,22 @@ def parent_dashboard(request):
                 actor_label = _("Added by") if entry.kind == LedgerKind.SAVINGS_TRANSFER else _("Approved by")
             entry.history_actor = actor
             entry.history_actor_label = actor_label if actor else ""
-    for proposal in proposal_history:
-        proposal.history_actor_label = _("Approved by") if proposal.status == RequestStatus.APPROVED else _("Rejected by")
-    for event in goal_events:
-        event.history_actor_label = {
-            GoalActivityType.CREATED: _("Added by"),
-            GoalActivityType.CLOSED: _("Deleted by"),
-            GoalActivityType.RETURNED: _("Returned by"),
-            GoalActivityType.CURRENT_CHANGED: _("Adjusted by"),
-            GoalActivityType.MODE_SELECTED: _("Adjusted by"),
-            GoalActivityType.COMPLETED: _("Approved by"),
-        }.get(event.event_type, _("Added by")) if event.actor else ""
+        elif entry.history_type == "proposal_decision":
+            entry.history_actor_label = _("Approved by") if entry.status == RequestStatus.APPROVED else _("Rejected by")
+        elif entry.history_type == "goal_event":
+            entry.history_actor_label = {
+                GoalActivityType.CREATED: _("Added by"),
+                GoalActivityType.CLOSED: _("Deleted by"),
+                GoalActivityType.RETURNED: _("Returned by"),
+                GoalActivityType.CURRENT_CHANGED: _("Adjusted by"),
+                GoalActivityType.MODE_SELECTED: _("Adjusted by"),
+                GoalActivityType.COMPLETED: _("Approved by"),
+            }.get(entry.event_type, _("Added by")) if entry.actor else ""
     history_preserved_params = [
         (key, value)
         for key in request.GET
         if key
-        not in {
-            "history_child",
-            "history_page",
-            "history_date",
-            "history_activity",
-            "history_start",
-            "history_end",
-        }
+        not in HISTORY_FILTERS
         for value in request.GET.getlist(key)
     ]
     history_pagination_params = [
@@ -752,19 +610,8 @@ def parent_dashboard(request):
     history_pagination_query = urlencode(history_pagination_params)
     if history_pagination_query:
         history_pagination_query += "&"
-    history_child_name = next(
-        (child.name for child in history_children if str(child.pk) == history_child_id),
-        "",
-    )
-    history_activity_label = {
-        "tasks": _("Tasks"),
-        "penalties": _("Penalties"),
-        "rewards": _("Rewards"),
-        "goals": _("Goals"),
-        "gifts": _("Gifts"),
-        "scratch": _("Surprise cards"),
-        "adjustments": _("Point adjustments"),
-    }.get(history_activity, "")
+    history_child = history_children_by_id.get(history_child_id)
+    history_child_name = history_child.name if history_child else ""
     pending_requests = _pending_request_items(
         goals_by_child, child_ids=child_ids, include_achievements=not is_caregiver,
     )
@@ -815,8 +662,11 @@ def parent_dashboard(request):
             "history_custom_start": history_custom_start,
             "history_custom_end": history_custom_end,
             "history_date_error": history_date_error,
+            "history_child_error": history_child_error,
+            "history_options": history_options.items(),
+            "history_return_params": [(key, request.GET[key]) for key in HISTORY_FILTERS if request.GET.get(key)],
             "history_activity": history_activity,
-            "history_activity_label": history_activity_label,
+            "history_activity_label": history_options.get(history_activity, ""),
             "history_filter_count": sum(
                 bool(value)
                 for value in (
