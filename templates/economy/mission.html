@@ -1,13 +1,22 @@
 {% extends "economy/base.html" %}
 {% load i18n l10n %}
 {% block title %}{{ mission.title }} – {{ project_name }}{% endblock %}
-{% block body_class %}theme-{{ mission.child.theme }} child-area{% endblock %}
+{% block body_class %}theme-{{ mission.child.theme }} child-area{% if focus_mode %} mission-focus-mode{% endif %}{% endblock %}
 {% block child_state_signature %}{{ state_signature }}{% endblock %}
+{% block site_footer %}{% if not focus_mode %}{{ block.super }}{% endif %}{% endblock %}
 {% block content %}
-<section class="panel">
-  <a class="button button-secondary" href="{% url 'child_dashboard' %}#darbai">{% translate "Back to tasks" %}</a>
-  {% if mission.campaignactivity %}<a class="button button-secondary" href="{% url 'child_adventures' %}#run-{{ mission.campaignactivity.run_id|unlocalize }}">{% translate "Adventure map" %}</a>{% endif %}
+<section class="panel mission-workspace" data-mission-workspace>
+  <nav class="guardian-actions mission-navigation" aria-label="{% translate 'Mission navigation' %}">
+    <a class="button button-secondary" href="{% url 'child_dashboard' %}#hoje">{% translate "Back to today" %}</a>
+    {% if mission.campaignactivity %}<a class="button button-secondary" href="{% url 'child_adventures' %}#run-{{ mission.campaignactivity.run_id|unlocalize }}">{% translate "Adventure map" %}</a>{% endif %}
+    {% if focus_mode %}
+      <a class="button button-secondary" href="{% url 'child_mission' mission.pk %}">{% if checklist_total %}{% translate "View all steps" %}{% else %}{% translate "Exit focus mode" %}{% endif %}</a>
+    {% else %}
+      <a class="button button-secondary" href="{{ focus_entry_url }}">{% translate "Open focus mode" %}</a>
+    {% endif %}
+  </nav>
   <h1>{{ mission.title }}</h1>
+  {% if not focus_mode %}
   {% if mission.routine %}<p>{{ mission.routine }}</p>{% endif %}
   {% if mission.task.category %}<p>{{ mission.task.category }}</p>{% endif %}
   {% if mission.is_surprise %}<p>{% translate "Surprise mission" %}</p>
@@ -16,18 +25,28 @@
   {% if narrative_assignment and mission.assignment.batch.assigned_by %}
     {% include "economy/includes/guardian_identity.html" with guardian=mission.assignment.batch.assigned_by show_avatar=True only %}
   {% endif %}
+  {% endif %}
   <p class="status-pill">{{ mission.get_status_display }}</p>
-  {% if mission.instructions %}<div>{{ mission.instructions|linebreaks }}</div>{% endif %}
-  {% if mission.suggested_at %}<p>{% translate "Suggested time" %} {{ mission.suggested_at|time:"TIME_FORMAT" }}</p>{% endif %}
+  {% if unavailable %}<p class="notice-block notice-info">{{ unavailable }}</p>{% endif %}
+  {% if mission.instructions and focus_mode and checklist_total %}
+    <details><summary>{% translate "Mission instructions" %}</summary>{{ mission.instructions|linebreaks }}</details>
+  {% elif mission.instructions %}<div>{{ mission.instructions|linebreaks }}</div>{% endif %}
+  <div class="notice-block notice-info mission-refresh" data-mission-refresh hidden>
+    <p role="status" data-mission-refresh-status
+      data-available="{% translate 'This mission has an update.' %}"
+      data-save-first="{% translate 'Save your changes before refreshing this mission.' %}"></p>
+    <button class="button button-secondary" type="button" data-mission-refresh-button>{% translate "Refresh mission" %}</button>
+  </div>
+  {% if mission.suggested_at and not focus_mode %}<p>{% translate "Suggested time" %} {{ mission.suggested_at|time:"TIME_FORMAT" }}</p>{% endif %}
   {% if mission.deadline %}<p>{% translate "Deadline" %} {{ mission.deadline|date:"SHORT_DATETIME_FORMAT" }}</p>{% endif %}
   {% if receipt %}
     <p>{% blocktranslate with xp=receipt.xp coins=receipt.coin_entry.delta %}Mission complete. You earned {{ xp }} XP and {{ coins }} coins.{% endblocktranslate %}</p>
-  {% else %}
+  {% elif not focus_mode %}
     <p>{% blocktranslate with xp=mission.xp coins=mission.coins %}{{ xp }} XP and {{ coins }} coins{% endblocktranslate %}</p>
   {% endif %}
   {% if claim.revision_note %}<p>{{ claim.revision_note }}</p>{% endif %}
   {% if claim.rejection_reason %}<p>{{ claim.rejection_reason }}</p>{% endif %}
-  {% if mission.cooperative_participants %}
+  {% if mission.cooperative_participants and not focus_mode %}
     <p>{% translate "Participants" %} · {{ mission.cooperative_participants }}</p>
   {% endif %}
   {% if latest_help.response %}
@@ -37,59 +56,87 @@
       {% include "economy/includes/guardian_identity.html" with guardian=latest_help.response.author show_avatar=True only %}
     </section>
   {% endif %}
-  {% if can_edit and mission.timer_minutes %}
-    <div data-mission-timer="{{ mission.timer_minutes }}">
-      <output aria-live="off" aria-label="{% translate 'Focus timer' %}"></output>
-      <button class="button button-secondary" type="button" data-timer-toggle data-start="{% translate 'Start timer' %}" data-pause="{% translate 'Pause timer' %}">{% translate "Start timer" %}</button>
-    </div>
+  {% if checklist_total %}
+    <p class="mission-progress">{% blocktranslate with done=checklist_done total=checklist_total %}{{ done }} of {{ total }} steps completed{% endblocktranslate %}</p>
   {% endif %}
-  {% if mission.checklist %}
+  {% if focus_mode and focus_step %}
+    <section class="mission-focus-step" aria-labelledby="mission-step-heading">
+      <h2 id="mission-step-heading">{% blocktranslate with step=focus_step.number total=checklist_total %}Step {{ step }} of {{ total }}{% endblocktranslate %}</h2>
+      <p class="mission-step-text">{{ focus_step.text }}</p>
+      {% if focus_step.checked %}<p>{% translate "Step completed" %}</p>{% endif %}
+      {% if can_edit %}
+        <form method="post" action="{% url 'child_mission_action' mission.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="view" value="focus">
+          <input type="hidden" name="step" value="{{ focus_step.number|unlocalize }}">
+          <input type="hidden" name="checked" value="{% if focus_step.checked %}0{% else %}1{% endif %}">
+          <button class="button {% if focus_step.checked %}button-secondary{% else %}button-primary{% endif %}" name="action" value="step">{% if focus_step.checked %}{% translate "Unmark step" %}{% else %}{% translate "Mark step complete" %}{% endif %}</button>
+        </form>
+      {% endif %}
+      {% if focus_step.previous or focus_step.next %}
+        <nav class="guardian-actions" aria-label="{% translate 'Checklist steps' %}">
+          {% if focus_step.previous %}<a class="button button-secondary" href="{{ focus_step.previous }}">{% translate "Previous step" %}</a>{% endif %}
+          {% if focus_step.next %}<a class="button button-secondary" href="{{ focus_step.next }}">{% translate "Next step" %}</a>{% endif %}
+        </nav>
+      {% endif %}
+    </section>
+  {% elif focus_mode and checklist_total %}
+    <p>{% translate "All steps are completed." %}</p>
+    <a class="button button-secondary" href="{{ focus_review_url }}">{% translate "Review steps" %}</a>
+  {% endif %}
+  {% if mission.checklist and not focus_mode %}
     <form method="post" action="{% url 'child_mission_action' mission.pk %}" class="stack-form">
       {% csrf_token %}
       <input type="hidden" name="action" value="checklist">
       <fieldset>
         <legend>{% translate "Checklist" %}</legend>
         {% for step in mission.checklist %}
-          <details name="mission-focus-{{ mission.pk }}"{% if forloop.first %} open{% endif %}>
-            <summary>{% translate "Step" %} {{ forloop.counter }}</summary>
-            <label class="checkbox-field">
-              <input type="checkbox" name="steps" value="{{ forloop.counter0 }}"{% if forloop.counter0 in mission.checked_steps %} checked{% endif %}{% if not can_edit %} disabled{% endif %}>
+            <label class="checkbox-field mission-checklist-step">
+              <input type="checkbox" name="steps" value="{{ forloop.counter0|unlocalize }}"{% if forloop.counter0 in mission.checked_steps %} checked{% endif %}{% if not can_edit %} disabled{% endif %}>
               {{ step }}
             </label>
-          </details>
         {% endfor %}
       </fieldset>
       {% if can_edit %}<button class="button button-secondary" type="submit">{% translate "Save checklist" %}</button>{% endif %}
     </form>
   {% endif %}
-  {% if can_submit %}
+  {% if can_help %}
+    <form method="post" action="{% url 'child_mission_action' mission.pk %}">
+      {% csrf_token %}
+      {% if focus_mode %}<input type="hidden" name="view" value="focus">{% if focus_step %}<input type="hidden" name="step" value="{{ focus_step.number|unlocalize }}">{% endif %}{% endif %}
+      {% if latest_help.answered_at %}<input type="hidden" name="reopen_after" value="{{ latest_help.pk|unlocalize }}">{% endif %}
+      <button class="button button-secondary" name="action" value="help"{% if latest_help and not latest_help.answered_at %} disabled{% endif %}>{% if latest_help.answered_at %}{% translate "Ask for help again" %}{% elif latest_help %}{% translate "Help requested." %}{% else %}{% translate "Ask for help" %}{% endif %}</button>
+    </form>
+  {% endif %}
+  {% if can_edit and mission.timer_minutes %}
+    {% include "economy/includes/mission_timer.html" %}
+  {% endif %}
+  {% if can_send %}
     <form method="post" action="{% url 'child_mission_action' mission.pk %}" enctype="multipart/form-data" class="stack-form">
       {% csrf_token %}
       <input type="hidden" name="action" value="submit">
+      {% if focus_mode %}<input type="hidden" name="view" value="focus">{% endif %}
       <label>{% translate "What I did" %}<textarea class="field-control" name="child_note" maxlength="200" rows="2"></textarea></label>
       <label>{% translate "Optional photo" %}<input class="field-control" type="file" name="proof" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
       <button class="button button-primary" type="submit">{% if mission.requires_approval %}{% translate "Send for approval" %}{% else %}{% translate "Complete mission" %}{% endif %}</button>
     </form>
-  {% elif mission.status == 'in_review' and claim %}
+  {% elif can_resubmit %}
     <form method="post" action="{% url 'child_resubmit_task' claim.pk %}" enctype="multipart/form-data" class="stack-form">
       {% csrf_token %}
+      {% if focus_mode %}<input type="hidden" name="view" value="focus">{% endif %}
       <label>{% translate "What I did" %}<textarea class="field-control" name="child_note" maxlength="200" rows="2">{{ claim.child_note }}</textarea></label>
       <label>{% translate "Optional photo" %}<input class="field-control" type="file" name="proof" accept="image/jpeg,image/png,image/webp,image/heic,image/heif"></label>
       <button class="button button-primary" type="submit">{% translate "Send for approval" %}</button>
     </form>
   {% endif %}
-  {% if can_help %}
-    <form method="post" action="{% url 'child_mission_action' mission.pk %}">
-      {% csrf_token %}
-      {% if latest_help.answered_at %}<input type="hidden" name="reopen_after" value="{{ latest_help.pk|unlocalize }}">{% endif %}
-      <button class="button button-secondary" name="action" value="help"{% if latest_help and not latest_help.answered_at %} disabled{% endif %}>{% if latest_help.answered_at %}{% translate "Ask for help again" %}{% elif latest_help %}{% translate "Help requested." %}{% else %}{% translate "Ask for help" %}{% endif %}</button>
-    </form>
-  {% endif %}
   {% if can_submit %}
+    {% if focus_mode %}<details class="mission-other-actions"><summary>{% translate "Other mission actions" %}</summary>{% endif %}
     <form method="post" action="{% url 'child_mission_action' mission.pk %}">
       {% csrf_token %}
+      {% if focus_mode %}<input type="hidden" name="view" value="focus">{% endif %}
       <button class="button button-secondary" name="action" value="skip">{% translate "Skip mission" %}</button>
     </form>
+    {% if focus_mode %}</details>{% endif %}
   {% endif %}
 </section>
 {% endblock %}

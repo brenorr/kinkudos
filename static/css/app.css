@@ -2545,3 +2545,59 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
     45% { transform: translateY(-8px) rotate(-4deg); }
   }
 }
+
+.child-today, .child-rpg-links, .mission-workspace { overflow-wrap: anywhere; }
+.child-today { margin-block: 14px; }
+.child-today h2 { margin-block: 0 8px; }
+.child-today p { margin-block: 0 10px; font-weight: 750; }
+.child-today .button { margin-block: 3px; }
+#hoje, #mission-revisions, .child-area #darbai { scroll-margin-top: 80px; }
+.child-rpg-links { margin-block: 16px; }
+.child-rpg-links summary, .mission-workspace summary { cursor: pointer; padding-block: 12px; }
+.mission-workspace { display: grid; gap: 14px; max-width: 48rem; margin-inline: auto; min-width: 0; }
+.mission-workspace h1 { margin: 0; font-size: clamp(1.75rem, 4vw, 2.5rem); }
+.mission-workspace > :is(p, form), .mission-refresh p { margin: 0; }
+.mission-workspace .status-pill { justify-self: start; }
+.mission-workspace :is(.button, summary), .child-today .button { min-height: 44px; white-space: normal; }
+.mission-workspace :is(a, button, input, textarea, summary):focus-visible, .child-today a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+.mission-workspace fieldset { min-width: 0; }
+.mission-navigation { padding-bottom: 4px; }
+.mission-focus-step, .mission-timer { padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; }
+.mission-focus-step h2 { margin-block: 0 8px; font-size: 1.125rem; }
+.mission-focus-step form + nav { margin-block-start: 12px; }
+.mission-step-text { font-size: 1.1rem; }
+.mission-progress { font-weight: 750; }
+.mission-checklist-step { min-height: 44px; }
+.mission-timer output { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.mission-timer [data-timer-status]:empty { margin: 0; }
+.mission-refresh { display: block; }
+.mission-refresh[hidden] { display: none; }
+.mission-refresh .button { margin-block-start: 8px; }
+.mission-focus-mode { background-image: none; }
+.mission-focus-mode .floating-actions { display: none; }
+.mission-focus-mode .mission-other-actions { padding-block-start: 2px; }
+.mission-focus-mode .button { box-shadow: none; transform: none; transition: none; }
+@media (max-width: 560px) {
+  .child-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding-block: 12px 8px; }
+  .child-hero .child-greeting { min-width: 0; overflow-wrap: anywhere; }
+  .child-hero h1 { font-size: clamp(1.65rem, 7.5vw, 2.4rem); }
+  .child-hero .balance-orb, .child-hero.has-avatar .balance-orb {
+    min-width: 68px; min-height: 64px; max-width: 94px; padding: 8px;
+    border: 1px solid var(--border); border-radius: 14px; color: var(--text);
+    background: var(--surface-solid); box-shadow: none; overflow-wrap: anywhere;
+  }
+  .child-hero .balance-orb strong, .child-hero.has-avatar .balance-orb strong { font-size: 1.2rem; }
+  .child-hero .balance-orb span { font-size: .68rem; letter-spacing: 0; }
+  .child-area .tabbar { flex-wrap: wrap; overflow: visible; gap: 4px; }
+  .child-area .tabbar a { flex: 0 1 auto; min-width: 0; min-height: 44px; padding-inline: 10px; }
+  .child-area :is(#darbai, #mission-revisions, #prizai, #virtual-shop, #tikslai, #istorija) { scroll-margin-top: 128px; }
+  #darbai :is(.item-card, .assigned-task-row) { grid-template-columns: auto minmax(0, 1fr); }
+  #darbai :is(.item-card, .assigned-task-row) > :is(form, .button) { grid-column: 1 / -1; justify-self: start; }
+  #darbai .item-card > div { display: grid; gap: 2px; }
+  #darbai .item-card h3 { min-width: 0; }
+  .mission-workspace { padding: 16px; }
+  .mission-workspace form .button-primary { width: 100%; }
+}

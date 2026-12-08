@@ -672,14 +672,18 @@ Os relatórios devem servir para identificar dificuldades e ajustar rotinas, nã
 
 **Prioridade: P1**
 
+O [plano técnico da Fase 13](docs/ACCESSIBILITY_PLAN.md) prioriza o
+fluxo infantil em celular e tablet, o modo de foco na missão e controles
+para reduzir estímulos.
+
 - [ ] Layout mobile-first.
 - [ ] Interface adaptada para tablets.
 - [ ] Botões grandes.
 - [ ] Navegação simplificada.
-- [ ] Modo de foco em uma missão.
-- [ ] Indicadores visuais de progresso.
-- [ ] Checklist interativo.
-- [ ] Temporizador visual.
+- [x] Modo de foco em uma missão.
+- [x] Indicadores visuais de progresso.
+- [x] Checklist interativo.
+- [x] Temporizador visual.
 - [ ] Leitura opcional de instruções.
 - [ ] Sons configuráveis.
 - [ ] Controle de animações.

@@ -1,5 +1,6 @@
 import hashlib
 import json
+from urllib.parse import urlencode
 from uuid import uuid4
 
 from django.conf import settings
@@ -275,6 +276,10 @@ def child_dashboard(request):
     completed_mission_task_ids = set(child.missions.filter(
         local_date=today, is_default_slot=True, status=MissionStatus.COMPLETED,
     ).values_list("task_id", flat=True))
+    mission_in_progress = child.missions.filter(local_date=today, status=MissionStatus.IN_PROGRESS).filter(
+        Q(deadline__isnull=True) | Q(deadline__gte=timezone.now()),
+    ).order_by("pk").only("title", "is_surprise").first()
+    revision_claims = child.task_claims.filter(status=RequestStatus.NEEDS_CHANGES).select_related("task")
     recent_mission_credits = child.occurrence_credits.select_related("coin_entry")[:5]
     waiting_for_parents = _waiting_for_parents_items(child)
     progress = progression.calculate_progress(
@@ -315,9 +320,8 @@ def child_dashboard(request):
             "pending_reward_ids": pending_reward_ids,
             "waiting_for_parents": waiting_for_parents,
             "pending_requests": child.reward_requests.filter(status=RequestStatus.PENDING),
-            "revision_claims": child.task_claims.filter(
-                status=RequestStatus.NEEDS_CHANGES
-            ).select_related("task"),
+            "revision_claims": revision_claims,
+            "mission_in_progress": mission_in_progress,
             "rejected_task_claims": child.task_claims.filter(
                 status=RequestStatus.REJECTED,
                 child_acknowledged_at__isnull=True,
@@ -453,17 +457,18 @@ def child_theme_onboarding(request):
         {"child": request.child, "form": form},
     )
 
-def _child_action_response(request, *, ok, effect=None):
+def _child_action_response(request, *, ok, effect=None, destination=None):
     """Return JSON to enhanced child forms and preserve redirects as a fallback."""
+    destination = destination or reverse("child_dashboard")
     if request.headers.get("X-Requested-With") == "XMLHttpRequest":
         payload = {
             "ok": ok,
-            "redirect_url": reverse("child_dashboard"),
+            "redirect_url": destination,
         }
         if effect:
             payload["effect"] = effect
         return JsonResponse(payload, status=200 if ok else 400)
-    return redirect("child_dashboard")
+    return redirect(destination)
 
 @child_required
 @require_POST
@@ -483,11 +488,12 @@ def _mission_receipt(credit):
 
 
 def _submit_task_evidence(request, *, task=None, occurrence=None, day=None):
+    destination = _mission_focus_url(occurrence.pk) if occurrence and _wants_mission_focus(request.POST) else None
     form = TaskEvidenceForm(request.POST, request.FILES)
     if not form.is_valid():
         error = next(iter(form.errors.values()))[0]
         messages.error(request, str(error))
-        return _child_action_response(request, ok=False)
+        return _child_action_response(request, ok=False, destination=destination)
 
     upload = form.cleaned_data.get("proof")
     processed = None
@@ -499,7 +505,7 @@ def _submit_task_evidence(request, *, task=None, occurrence=None, day=None):
                 request,
                 _("The image could not be processed. Choose another file."),
             )
-            return _child_action_response(request, ok=False)
+            return _child_action_response(request, ok=False, destination=destination)
 
     submitted = False
     try:
@@ -521,11 +527,14 @@ def _submit_task_evidence(request, *, task=None, occurrence=None, day=None):
             if not replayed and claim.status == RequestStatus.PENDING:
                 notify_task_claim(claim)
         if claim.status == RequestStatus.APPROVED and claim.occurrence_id:
-            messages.success(request, _mission_receipt(missions.completed_credit(claim.occurrence)))
-            return _child_action_response(request, ok=True, effect=None if replayed else "task")
+            if not destination:
+                messages.success(request, _mission_receipt(missions.completed_credit(claim.occurrence)))
+            return _child_action_response(
+                request, ok=True, effect=None if replayed or destination else "task", destination=destination,
+            )
         if replayed:
             messages.info(request, _("This task is already awaiting approval."))
-            return _child_action_response(request, ok=True)
+            return _child_action_response(request, ok=True, destination=destination)
         if request.child.theme == "block_world":
             success_message = _("Block sent to your parents for approval.")
         elif request.child.theme == "magic_academy":
@@ -551,8 +560,29 @@ def _submit_task_evidence(request, *, task=None, occurrence=None, day=None):
     return _child_action_response(
         request,
         ok=submitted,
-        effect="task" if submitted else None,
+        effect="task" if submitted and not destination else None,
+        destination=destination,
     )
+
+
+def _wants_mission_focus(params):
+    return params.get("view") == "focus"
+
+
+def _mission_focus_url(occurrence_id, step=None):
+    params = {"view": "focus"}
+    if step is not None:
+        params["step"] = step + 1
+    return f"{reverse('child_mission', args=[occurrence_id])}?{urlencode(params)}"
+
+
+def _step_index(value, total):
+    if value.isascii() and value.isdecimal() and len(value) <= len(str(total)):
+        index = int(value) - 1
+        if 0 <= index < total:
+            return index
+    return None
+
 
 @child_required
 @require_POST
@@ -584,16 +614,53 @@ def child_mission(request, occurrence_id):
     )
     claim = TaskClaim.objects.filter(occurrence=occurrence).first()
     receipt = missions.completed_credit(occurrence) if occurrence.status == MissionStatus.COMPLETED else None
+    focus_mode = _wants_mission_focus(request.GET)
+    total = len(occurrence.checklist)
+    checked = set(occurrence.checked_steps)
+    pending_step = next((index for index in range(total) if index not in checked), None)
+    selected_step = _step_index(request.GET.get("step", ""), total)
+    if selected_step is None:
+        selected_step = pending_step
+    unavailable = ""
+    if occurrence.status in missions.EDITABLE:
+        try:
+            missions.check_availability(occurrence)
+        except ValidationError as exc:
+            unavailable = exc.messages[0]
+    can_submit = occurrence.status in missions.EDITABLE and not unavailable
+    can_edit = can_submit or occurrence.status == MissionStatus.IN_REVIEW
+    step_context = {}
+    if focus_mode and selected_step is not None:
+        step_context = {
+            "focus_step": {
+                "number": selected_step + 1,
+                "text": occurrence.checklist[selected_step],
+                "checked": selected_step in checked,
+                "previous": _mission_focus_url(occurrence.pk, selected_step - 1) if selected_step else None,
+                "next": _mission_focus_url(occurrence.pk, selected_step + 1) if selected_step + 1 < total else None,
+            },
+        }
     return render(request, "economy/mission.html", {
         "mission": occurrence,
         "claim": claim,
         "receipt": receipt,
-        "can_edit": occurrence.status in (*missions.EDITABLE, MissionStatus.IN_REVIEW),
-        "can_submit": occurrence.status in missions.EDITABLE,
-        "can_help": occurrence.status in (*missions.EDITABLE, *missions.WAITING),
+        "focus_mode": focus_mode,
+        "focus_entry_url": _mission_focus_url(occurrence.pk),
+        "focus_review_url": _mission_focus_url(occurrence.pk, 0),
+        "checklist_total": total,
+        "checklist_done": sum(index in checked for index in range(total)),
+        "unavailable": unavailable,
+        "can_edit": can_edit,
+        "can_submit": can_submit,
+        "can_send": can_submit and (not focus_mode or pending_step is None),
+        "can_resubmit": bool(claim) and occurrence.status == MissionStatus.IN_REVIEW and (
+            not focus_mode or pending_step is None
+        ),
+        "can_help": can_submit or occurrence.status in missions.WAITING,
         "latest_help": occurrence.help_requests.select_related("response__author__guardian_profile").first(),
         "narrative_assignment": occurrence.mission_kind in (MissionKind.SPECIAL, MissionKind.COOPERATIVE),
         "state_signature": _child_state_signature(request.child),
+        **step_context,
     })
 
 
@@ -606,8 +673,10 @@ def child_mission_action(request, occurrence_id):
     action = request.POST.get("action")
     if action == "submit":
         return _submit_task_evidence(request, occurrence=occurrence)
-    if action not in {"checklist", "help", "skip"}:
+    if action not in {"checklist", "step", "help", "skip"}:
         raise Http404
+    focus_mode = _wants_mission_focus(request.POST)
+    selected_step = _step_index(request.POST.get("step", ""), len(occurrence.checklist))
     try:
         if action == "help":
             try:
@@ -620,6 +689,16 @@ def child_mission_action(request, occurrence_id):
             if created:
                 notify_mission_help(help_request)
                 messages.success(request, _("Help requested."))
+        elif action == "step":
+            checked = request.POST.get("checked")
+            if checked not in ("0", "1"):
+                raise Http404
+            missions.update_child_mission(
+                child=request.child, occurrence=occurrence, action=action,
+                step=selected_step, checked=checked == "1",
+            )
+            if checked == "1":
+                selected_step = None
         else:
             try:
                 steps = [int(step) for step in request.POST.getlist("steps")]
@@ -630,17 +709,23 @@ def child_mission_action(request, occurrence_id):
             )
     except ValidationError as exc:
         messages.error(request, exc.messages[0])
+    if focus_mode:
+        return redirect(_mission_focus_url(occurrence.pk, selected_step))
     return redirect("child_mission", occurrence_id=occurrence.pk)
 
 
 @child_required
 @require_POST
 def child_resubmit_task(request, claim_id):
+    destination = None
+    if _wants_mission_focus(request.POST):
+        focus_claim = child_object_or_404(request, TaskClaim.objects.filter(occurrence__isnull=False), pk=claim_id)
+        destination = _mission_focus_url(focus_claim.occurrence_id)
     form = TaskEvidenceForm(request.POST, request.FILES)
     if not form.is_valid():
         error = next(iter(form.errors.values()))[0]
         messages.error(request, str(error))
-        return _child_action_response(request, ok=False)
+        return _child_action_response(request, ok=False, destination=destination)
 
     upload = form.cleaned_data.get("proof")
     submitted = False
@@ -676,7 +761,8 @@ def child_resubmit_task(request, claim_id):
     return _child_action_response(
         request,
         ok=submitted,
-        effect="task" if submitted else None,
+        effect="task" if submitted and not destination else None,
+        destination=destination,
     )
 
 @child_required

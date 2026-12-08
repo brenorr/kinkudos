@@ -209,7 +209,7 @@ def record_catalog_completion(*, child, task, actor, day=None):
 
 
 @transaction.atomic
-def update_child_mission(*, child, occurrence, action, checked_steps=()):
+def update_child_mission(*, child, occurrence, action, checked_steps=(), step=None, checked=None):
     _lock_child(child)
     occurrence = MissionOccurrence.objects.get(pk=occurrence.pk, child=child)
     if action == "skip":
@@ -218,6 +218,15 @@ def update_child_mission(*, child, occurrence, action, checked_steps=()):
         return True
     if occurrence.status != MissionStatus.IN_REVIEW:
         check_availability(occurrence)
+    if action == "step":
+        if step is None or not 0 <= step < len(occurrence.checklist) or checked is None:
+            raise ValidationError(_("Choose valid checklist steps."))
+        saved_steps = set(occurrence.checked_steps)
+        if checked:
+            saved_steps.add(step)
+        else:
+            saved_steps.discard(step)
+        checked_steps = saved_steps
     if any(index < 0 or index >= len(occurrence.checklist) for index in checked_steps):
         raise ValidationError(_("Choose valid checklist steps."))
     target = MissionStatus.IN_REVIEW if occurrence.status == MissionStatus.IN_REVIEW else MissionStatus.IN_PROGRESS

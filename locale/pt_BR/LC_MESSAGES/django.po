@@ -13,6 +13,9 @@ msgstr "%(current)s de %(target)s XP neste nível"
 msgid "%(done)s of %(total)s chapters completed"
 msgstr "%(done)s de %(total)s capítulos concluídos"
 
+msgid "%(done)s of %(total)s steps completed"
+msgstr "%(done)s de %(total)s etapas concluídas"
+
 msgid "%(family)s – guest access"
 msgstr "%(family)s – acesso aos convidados"
 
@@ -340,6 +343,9 @@ msgstr "Todas as crianças"
 msgid "All statuses"
 msgstr "Todos os status"
 
+msgid "All steps are completed."
+msgstr "Todas as etapas foram concluídas."
+
 msgid "All types"
 msgstr "Todos os tipos"
 
@@ -558,6 +564,9 @@ msgstr "Voltar para a tela de login"
 
 msgid "Back to tasks"
 msgstr "Voltar às tarefas"
+
+msgid "Back to today"
+msgstr "Voltar para Hoje"
 
 msgid "Back up now"
 msgstr "Para trás agora."
@@ -844,6 +853,9 @@ msgstr "Capítulos"
 msgid "Chapters with a pet"
 msgstr "Capítulos com um mascote"
 
+msgid "Character and adventures"
+msgstr "Personagem e aventuras"
+
 msgid "Character appearance saved."
 msgstr "Aparência do personagem salva."
 
@@ -942,6 +954,9 @@ msgstr "Lista de etapas"
 
 msgid "Checklist (one step per line)"
 msgstr "Lista de etapas (uma por linha)"
+
+msgid "Checklist steps"
+msgstr "Etapas da missão"
 
 msgid "Child"
 msgstr "Criança"
@@ -1419,6 +1434,9 @@ msgstr "Continuar"
 
 msgid "Continue adventure"
 msgstr "Continuar aventura"
+
+msgid "Continue mission"
+msgstr "Continuar missão"
 
 msgid "Continue uncovering"
 msgstr "Continuar a descobrir"
@@ -2056,6 +2074,9 @@ msgstr "Missão existente"
 msgid "Existing narrated session"
 msgstr "Sessão narrada existente"
 
+msgid "Exit focus mode"
+msgstr "Sair do modo de foco"
+
 msgid "Experiments with mixtures and invents tools."
 msgstr "Experimenta misturas e inventa ferramentas."
 
@@ -2464,6 +2485,9 @@ msgstr "Grelha Esmeralda Escondida"
 msgid "Hide"
 msgstr "Ocultar"
 
+msgid "Hide timer"
+msgstr "Ocultar temporizador"
+
 msgid "History"
 msgstr "Histórico"
 
@@ -2749,6 +2773,9 @@ msgstr "Marcar como entregue"
 msgid "Mark repair complete"
 msgstr "Marcar reparação como concluída"
 
+msgid "Mark step complete"
+msgstr "Marcar etapa como concluída"
+
 msgid "Med."
 msgstr "Med."
 
@@ -2811,6 +2838,12 @@ msgstr "Missão concluída. Você ganhou %(xp)s XP e %(coins)s moedas."
 
 msgid "Mission help requests"
 msgstr "Pedidos de ajuda em missões"
+
+msgid "Mission instructions"
+msgstr "Instruções da missão"
+
+msgid "Mission navigation"
+msgstr "Navegação da missão"
 
 msgid "Mission sent."
 msgstr "Missão enviada."
@@ -3036,6 +3069,9 @@ msgstr "Próxima"
 
 msgid "Next passage"
 msgstr "Próximo trecho"
+
+msgid "Next step"
+msgstr "Próxima etapa"
 
 msgid "Next step for the child"
 msgstr "Próximo passo para a criança"
@@ -3277,6 +3313,9 @@ msgstr "Abrir episódio"
 msgid "Open feedback"
 msgstr "Abrir o feedback"
 
+msgid "Open focus mode"
+msgstr "Abrir modo de foco"
+
 msgid "Open guest invite"
 msgstr "Abrir convite de acesso"
 
@@ -3351,6 +3390,9 @@ msgstr "Lançamento original"
 
 msgid "Other behavior"
 msgstr "Outro comportamento"
+
+msgid "Other mission actions"
+msgstr "Outras ações da missão"
 
 msgid "Owl tip"
 msgstr "Dica da coruja"
@@ -3664,6 +3706,9 @@ msgstr "Apresentar a arte"
 msgid "Previous"
 msgstr "Anterior"
 
+msgid "Previous step"
+msgstr "Etapa anterior"
+
 msgid "Previous week"
 msgstr "Semana anterior"
 
@@ -3844,6 +3889,9 @@ msgstr "Registrado por"
 msgid "Redemption refunded."
 msgstr "As moedas do resgate foram devolvidas."
 
+msgid "Refresh mission"
+msgstr "Atualizar missão"
+
 msgid "Refresh requests"
 msgstr "Atualizar os pedidos"
 
@@ -4018,6 +4066,9 @@ msgstr "Link para redefinição de senha"
 msgid "Reset password"
 msgstr "Redefinir senha"
 
+msgid "Reset timer"
+msgstr "Reiniciar temporizador"
+
 msgid "Resolve financial commitments before changing currency."
 msgstr "Resolva os compromissos financeiros antes de trocar a moeda."
 
@@ -4047,6 +4098,9 @@ msgstr "Retomar sessão"
 
 msgid "Resume the session before continuing."
 msgstr "Retome a sessão para continuar."
+
+msgid "Resume timer"
+msgstr "Retomar temporizador"
 
 msgid "Resumed \"%(name)s\"."
 msgstr "Resumido \"%(name)s\"."
@@ -4111,11 +4165,17 @@ msgstr "Estornado por"
 msgid "Review"
 msgstr "Revisar"
 
+msgid "Review a mission"
+msgstr "Revisar uma missão"
+
 msgid "Review achievement"
 msgstr "Avaliar conquista"
 
 msgid "Review feedback submitted by family members."
 msgstr "Rever comentários apresentados por familiares."
+
+msgid "Review steps"
+msgstr "Rever etapas"
 
 msgid "Reviewed"
 msgstr "Revisado"
@@ -4303,6 +4363,9 @@ msgstr "Salvar o código de desenho"
 msgid "Save this recovery code in your password manager. It will not be shown again."
 msgstr "Salve este código de recuperação em seu gerenciador de senhas. Não voltará a ser mostrado."
 
+msgid "Save your changes before refreshing this mission."
+msgstr "Salve suas alterações antes de atualizar a missão."
+
 msgid "Saved"
 msgstr "Salvo"
 
@@ -4374,6 +4437,9 @@ msgstr "Código secreto"
 
 msgid "Sections"
 msgstr "Seções"
+
+msgid "See today's missions"
+msgstr "Ver missões de hoje"
 
 msgid "See what was added and fixed in every application version."
 msgstr "Veja o que foi adicionado e corrigido em cada versão da aplicação."
@@ -4617,6 +4683,12 @@ msgstr "Status"
 
 msgid "Step"
 msgstr "Etapa"
+
+msgid "Step %(step)s of %(total)s"
+msgstr "Etapa %(step)s de %(total)s"
+
+msgid "Step completed"
+msgstr "Etapa concluída"
 
 msgid "Storage provider"
 msgstr "Prestador de armazenamento"
@@ -5074,6 +5146,9 @@ msgstr "A tarefa foi enviada aos responsáveis para aprovação."
 msgid "The tasks expire at midnight. Completed tasks award points immediately."
 msgstr "As tarefas expiram à meia-noite. Ao concluir uma tarefa, os pontos são creditados na hora."
 
+msgid "The timer is unavailable. You can continue the mission."
+msgstr "O temporizador está indisponível. Você pode continuar a missão."
+
 msgid "The token amount cannot be zero."
 msgstr "O valor do token não pode ser zero."
 
@@ -5239,6 +5314,9 @@ msgstr "Esta solicitação de mensagem já foi usada."
 msgid "This message stays on your family server and is reviewed by parents."
 msgstr "Esta mensagem permanece no servidor da sua família e é revista pelos pais."
 
+msgid "This mission has an update."
+msgstr "Esta missão tem uma atualização."
+
 msgid "This mission is no longer accepting help requests."
 msgstr "Esta missão não está mais aceitando pedidos de ajuda."
 
@@ -5359,8 +5437,20 @@ msgstr "Vales {{ used }}/{{ limit }}"
 msgid "Tidy your room"
 msgstr "Arruma seu quarto."
 
+msgid "Time remaining"
+msgstr "Tempo restante"
+
 msgid "Time zone"
 msgstr "Fuso horário"
+
+msgid "Timer finished"
+msgstr "Tempo encerrado"
+
+msgid "Timer paused"
+msgstr "Temporizador pausado"
+
+msgid "Timer running"
+msgstr "Temporizador em andamento"
 
 msgid "Title"
 msgstr "Título"
@@ -5515,6 +5605,9 @@ msgstr "Desbloqueado no nível %(level)s"
 msgid "Unlocked titles and items"
 msgstr "Títulos e itens desbloqueados"
 
+msgid "Unmark step"
+msgstr "Desmarcar etapa"
+
 msgid "Until"
 msgstr "Até"
 
@@ -5592,6 +5685,9 @@ msgstr "Versão"
 
 msgid "View all approved redemptions"
 msgstr "Ver todos os resgates aprovados"
+
+msgid "View all steps"
+msgstr "Ver todas as etapas"
 
 msgid "View daily summary"
 msgstr "Ver resumo diário"

@@ -21,52 +21,24 @@
       {% if greeting_name %}<h1>{% blocktranslate with name=greeting_name %}Hello, {{ name }}!{% endblocktranslate %}</h1>{% else %}<h1>{% translate "Hello!" %}</h1>{% endif %}
       <p class="child-greeting-supporting">{% translate "Ready for today's tasks?" %}</p>
       <p class="child-greeting-supporting"><a href="#progression">{% blocktranslate with level=progress.level %}Level {{ level }}{% endblocktranslate %}</a> · {{ experience_total }} {% translate "XP" %}</p>
-      <p class="child-character-link"><a class="button button-secondary" href="{% url 'child_character' %}">{% translate "My character" %}</a>{% if equipped_title %} <strong>{{ equipped_title.grant.unlock }}</strong>{% endif %}</p>
-      <p><a class="button button-secondary" href="{% url 'child_adventures' %}">{% translate "Adventure map" %}</a> <a class="button button-secondary" href="{% url 'child_achievements' %}">{% translate "Achievements" %}</a></p>
+
     </div>
   </div>
   <div class="balance-orb" aria-label="{% translate "Coin balance" %}"><strong>{{ child.balance }}</strong><span>{{ child.balance|currency_unit:child.theme }}</span></div>
 </section>
 
-{% if open_story %}
-  <section class="notice-block notice-info">
-    <h2>{{ open_story.title }}</h2>
-    <p>{{ open_story.get_status_display }}</p>
-    <a class="button button-primary" href="{% url 'child_story' open_story.pk %}">{% translate "Join session" %}</a>
-  </section>
-{% endif %}
-{% if guardian_messages %}
-  <section class="notice-block notice-info" id="guardian-wall">
-    <h2>{% translate "Encouragement from your guardians" %}</h2>
-    <ul>{% for message in guardian_messages %}<li>{{ message.text }} · {{ message.author|guardian_display_name }}</li>{% endfor %}</ul>
-    <a href="{% url 'child_guardian_wall' %}">{% translate "Guardian wall" %}</a>
-  </section>
-{% else %}
-  <p><a href="{% url 'child_guardian_wall' %}">{% translate "Guardian wall" %}</a></p>
-{% endif %}
-{% if shared_next_steps %}
-  <section class="notice-block notice-info">
-    <h2>{% translate "Agreed next steps" %}</h2>
-    <ul>{% for episode in shared_next_steps %}
-      {% if episode.child_note %}<li>{{ episode.child_note }}</li>{% endif %}
-      {% if episode.repair.share_with_child %}<li>{{ episode.repair.text }}{% if episode.repair.completed_at %} · {% translate "Completed" %}{% endif %}</li>{% endif %}
-    {% endfor %}</ul>
-  </section>
-{% endif %}
-
-{% if waiting_for_parents %}
-<section class="waiting-parents-strip" aria-label="{{ child.theme|theme_text:'waiting_parents_eyebrow' }}">
-  <p class="eyebrow">{{ child.theme|theme_text:"waiting_parents_eyebrow" }}</p>
-  <div class="waiting-parents-chips">
-    {% for item in waiting_for_parents %}
-      <a class="waiting-parents-chip" href="{{ item.href }}">
-        <span class="waiting-parents-kind">{{ item.kind_label }}</span>
-        <strong>{{ item.title }}</strong>
-      </a>
-    {% endfor %}
-  </div>
+<section id="hoje" class="panel child-today" aria-labelledby="today-heading">
+  <h2 id="today-heading">{% translate "Today" %}</h2>
+  {% if mission_in_progress %}
+    <p>{% if mission_in_progress.is_surprise %}{% translate "Surprise mission" %}{% else %}{{ mission_in_progress.title }}{% endif %}</p>
+    <a class="button button-primary" href="{% url 'child_mission' mission_in_progress.pk %}?view=focus">{% translate "Continue mission" %}</a>
+  {% elif revision_claims %}
+    <a class="button button-primary" href="#mission-revisions">{% translate "Review a mission" %}</a>
+  {% else %}
+    <a class="button button-primary" href="#darbai">{% translate "See today's missions" %}</a>
+  {% endif %}
+  {% if mission_in_progress and revision_claims %}<a class="button button-secondary" href="#mission-revisions">{% translate "Review a mission" %}</a>{% endif %}
 </section>
-{% endif %}
 
 <nav class="tabbar" aria-label="{% translate 'Sections' %}">
   <a href="#darbai">{{ child.theme|theme_text:"nav_tasks" }}</a><a href="#prizai">{{ child.theme|theme_text:"nav_rewards" }}</a><a href="#virtual-shop">{% translate "Virtual shop" %}</a>{% if goals %}<a href="#tikslai">{{ child.theme|theme_text:"nav_goals" }}</a>{% endif %}<a href="#istorija">{{ child.theme|theme_text:"nav_history" }}</a>
@@ -110,7 +82,7 @@
   </section>
   {% endif %}
   <div class="section-heading"><p class="eyebrow">{% translate "Choose a task" %}</p><h2>{{ child.theme|theme_text:"nav_tasks" }}</h2></div>
-  {% if revision_claims %}<div class="revision-list"><h3>{% if child.theme == "blockville" %}{{ child.theme|theme_text:"revision" }}{% else %}{% translate "Needs improvement" %}{% endif %}</h3>{% for claim in revision_claims %}
+  {% if revision_claims %}<div class="revision-list" id="mission-revisions"><h3>{% if child.theme == "blockville" %}{{ child.theme|theme_text:"revision" }}{% else %}{% translate "Needs improvement" %}{% endif %}</h3>{% for claim in revision_claims %}
     <article id="revision-claim-{{ claim.pk }}" class="revision-card notice-block notice-warning"><div><strong>{{ claim.task_title }}</strong>{% if claim.occurrence_id %} <a href="{% url 'child_mission' claim.occurrence_id %}">{% translate "Open mission" %}</a>{% endif %}{% if claim.revision_note %}<p>{{ claim.revision_note }}</p>{% endif %}</div><button class="decision-icon-button decision-revise" type="button" data-open-dialog="resubmit-task-{{ claim.pk }}" aria-label="{% translate "Fix and resubmit" %}" title="{% translate "Fix and resubmit" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-rotate-left"></use></svg></button></article>
     <dialog id="resubmit-task-{{ claim.pk }}" class="action-dialog evidence-dialog"><button class="dialog-close" type="button" data-close-dialog aria-label="{% translate 'Close' %}" title="{% translate 'Close' %}">
         <svg class="action-icon" aria-hidden="true"><use href="#icon-xmark"></use></svg>
@@ -195,6 +167,52 @@
   {% empty %}<p class="empty-state">{% translate "There are no tasks yet." %}</p>{% endfor %}</div>
   <p class="empty-state" data-task-search-empty hidden>{% translate "No tasks match your search." %}</p>
 </section>
+
+{% if open_story %}
+  <section class="notice-block notice-info">
+    <h2>{{ open_story.title }}</h2>
+    <p>{{ open_story.get_status_display }}</p>
+    <a class="button button-primary" href="{% url 'child_story' open_story.pk %}">{% translate "Join session" %}</a>
+  </section>
+{% endif %}
+{% if guardian_messages %}
+  <section class="notice-block notice-info" id="guardian-wall">
+    <h2>{% translate "Encouragement from your guardians" %}</h2>
+    <ul>{% for message in guardian_messages %}<li>{{ message.text }} · {{ message.author|guardian_display_name }}</li>{% endfor %}</ul>
+    <a href="{% url 'child_guardian_wall' %}">{% translate "Guardian wall" %}</a>
+  </section>
+{% else %}
+  <p><a href="{% url 'child_guardian_wall' %}">{% translate "Guardian wall" %}</a></p>
+{% endif %}
+{% if shared_next_steps %}
+  <section class="notice-block notice-info">
+    <h2>{% translate "Agreed next steps" %}</h2>
+    <ul>{% for episode in shared_next_steps %}
+      {% if episode.child_note %}<li>{{ episode.child_note }}</li>{% endif %}
+      {% if episode.repair.share_with_child %}<li>{{ episode.repair.text }}{% if episode.repair.completed_at %} · {% translate "Completed" %}{% endif %}</li>{% endif %}
+    {% endfor %}</ul>
+  </section>
+{% endif %}
+
+{% if waiting_for_parents %}
+<section class="waiting-parents-strip" aria-label="{{ child.theme|theme_text:'waiting_parents_eyebrow' }}">
+  <p class="eyebrow">{{ child.theme|theme_text:"waiting_parents_eyebrow" }}</p>
+  <div class="waiting-parents-chips">
+    {% for item in waiting_for_parents %}
+      <a class="waiting-parents-chip" href="{{ item.href }}">
+        <span class="waiting-parents-kind">{{ item.kind_label }}</span>
+        <strong>{{ item.title }}</strong>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<details class="panel child-rpg-links">
+  <summary>{% translate "Character and adventures" %}</summary>
+      <p class="child-character-link"><a class="button button-secondary" href="{% url 'child_character' %}">{% translate "My character" %}</a>{% if equipped_title %} <strong>{{ equipped_title.grant.unlock }}</strong>{% endif %}</p>
+      <p><a class="button button-secondary" href="{% url 'child_adventures' %}">{% translate "Adventure map" %}</a> <a class="button button-secondary" href="{% url 'child_achievements' %}">{% translate "Achievements" %}</a></p>
+</details>
 
 <section id="prizai" class="content-section">
   <div class="section-heading"><p class="eyebrow">{% translate "Choose a reward" %}</p><h2>{{ child.theme|theme_text:"nav_rewards" }}</h2></div>

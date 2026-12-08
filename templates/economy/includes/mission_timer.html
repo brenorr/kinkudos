@@ -1,0 +1,18 @@
+{% load i18n l10n %}
+<details class="mission-timer" data-mission-timer="{{ mission.timer_minutes|unlocalize }}"
+    data-timer-key="kinkudos-timer:{{ mission.child_id|unlocalize }}:{{ mission.pk|unlocalize }}"
+    data-running="{% translate 'Timer running' %}" data-paused="{% translate 'Timer paused' %}"
+    data-finished="{% translate 'Timer finished' %}">
+  <summary data-timer-summary data-show="{% translate 'Focus timer' %}" data-hide="{% translate 'Hide timer' %}">{% translate "Focus timer" %}</summary>
+  <div class="mission-timer-controls" data-timer-controls hidden>
+    <output role="timer" aria-live="off" aria-label="{% translate 'Time remaining' %}"></output>
+    <p role="status" data-timer-status></p>
+    <div class="guardian-actions">
+      <button class="button button-secondary" type="button" data-timer-toggle
+        data-start="{% translate 'Start timer' %}" data-pause="{% translate 'Pause timer' %}"
+        data-resume="{% translate 'Resume timer' %}">{% translate "Start timer" %}</button>
+      <button class="button button-secondary" type="button" data-timer-reset>{% translate "Reset timer" %}</button>
+    </div>
+  </div>
+  <noscript><p>{% translate "The timer is unavailable. You can continue the mission." %}</p></noscript>
+</details>

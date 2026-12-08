@@ -516,6 +516,7 @@ if (historyFilterForm) {
 
 function celebrate() {
   if (!document.body.classList.contains("child-area")) return;
+  if (document.body.classList.contains("mission-focus-mode")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const layer = document.createElement("div");
   const theme = [...document.body.classList].find(name => name.startsWith("theme-")) || "theme-neutral";
@@ -532,6 +533,7 @@ function celebrate() {
 }
 
 function prepareThemeSound() {
+  if (document.body.classList.contains("mission-focus-mode")) return;
   if (localStorage.getItem("kinkudos-sound") === "off") return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
@@ -547,6 +549,7 @@ function prepareThemeSound() {
 }
 
 function playThemeSound(effect = "task", preparedContext = null) {
+  if (document.body.classList.contains("mission-focus-mode")) return;
   if (localStorage.getItem("kinkudos-sound") === "off") return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
@@ -1311,7 +1314,24 @@ function childPageHasUnsavedWork() {
   );
 }
 
+const missionRefresh = document.querySelector("[data-mission-refresh]");
+const missionRefreshStatus = missionRefresh?.querySelector("[data-mission-refresh-status]");
+missionRefresh?.querySelector("[data-mission-refresh-button]")?.addEventListener("click", () => {
+  if (childPageHasUnsavedWork()) {
+    missionRefreshStatus.textContent = missionRefreshStatus.dataset.saveFirst;
+    return;
+  }
+  window.location.reload();
+});
+
 function reloadChildPageWhenSafe() {
+  if (missionRefresh) {
+    missionRefresh.hidden = false;
+    missionRefreshStatus.textContent = childPageHasUnsavedWork()
+      ? missionRefreshStatus.dataset.saveFirst
+      : missionRefreshStatus.dataset.available;
+    return;
+  }
   if (childPageHasUnsavedWork()) {
     childRefreshDeferred = true;
     return;
@@ -1978,38 +1998,88 @@ document.querySelectorAll("[data-pin-change]").forEach((box) => {
 });
 
 document.querySelectorAll("[data-mission-timer]").forEach(timer => {
+  const controls = timer.querySelector("[data-timer-controls]");
+  const summary = timer.querySelector("[data-timer-summary]");
   const display = timer.querySelector("output");
+  const status = timer.querySelector("[data-timer-status]");
   const toggle = timer.querySelector("[data-timer-toggle]");
-  const duration = Number(timer.dataset.missionTimer) * 60;
+  const reset = timer.querySelector("[data-timer-reset]");
+  const duration = Number(timer.dataset.missionTimer) * 60_000;
+  if (!Number.isFinite(duration) || duration <= 0) return;
+
+  const key = timer.dataset.timerKey;
   let remaining = duration;
-  let deadline = 0;
-  let interval;
-
-  const paint = () => {
-    const minutes = Math.floor(remaining / 60);
-    const seconds = String(remaining % 60).padStart(2, "0");
-    display.value = `${minutes}:${seconds}`;
-  };
-
-  toggle.addEventListener("click", () => {
-    if (interval) {
-      window.clearInterval(interval);
-      interval = undefined;
-      toggle.textContent = toggle.dataset.start;
-      return;
+  let deadline = null;
+  let interval = null;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key));
+    if (saved?.duration === duration && Number.isFinite(saved.remaining)) {
+      remaining = Math.max(0, Math.min(duration, saved.remaining));
+      deadline = Number.isFinite(saved.deadline) ? saved.deadline : null;
+      timer.open = saved.open === true;
     }
-    if (!remaining) remaining = duration;
-    paint();
-    deadline = Date.now() + remaining * 1000;
-    toggle.textContent = toggle.dataset.pause;
-    interval = window.setInterval(() => {
-      remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      paint();
-      if (!remaining) toggle.click();
-    }, 250);
-  });
+  } catch (_) {}
 
+  const save = () => {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ duration, remaining, deadline, open: timer.open }));
+    } catch (_) {}
+  };
+  const stopTicking = () => {
+    if (interval !== null) window.clearInterval(interval);
+    interval = null;
+  };
+  const paint = () => {
+    const seconds = Math.ceil(remaining / 1000);
+    display.value = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    const label = deadline !== null
+      ? timer.dataset.running
+      : remaining === 0 ? timer.dataset.finished : remaining < duration ? timer.dataset.paused : "";
+    if (status.textContent !== label) status.textContent = label;
+    toggle.textContent = deadline !== null
+      ? toggle.dataset.pause
+      : remaining > 0 && remaining < duration ? toggle.dataset.resume : toggle.dataset.start;
+  };
+  const tick = () => {
+    if (deadline === null) return;
+    remaining = Math.max(0, Math.min(duration, deadline - Date.now()));
+    if (remaining === 0) {
+      deadline = null;
+      stopTicking();
+      save();
+    }
+    paint();
+  };
+  toggle.addEventListener("click", () => {
+    if (deadline !== null) {
+      tick();
+      deadline = null;
+      stopTicking();
+    } else {
+      if (remaining === 0) remaining = duration;
+      deadline = Date.now() + remaining;
+      interval = window.setInterval(tick, 250);
+    }
+    paint();
+    save();
+  });
+  reset.addEventListener("click", () => {
+    deadline = null;
+    remaining = duration;
+    stopTicking();
+    paint();
+    save();
+  });
+  timer.addEventListener("toggle", () => {
+    summary.textContent = timer.open ? summary.dataset.hide : summary.dataset.show;
+    save();
+  });
+  document.addEventListener("visibilitychange", tick);
+  summary.textContent = timer.open ? summary.dataset.hide : summary.dataset.show;
+  tick();
+  if (deadline !== null) interval = window.setInterval(tick, 250);
   paint();
+  controls.hidden = false;
 });
 
 document.querySelectorAll("[data-consequence-choices]").forEach(group => {
