@@ -2,6 +2,8 @@ from datetime import datetime
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.db.models import CharField, Exists, OuterRef, Value
+from django.db.models.functions import Cast, Concat
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
@@ -19,6 +21,14 @@ from .models import (
 
 EDITABLE = (MissionStatus.AVAILABLE, MissionStatus.IN_PROGRESS)
 WAITING = (MissionStatus.PENDING_APPROVAL, MissionStatus.IN_REVIEW)
+
+
+def credited_occurrences(occurrences):
+    credits = OccurrenceCredit.objects.filter(
+        child_id=OuterRef("child_id"),
+        occurrence_key=Concat(Value("mission:"), Cast(OuterRef("pk"), CharField())),
+    )
+    return occurrences.filter(status=MissionStatus.COMPLETED).filter(Exists(credits))
 
 
 def _lock_child(child):

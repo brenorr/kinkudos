@@ -13,7 +13,7 @@
     <p>{% translate "Turning off the real shop blocks new redemptions. Existing requests can still be resolved." %}</p>
     <button class="button button-primary">{% translate "Save" %}</button>
   </form>
-  <h2>{% translate "Real redemption deliveries" %}</h2>
+  <h2 id="reward-deliveries">{% translate "Real redemption deliveries" %}</h2>
   {% for order in orders %}
     <details class="settings-section">
       <summary>{{ order.child.name }} · {{ order.reward_title }} · {{ order.cost_snapshot }} {% translate "Points" %}</summary>

@@ -348,7 +348,7 @@ if (parentShell) {
   };
   const showRoute = id => {
     showPanel(id);
-    if (/^pending-task-\d+$/.test(id)) {
+    if (id === "parent-daily-summary" || /^pending-task-\d+$/.test(id)) {
       const request = document.getElementById(id);
       if (request) {
         window.requestAnimationFrame(() => request.scrollIntoView({ behavior: "auto", block: "start" }));

@@ -6,12 +6,11 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.db.models import CharField, OuterRef, Q, Subquery, Value
-from django.db.models.functions import Cast, Concat
+from django.db.models import OuterRef, Q, Subquery
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
-from economy import progression
+from economy import missions, progression
 from economy.models import (
     Achievement,
     AchievementAward,
@@ -25,8 +24,6 @@ from economy.models import (
     FamilySettings,
     GuardianMessageKind,
     MissionKind,
-    MissionStatus,
-    OccurrenceCredit,
     RequestStatus,
     SkillPractice,
     StoryStatus,
@@ -60,9 +57,7 @@ def _event_window(event):
 
 
 def credited_missions(child):
-    return child.missions.filter(status=MissionStatus.COMPLETED).annotate(
-        credit_key_value=Concat(Value("mission:"), Cast("pk", CharField())),
-    ).filter(credit_key_value__in=OccurrenceCredit.objects.filter(child=child).values("occurrence_key"))
+    return missions.credited_occurrences(child.missions.all())
 
 
 def progress(child, definition):

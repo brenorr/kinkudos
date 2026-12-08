@@ -991,6 +991,9 @@ msgstr "Escolhas (uma por linha)"
 msgid "Choose Save separately before adding points."
 msgstr "Escolha Salvar separadamente antes de adicionar pontos."
 
+msgid "Choose a child available in this account."
+msgstr "Escolha uma criança disponível nesta conta."
+
 msgid "Choose a class"
 msgstr "Escolha uma classe"
 
@@ -1164,6 +1167,9 @@ msgstr "Escolha o mundo que deseja usar. Você pode alterá-lo mais tarde em Con
 
 msgid "Choose today or a future date."
 msgstr "Escolha hoje ou uma data futura."
+
+msgid "Choose today or an earlier date."
+msgstr "Escolha hoje ou uma data anterior."
 
 msgid "Choose valid checklist steps."
 msgstr "Selecione etapas válidas da lista."
@@ -1591,6 +1597,9 @@ msgstr "Limite diário de resgates"
 msgid "Daily roll"
 msgstr "Jogada diária"
 
+msgid "Daily summary"
+msgstr "Resumo diário"
+
 msgid "Dark UI + glow — like a game menu."
 msgstr "Interface escura com brilho, como o menu de um jogo."
 
@@ -1878,6 +1887,9 @@ msgstr "Digite um nome de balde válido."
 
 msgid "Enter a valid date range."
 msgstr "Digite um intervalo de datas válido."
+
+msgid "Enter a valid date."
+msgstr "Informe uma data válida."
 
 msgid "Enter a valid point amount."
 msgstr "Digite um valor de ponto válido."
@@ -2290,6 +2302,9 @@ msgstr "Perfil do guardião salvo."
 msgid "Guardian reply"
 msgstr "Resposta do guardião"
 
+msgid "Guardian support"
+msgstr "Apoio do guardião"
+
 msgid "Guardian wall"
 msgstr "Mural dos guardiões"
 
@@ -2674,6 +2689,9 @@ msgstr "Nome da medalha"
 msgid "Medals in progress"
 msgstr "Medalhas em andamento"
 
+msgid "Medals recorded"
+msgstr "Medalhas registradas"
+
 msgid "Meet your pet"
 msgstr "Conhecer meu mascote"
 
@@ -2724,6 +2742,9 @@ msgstr "Tipo de missão"
 
 msgid "Missions"
 msgstr "Missões"
+
+msgid "Missions with help requests"
+msgstr "Missões com pedidos de ajuda"
 
 msgid "Mon"
 msgstr "Seg"
@@ -2944,6 +2965,9 @@ msgstr "Sem acesso ativo aos convidados."
 msgid "No activity matches these filters."
 msgstr "Nenhuma atividade corresponde a estes filtros."
 
+msgid "No activity recorded on this day."
+msgstr "Nenhuma atividade registrada neste dia."
+
 msgid "No approved redemptions."
 msgstr "Nenhum resgate aprovado."
 
@@ -3150,6 +3174,9 @@ msgstr "Abrir o feedback"
 
 msgid "Open guest invite"
 msgstr "Abrir convite de acesso"
+
+msgid "Open history"
+msgstr "Abrir histórico"
 
 msgid "Open mission"
 msgstr "Abrir missão"
@@ -4006,6 +4033,9 @@ msgstr "Lojas de recompensas"
 msgid "Rewards"
 msgstr "Recompensas"
 
+msgid "Rewards awaiting delivery"
+msgstr "Recompensas aguardando entrega"
+
 msgid "Role"
 msgstr "Papel"
 
@@ -4185,6 +4215,9 @@ msgstr "Diga xis"
 
 msgid "Say it again"
 msgstr "Repita"
+
+msgid "Scheduled for %(day)s"
+msgstr "Prevista para %(day)s"
 
 msgid "Screenshot"
 msgstr "Captura de tela"
@@ -4822,6 +4855,9 @@ msgstr "As senhas não correspondem."
 msgid "The penalty amount must be negative."
 msgstr "O valor da penalidade deve ser negativo."
 
+msgid "The pending requests above are current."
+msgstr "Os pedidos pendentes acima mostram a situação atual."
+
 msgid "The point amount cannot be zero."
 msgstr "O valor do ponto não pode ser zero."
 
@@ -5184,6 +5220,9 @@ msgstr "Título"
 
 msgid "To"
 msgstr "Para"
+
+msgid "Today"
+msgstr "Hoje"
 
 msgid "Today's assigned missions"
 msgstr "As missões de hoje"

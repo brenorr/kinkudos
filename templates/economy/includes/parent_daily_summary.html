@@ -1,0 +1,79 @@
+{% load i18n l10n %}
+{% if deliveries_pending %}
+  <p class="notice-block notice-info"><a href="{% url 'parent_reward_shops' %}#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a></p>
+{% endif %}
+<section class="panel parent-daily-summary" id="parent-daily-summary" aria-labelledby="daily-summary-heading">
+  <h2 id="daily-summary-heading">{% translate "Daily summary" %}</h2>
+  <form action="{% url 'parent_dashboard' %}#parent-daily-summary" method="get" class="stack-form parent-summary-filters">
+    <div>{{ summary_form.date.as_field_group }}</div>
+    <div>{{ summary_form.child.as_field_group }}</div>
+    <button type="submit" class="button button-secondary">{% translate "Apply" %}</button>
+  </form>
+  {% if summary_day %}
+    <p>{% if summary_day == today %}{% translate "Today" %} · {% endif %}<time datetime="{{ summary_day|date:'Y-m-d' }}">{{ summary_day|date:"SHORT_DATE_FORMAT" }}</time></p>
+    {% if summary_day != today %}<p>{% translate "The pending requests above are current." %}</p>{% endif %}
+    <div class="guardian-grid">
+      {% for row in summary_rows %}
+        <section class="parent-summary-child">
+          <h3>{{ row.child.name }}</h3>
+          {% if row.missions.count or row.chapters.count or row.campaigns.count or row.medals.count or row.help.count %}
+          {% if row.missions.count %}
+            <details>
+              <summary>{% translate "Completed missions" %} · {{ row.missions.count }}</summary>
+              <ul>
+                {% for mission in row.missions.items %}
+                  <li>{{ mission.title }} · {{ mission.completed_at|time:"TIME_FORMAT" }}
+                    {% if mission.local_date != summary_day %}<small>{% blocktranslate with day=mission.local_date|date:"SHORT_DATE_FORMAT" %}Scheduled for {{ day }}{% endblocktranslate %}</small>{% endif %}
+                  </li>
+                {% endfor %}
+              </ul>
+              {% if row.missions.count > row.missions.items|length %}<p><a href="{% url 'parent_dashboard' %}?history_child={{ row.child.pk|unlocalize }}&amp;history_activity=tasks&amp;history_date=custom&amp;history_start={{ summary_day|date:'Y-m-d' }}&amp;history_end={{ summary_day|date:'Y-m-d' }}#parent-history">{% translate "Open history" %}</a></p>{% endif %}
+            </details>
+          {% else %}<p>{% translate "Completed missions" %} · 0</p>{% endif %}
+          {% if row.chapters.count %}
+            <details>
+              <summary>{% translate "Completed chapters" %} · {{ row.chapters.count }}</summary>
+              <ul>
+                {% for completion in row.chapters.items %}
+                  <li><a href="{% url 'parent_campaign_child' row.child.pk %}#chapter-{{ completion.run_id|unlocalize }}-{{ completion.chapter_id|unlocalize }}">{{ completion.chapter.display_title }}</a> · {{ completion.completed_at|time:"TIME_FORMAT" }}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% else %}<p>{% translate "Completed chapters" %} · 0</p>{% endif %}
+          {% if row.campaigns.count %}
+            <details>
+              <summary>{% translate "Completed campaigns" %} · {{ row.campaigns.count }}</summary>
+              <ul>
+                {% for run in row.campaigns.items %}
+                  <li><a href="{% url 'parent_campaign_child' row.child.pk %}#run-{{ run.pk|unlocalize }}">{{ run.edition.display_title }}</a> · {{ run.finished_at|time:"TIME_FORMAT" }}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% else %}<p>{% translate "Completed campaigns" %} · 0</p>{% endif %}
+          {% if row.medals.count %}
+            <details>
+              <summary>{% translate "Medals recorded" %} · {{ row.medals.count }}</summary>
+              <ul>
+                {% for award in row.medals.items %}
+                  <li>{{ award.achievement.display_title }}{% if award.achievement.event %} · {{ award.achievement.event.title }}{% endif %} · {{ award.granted_at|time:"TIME_FORMAT" }}</li>
+                {% endfor %}
+              </ul>
+            </details>
+          {% else %}<p>{% translate "Medals recorded" %} · 0</p>{% endif %}
+          {% if row.help.count %}
+            <details>
+              <summary>{% translate "Missions with help requests" %} · {{ row.help.count }}</summary>
+              <ul>
+                {% for mission in row.help.items %}
+                  <li>{{ mission.title }} · {{ mission.last_help_at|time:"TIME_FORMAT" }}</li>
+                {% endfor %}
+              </ul>
+              <p><a href="{% url 'parent_guardian_child' row.child.pk %}">{% translate "Guardian support" %}</a></p>
+            </details>
+          {% else %}<p>{% translate "Missions with help requests" %} · 0</p>{% endif %}
+          {% else %}<p>{% translate "No activity recorded on this day." %}</p>{% endif %}
+        </section>
+      {% empty %}<p>{% translate "No children available." %}</p>{% endfor %}
+    </div>
+  {% endif %}
+</section>

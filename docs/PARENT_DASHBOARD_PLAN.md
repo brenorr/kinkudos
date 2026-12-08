@@ -1,0 +1,56 @@
+# Plano técnico do dashboard parental
+
+O resumo diário mostra ao responsável o que aconteceu hoje, o que precisa de atenção agora e onde a rotina pode precisar de apoio. A primeira entrega usa a aba **Início** de `/parents/` e reaproveita os registros das Fases 3 a 11.
+
+## O que já existe
+
+- A aba **Início** já mostra as crianças, os pedidos de ajuda em missões e a fila de solicitações. A fila é renderizada por `pending_requests.html` e atualizada pelo endpoint `parent_pending_state`. Ela já inclui tarefas, recompensas e, para contas completas, conquistas.
+- A aba **Histórico** já reúne movimentos de moedas, recusas de tarefas e resgates, decisões sobre propostas e movimentações de metas. Ela tem filtros por criança, tipo e período. A view carrega e ordena os resultados antes de paginar. O resumo deve consultar as fontes diretamente com recortes pequenos, sem depender dessa lista.
+- Os detalhes de aventuras, conquistas, consequências e loja já têm telas próprias. O resumo pode apontar para elas de acordo com a permissão da conta.
+
+[View do painel](../economy/views/parent_dashboard.py) · [Template do painel](../templates/economy/parent_dashboard.html) · [Fila de solicitações](../templates/economy/includes/pending_requests.html)
+
+## Primeira entrega — resumo diário
+
+Adicionar uma seção compacta por criança em **Início**, com **Hoje** como data inicial, opção de consultar um dia anterior e filtro opcional por criança. Mostrar primeiro as ações que precisam do responsável, seguidas das atividades do dia selecionado. Ao escolher uma data passada, a fila continua visível como **Pendências atuais**, separada do histórico. Manter as ações de aprovação e os pedidos de ajuda nas interfaces já existentes.
+
+| Informação | Fonte e regra |
+| --- | --- |
+| Missões concluídas | `MissionOccurrence` concluída com `completed_at` no dia e crédito correspondente da mesma criança pela chave `mission:<id>`. Contar uma vez por ocorrência, inclusive com zero XP ou zero moedas. Se a aprovação aconteceu em outro dia, mostrar também a data planejada, quando relevante. |
+| Capítulos e campanhas concluídos | Contar os registros únicos de `ChapterCompletion` por `completed_at` e as campanhas concluídas de `CampaignRun` por `finished_at`. Exibir capítulos e campanhas separadamente. A missão vinculada continua visível na lista de missões, sem somar as duas categorias em um total de atividades. |
+| Medalhas registradas | Usar `AchievementAward.granted_at`, com nome e edição do evento, quando houver. Uma medalha automática e uma aprovada pelo guardião entram pela concessão. Pedidos e cosméticos associados continuam nas áreas próprias. O horário identifica o registro da medalha, inclusive em migrações e reconciliações, e pode ser posterior à atividade que a originou. |
+| Pedidos de ajuda | Usar `MissionHelpRequest.requested_at` para mostrar quais missões tiveram solicitação no dia. Contar ocorrências distintas e reaproveitar o aviso atual para pedidos abertos. |
+| Aprovações e resgates pendentes | Reaproveitar a fila atual e seus estados. Uma missão aguardando aprovação entra na fila pela `TaskClaim`, inclusive quando originada antes da Fase 3. Distinguir solicitação de resgate aguardando decisão de resgate aprovado aguardando entrega. Identificar este último por `fulfilled_at` e `refunded_at` vazios e levar à área que já registra a entrega. |
+
+O cálculo de datas usa o fuso familiar ativado por `FamilyTimezoneMiddleware`. Para timestamps, usar o intervalo da meia-noite local do dia selecionado até a meia-noite local seguinte, com o fim exclusivo. Em `America/Sao_Paulo`, isso permite que uma missão prevista para segunda-feira, aprovada na terça-feira, conte como conclusão na terça e continue associada à rotina de segunda.
+
+Manter o acesso ao histórico legado no painel. `TaskCompletion` também é escrita pelas missões atuais e guarda uma linha por criança, tarefa e data. Somar seus registros às ocorrências inflaria o total e esconderia repetições válidas. Sessões narradas avulsas têm data de criação, mas ainda carecem de uma data de encerramento. Na primeira entrega, uma sessão aparece pelo capítulo que ajudou a concluir, quando houver. O campo `AchievementClaim.submitted_at` pode mudar no reenvio e o modelo carece de data de decisão. A fila mostra o estado atual, e a concessão é a evidência datada de aprovação.
+
+## Integração e acesso
+
+1. Preparar os dados num módulo de consulta separado da view do painel. Receber a data validada, o fuso ativo e os perfis obtidos via `accessible_children_qs(request)`. Opções explícitas de criança devem respeitar a mesma consulta. Uma seleção inválida ou fora do escopo deve mostrar erro, sem cair numa consulta mais ampla.
+2. Renderizar um partial Django dentro de **Início**. Usar rótulos em pt-BR, números por categoria, poucos itens recentes por seção e links para os detalhes existentes. Uma categoria vazia pode mostrar um estado curto, como “Nenhuma missão concluída neste dia”.
+3. Reservar o resumo consolidado, as aventuras e as medalhas às contas completas nesta entrega, seguindo as permissões atuais de aventuras e conquistas. Cuidadores continuam usando a fila e os fluxos que já têm para as crianças autorizadas. Fazer a verificação no servidor, inclusive para consultas diretas. A seção deve mostrar datas, títulos e estados. Fotos, anotações, justificativas e textos de sessões ficam nas telas de origem.
+4. Calcular o resumo em leitura. Consultar por período e agrupar por criança no banco, com consultas em lote e limite nos detalhes. Evitar carregar todo o extrato, executar uma consulta por criança ou disparar reconciliações e créditos ao abrir a página. A atualização automática existente continua atendendo a fila. O resumo pode atualizar ao carregar a página ou trocar a data. A primeira entrega cabe nos modelos atuais, com índices adicionais condicionados a medições.
+
+[Escopo de acesso](../economy/auth.py) · [Fuso familiar](../economy/middleware.py) · [Modelos](../economy/models.py)
+
+A primeira entrega está disponível na aba **Início** para contas completas. As consultas retornam totais por criança e até cinco registros recentes por categoria. A fila mantém o recorte atual ao consultar datas passadas.
+
+## Entregas seguintes da Fase 12
+
+- **Resumo semanal.** Reusar as mesmas regras de contagem num intervalo de segunda a domingo do calendário familiar. Exibir a semana corrente até hoje e permitir consultar semanas anteriores. Usar totais por dia e por criança, sem ranking ou comparação entre irmãos.
+- **XP, moedas e consequências.** Apresentar XP efetivamente concedido por `OccurrenceCredit.created_at` e moedas efetivamente movimentadas por `LedgerEntry.delta`. Usar `local_date` do lançamento quando registrada e a data local de `created_at` para o legado sem essa informação. Identificar estornos como operações próprias. Exibir consequências a partir de `ConsequenceEpisode`, `RepairAction` e do débito associado, preservando a distinção entre advertência, reparação e efeito no saldo.
+- **Acompanhamento por rotina.** Agrupar ocorrências registradas pela rotina armazenada na própria missão. Propor uma janela inicial de quatro semanas para mostrar, por tarefa, algo como “houve pedido de ajuda em 3 de 5 ocorrências registradas”. Usar o identificador da tarefa quando disponível e contar pedidos repetidos da mesma ocorrência uma vez. Algumas ocorrências de catálogo só existem depois de iniciadas, então a amostra cobre o que foi registrado. Evitar inferir ausências, atribuir notas ou usar esses números como critério de premiação.
+- **Orçamento de recompensas e configurações.** Reusar `FamilySettings.reward_budget_cents`, a moeda configurada e a regra de consumo mensal da loja real. Propor extrair a consulta compartilhada de `check_real_policy` para exibir o comprometido e o disponível com as mesmas regras de estorno da aprovação. Mostrar orçamento ausente, loja desativada e entregas pendentes com estados claros. A centralização começa por links para os formulários existentes.
+- **Exportação.** Propor CSV por criança e período, acessível a contas completas, usando os mesmos recortes do relatório. Começar com data, categoria e valores. Preservar escopo, evitar dados sensíveis das evidências e neutralizar fórmulas em colunas de texto livre antes de exportar.
+
+[Economia](ECONOMY_PLAN.md) · [Consequências](CONSEQUENCES_PLAN.md) · [Loja de recompensas](REWARD_SHOPS_PLAN.md)
+
+## Critérios de aceitação para a implementação
+
+- Conferir “Hoje”, data anterior, datas inválidas e virada de meia-noite em `America/Sao_Paulo`, com eventos nos dois lados do limite.
+- Contar uma missão repetida como ocorrência própria quando efetivamente concluída, mesmo sem crédito positivo. Verificar aprovação atrasada, tarefa legada, missão de campanha e capítulo que também concede medalha.
+- Preservar pendências antigas e resgates existentes, inclusive com a loja real desativada. Conferir a fila atual ao consultar uma data passada.
+- Validar autorização de responsáveis, cuidadores, contas expiradas e filtros de criança manipulados. Confirmar que abrir o resumo não altera saldos, créditos, medalhas ou estados das solicitações.
+- Conferir a página em pt-BR no celular e tablet, a atualização já existente da fila e o número de consultas com várias crianças e um histórico longo.

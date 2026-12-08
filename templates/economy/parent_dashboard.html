@@ -166,6 +166,9 @@
     {% if not is_caregiver %}
       <p><a class="button button-secondary" href="{% url 'parent_guardians' %}">{% translate "Guardians" %}</a> <a class="button button-secondary" href="{% url 'parent_achievements' %}">{% translate "Achievements" %}</a></p>
     {% endif %}
+    <section class="content-section parent-pending-section">
+{% include "economy/includes/pending_requests.html" %}
+</section>
     {% if mission_help %}
       <div class="notice-block notice-info">
         <h2>{% translate "Mission help requests" %}</h2>
@@ -174,6 +177,7 @@
         </li>{% endfor %}</ul>
       </div>
     {% endif %}
+    {% if summary_form %}{% include "economy/includes/parent_daily_summary.html" %}{% endif %}
 <section class="content-section parent-children-section">
   <div class="section-heading children-section-heading"><h2>{% translate "Children" %}</h2></div>
   <div class="stats-grid">
@@ -508,9 +512,6 @@
 </div>
 </section>
 
-<section class="content-section parent-pending-section">
-{% include "economy/includes/pending_requests.html" %}
-</section>
 </section>
 
 

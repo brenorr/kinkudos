@@ -1953,5 +1953,18 @@
   "You earned the medal %(medal)s!": "Você recebeu a medalha %(medal)s!",
   "You haven't received any medals yet.": "Você ainda não recebeu medalhas.",
   "You've earned all the automatic medals.": "Você já recebeu todas as medalhas automáticas.",
-  "Your achievement was reviewed": "Seu pedido de conquista foi avaliado"
+  "Your achievement was reviewed": "Seu pedido de conquista foi avaliado",
+  "Daily summary": "Resumo diário",
+  "Choose a child available in this account.": "Escolha uma criança disponível nesta conta.",
+  "Choose today or an earlier date.": "Escolha hoje ou uma data anterior.",
+  "Enter a valid date.": "Informe uma data válida.",
+  "Guardian support": "Apoio do guardião",
+  "Medals recorded": "Medalhas registradas",
+  "Missions with help requests": "Missões com pedidos de ajuda",
+  "Open history": "Abrir histórico",
+  "Rewards awaiting delivery": "Recompensas aguardando entrega",
+  "Scheduled for %(day)s": "Prevista para %(day)s",
+  "The pending requests above are current.": "Os pedidos pendentes acima mostram a situação atual.",
+  "Today": "Hoje",
+  "No activity recorded on this day.": "Nenhuma atividade registrada neste dia."
 }

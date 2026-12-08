@@ -75,6 +75,7 @@ from economy.models import (
     TaskClaim,
 )
 from economy.net import client_ip
+from economy.parent_summary import DailySummaryForm, daily_activity, outstanding_deliveries
 from economy.services import (
     unavailable_assignment_task_ids,
 )
@@ -892,7 +893,22 @@ def parent_dashboard(request):
             ],
         }
     if not is_caregiver:
-        context.update(caregiver_settings_context(request))
+        summary_filters = request.GET if {"summary-date", "summary-child"} & request.GET.keys() else None
+        summary_form = DailySummaryForm(history_children, today, summary_filters, prefix="summary")
+        context.update(
+            caregiver_settings_context(request),
+            summary_form=summary_form,
+            deliveries_pending=outstanding_deliveries(child_ids),
+        )
+        if not summary_form.is_bound or summary_form.is_valid():
+            filters = summary_form.cleaned_data if summary_form.is_bound else {}
+            summary_day = filters.get("date", today)
+            selected = filters.get("child")
+            profiles = [child for child in history_children if not selected or str(child.pk) == selected]
+            context.update(
+                summary_day=summary_day,
+                summary_rows=daily_activity(profiles, summary_day, timezone.get_current_timezone()),
+            )
     return render(
         request,
         "economy/parent_dashboard.html",
