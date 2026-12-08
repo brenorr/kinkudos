@@ -1,4 +1,5 @@
 from datetime import timedelta
+from decimal import Decimal
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
@@ -32,6 +33,39 @@ def shop_day(family, now):
     return timezone.localdate(now, timezone=ZoneInfo(family.timezone_name or settings.TIME_ZONE))
 
 
+def monthly_reward_commitments(day):
+    return RewardRequest.objects.filter(
+        effective_on__range=(day.replace(day=1), day),
+        refunded_at__isnull=True,
+    )
+
+
+def committed_reward_cents(day, currency):
+    return monthly_reward_commitments(day).filter(financial_currency=currency).aggregate(
+        total=Sum("financial_cost_cents", default=0),
+    )["total"]
+
+
+def reward_budget_status(family, day):
+    limit = family.reward_budget_cents
+    committed = committed_reward_cents(day, family.reward_currency)
+    available = max(0, limit - committed) if limit is not None else None
+    excess = max(0, committed - limit) if limit is not None else 0
+    return {
+        "month": day.replace(day=1),
+        "enabled": family.real_shop_enabled,
+        "currency": family.reward_currency,
+        "limit": Decimal(limit).scaleb(-2) if limit is not None else None,
+        "committed": Decimal(committed).scaleb(-2),
+        "available": Decimal(available).scaleb(-2) if available is not None else None,
+        "excess": Decimal(excess).scaleb(-2),
+    }
+
+
+def pending_reward_deliveries(orders):
+    return orders.filter(status=RequestStatus.APPROVED, fulfilled_at__isnull=True, refunded_at__isnull=True)
+
+
 def check_real_policy(order, family, now, day):
     reward = order.reward
     if (
@@ -62,10 +96,7 @@ def check_real_policy(order, family, now, day):
         if order.financial_currency != family.reward_currency:
             raise ValidationError(_("This request uses a different family currency."))
         if family.reward_budget_cents is not None:
-            used = RewardRequest.objects.filter(
-                effective_on__range=(day.replace(day=1), day),
-                financial_currency=family.reward_currency, refunded_at__isnull=True,
-            ).aggregate(total=Sum("financial_cost_cents", default=0))["total"]
+            used = committed_reward_cents(day, family.reward_currency)
             if used + order.financial_cost_cents > family.reward_budget_cents:
                 raise ValidationError(_("This redemption exceeds the monthly family budget."))
 

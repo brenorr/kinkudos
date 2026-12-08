@@ -268,6 +268,9 @@ msgstr "Adote a raposa primeiro."
 msgid "Adopt the fox for free"
 msgstr "Adotar a raposa de graça"
 
+msgid "Adventure and achievement settings"
+msgstr "Configurações de aventuras e conquistas"
+
 msgid "Adventure campaigns"
 msgstr "Campanhas de aventura"
 
@@ -516,6 +519,9 @@ msgstr "Disponível em"
 
 msgid "Available points count as progress and can still be spent."
 msgstr "Os pontos disponíveis contam como progresso e ainda podem ser gastos."
+
+msgid "Available this month"
+msgstr "Disponível no mês"
 
 msgid "Available until"
 msgstr "Disponível até"
@@ -1270,6 +1276,12 @@ msgstr "Comentário"
 msgid "Comment (optional)"
 msgstr "Comentário (opcional)"
 
+msgid "Commitments exceed the monthly budget by %(amount)s %(currency)s."
+msgstr "Os resgates comprometidos excedem o orçamento mensal em %(amount)s %(currency)s."
+
+msgid "Committed this month"
+msgstr "Comprometido no mês"
+
 msgid "Common"
 msgstr "Comum"
 
@@ -1371,6 +1383,9 @@ msgstr "Configure a entrega e notificações de email."
 
 msgid "Configure email now"
 msgstr "Configurar o e-mail agora"
+
+msgid "Configure real rewards shop"
+msgstr "Configurar loja real"
 
 msgid "Configure surprise cards and reward limits."
 msgstr "Configure cartões surpresa e limites de recompensa."
@@ -2635,6 +2650,9 @@ msgstr "Deixe em branco para manter o PIN atual."
 msgid "Leave blank to keep the current password."
 msgstr "Deixe em branco para manter a senha atual."
 
+msgid "Leave the monthly budget blank for an unlimited budget."
+msgstr "Deixe o orçamento mensal em branco para permitir resgates sem limite de orçamento."
+
 msgid "Level %(level)s"
 msgstr "Nível %(level)s"
 
@@ -2806,8 +2824,14 @@ msgstr "Seg"
 msgid "Monday to Sunday"
 msgstr "Segunda a domingo"
 
+msgid "Monthly budget"
+msgstr "Orçamento mensal"
+
 msgid "Monthly family budget in cents"
 msgstr "Orçamento familiar mensal em centavos"
+
+msgid "Monthly real shop budget"
+msgstr "Orçamento mensal da loja real"
 
 msgid "Monthly redemption limit"
 msgstr "Limite mensal de resgates"
@@ -3061,6 +3085,9 @@ msgstr "Nenhum pedido de ajuda registrado neste período."
 msgid "No items equipped."
 msgstr "Nenhum item equipado."
 
+msgid "No limit set"
+msgstr "Sem limite definido"
+
 msgid "No mission occurrences recorded in this period."
 msgstr "Nenhuma ocorrência de missão registrada neste período."
 
@@ -3078,6 +3105,9 @@ msgstr "Você não perdeu pontos."
 
 msgid "No recognition requests yet."
 msgstr "Ainda não há pedidos de reconhecimento."
+
+msgid "No rewards awaiting delivery."
+msgstr "Nenhuma recompensa aguardando entrega."
 
 msgid "No routine"
 msgstr "Sem rotina"
@@ -3750,6 +3780,12 @@ msgstr "Entregas de recompensas reais"
 
 msgid "Real rewards shop"
 msgstr "Loja de recompensas reais"
+
+msgid "Real shop disabled"
+msgstr "Loja real desativada"
+
+msgid "Real shop enabled"
+msgstr "Loja real ativada"
 
 msgid "Reason"
 msgstr "Motivo"
@@ -4446,6 +4482,9 @@ msgstr "Configurar este dispositivo"
 
 msgid "Settings"
 msgstr "Configurações"
+
+msgid "Settings sections"
+msgstr "Seções de configurações"
 
 msgid "Setup code"
 msgstr "Código de configuração"
@@ -5535,6 +5574,9 @@ msgstr "Verificar e salvar"
 
 msgid "Version"
 msgstr "Versão"
+
+msgid "View all approved redemptions"
+msgstr "Ver todos os resgates aprovados"
 
 msgid "View daily summary"
 msgstr "Ver resumo diário"

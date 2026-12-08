@@ -33,6 +33,7 @@ from economy.forms import (
     ParentAccountForm,
     ParentEditForm,
     PenaltyForm,
+    RealShopSettingsForm,
     RewardForm,
     SmtpSettingsForm,
     TaskForm,
@@ -85,6 +86,7 @@ from economy.parent_summary import (
 from economy.services import (
     unavailable_assignment_task_ids,
 )
+from economy.shops import reward_budget_status, shop_day
 from economy.views.caregiver import caregiver_settings_context
 
 
@@ -762,8 +764,11 @@ def parent_dashboard(request):
             summary_form.fields["date"].label = _("A date in the week")
         elif summary_routines:
             summary_form.fields["date"].label = _("End of period")
+        shop_settings = FamilySettings.load()
         context.update(
             caregiver_settings_context(request),
+            shop_settings=RealShopSettingsForm(instance=shop_settings),
+            reward_budget=reward_budget_status(shop_settings, shop_day(shop_settings, timezone.now())),
             summary_form=summary_form,
             summary_weekly=summary_weekly,
             summary_routines=summary_routines,

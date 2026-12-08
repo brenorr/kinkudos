@@ -660,8 +660,8 @@ de missões, aventuras, conquistas e solicitações.
 - [x] Histórico de consequências.
 - [x] Acompanhamento por rotina.
 - [x] Identificação de tarefas que frequentemente exigem ajuda.
-- [ ] Controle de orçamento de recompensas.
-- [ ] Configuração centralizada.
+- [x] Controle de orçamento de recompensas.
+- [x] Configuração centralizada.
 - [ ] Exportação de dados.
 
 Os relatórios devem servir para identificar dificuldades e ajustar rotinas, não para rotular a criança.

@@ -1,0 +1,10 @@
+{% load i18n %}
+<form method="post" action="{% url 'parent_reward_shops' %}" class="stack-form">
+  {% csrf_token %}
+  <input type="hidden" name="action" value="settings">
+  {% if from_parent_settings %}<input type="hidden" name="from_parent_settings" value="1">{% endif %}
+  {{ shop_settings.as_p }}
+  <p>{% translate "Leave the monthly budget blank for an unlimited budget." %}</p>
+  <p>{% translate "Turning off the real shop blocks new redemptions. Existing requests can still be resolved." %}</p>
+  <button class="button button-primary" type="submit">{% translate "Save" %}</button>
+</form>

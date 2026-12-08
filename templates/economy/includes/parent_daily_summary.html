@@ -1,6 +1,6 @@
 {% load i18n l10n %}
 {% if deliveries_pending %}
-  <p class="notice-block notice-info"><a href="{% url 'parent_reward_shops' %}#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a></p>
+  <p class="notice-block notice-info"><a href="{% url 'parent_reward_shops' %}?delivery=pending#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a></p>
 {% endif %}
 <section class="panel parent-daily-summary" id="parent-daily-summary" aria-labelledby="daily-summary-heading">
   <h2 id="daily-summary-heading">{% if summary_routines %}{% translate "Routine activity" %}{% elif summary_weekly %}{% translate "Weekly summary" %}{% else %}{% translate "Daily summary" %}{% endif %}</h2>

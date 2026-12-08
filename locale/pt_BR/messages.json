@@ -2004,5 +2004,19 @@
   "Completed %(completed)s of %(registered)s recorded occurrences": "Conclusões registradas em %(completed)s de %(registered)s ocorrências",
   "Counts use the missions recorded in these four weeks. Repeated help requests for the same occurrence count once.": "O resumo considera as missões registradas nessas quatro semanas. Pedidos de ajuda repetidos na mesma ocorrência contam uma vez.",
   "No help requests recorded in this period.": "Nenhum pedido de ajuda registrado neste período.",
-  "No mission occurrences recorded in this period.": "Nenhuma ocorrência de missão registrada neste período."
+  "No mission occurrences recorded in this period.": "Nenhuma ocorrência de missão registrada neste período.",
+  "Monthly real shop budget": "Orçamento mensal da loja real",
+  "Monthly budget": "Orçamento mensal",
+  "Real shop enabled": "Loja real ativada",
+  "Real shop disabled": "Loja real desativada",
+  "No limit set": "Sem limite definido",
+  "Committed this month": "Comprometido no mês",
+  "Available this month": "Disponível no mês",
+  "Commitments exceed the monthly budget by %(amount)s %(currency)s.": "Os resgates comprometidos excedem o orçamento mensal em %(amount)s %(currency)s.",
+  "Leave the monthly budget blank for an unlimited budget.": "Deixe o orçamento mensal em branco para permitir resgates sem limite de orçamento.",
+  "View all approved redemptions": "Ver todos os resgates aprovados",
+  "No rewards awaiting delivery.": "Nenhuma recompensa aguardando entrega.",
+  "Settings sections": "Seções de configurações",
+  "Configure real rewards shop": "Configurar loja real",
+  "Adventure and achievement settings": "Configurações de aventuras e conquistas"
 }

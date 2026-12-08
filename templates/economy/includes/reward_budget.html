@@ -1,0 +1,28 @@
+{% load i18n l10n %}
+<div class="reward-budget">
+  <p><strong>{{ reward_budget.month|date:"F Y"|capfirst }}</strong> · {{ reward_budget.currency }}
+    · {% if reward_budget.enabled %}{% translate "Real shop enabled" %}{% else %}{% translate "Real shop disabled" %}{% endif %}
+  </p>
+  <dl class="reward-budget-values">
+    <div>
+      <dt>{% translate "Monthly budget" %}</dt>
+      <dd>{% if reward_budget.limit is not None %}{{ reward_budget.limit|floatformat:"2" }}{% else %}{% translate "No limit set" %}{% endif %}</dd>
+    </div>
+    <div>
+      <dt>{% translate "Committed this month" %}</dt>
+      <dd>{{ reward_budget.committed|floatformat:"2" }}</dd>
+    </div>
+    {% if reward_budget.available is not None %}
+      <div>
+        <dt>{% translate "Available this month" %}</dt>
+        <dd>{{ reward_budget.available|floatformat:"2" }}</dd>
+      </div>
+    {% endif %}
+  </dl>
+  {% if reward_budget.excess %}
+    <p class="notice-block notice-info">{% blocktranslate with amount=reward_budget.excess|floatformat:"2" currency=reward_budget.currency %}Commitments exceed the monthly budget by {{ amount }} {{ currency }}.{% endblocktranslate %}</p>
+  {% endif %}
+  <div class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'parent_reward_shops' %}?delivery=pending#reward-deliveries">{% translate "Rewards awaiting delivery" %} · {{ deliveries_pending }}</a>
+  </div>
+</div>

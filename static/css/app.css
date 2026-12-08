@@ -1541,6 +1541,20 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
 .network-access-panel .action-dialog .settings-description { margin-bottom: 18px; }
 .settings-form { gap: 12px; }
 .settings-block { margin: 0 0 22px; }
+[data-settings-section] { scroll-margin-top: 1rem; }
+.settings-shortcuts { margin-block: 0 16px; }
+.settings-shortcuts .button { min-height: 44px; }
+.reward-budget { margin-block-end: 16px; }
+.reward-budget-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 8px;
+  margin-block: 12px;
+}
+.reward-budget-values > div { padding: 12px; border: 1px solid var(--border); border-radius: 12px; }
+.reward-budget-values dt { font-size: .9rem; }
+.reward-budget-values dd { margin: 4px 0 0; font-weight: 750; overflow-wrap: anywhere; }
+.reward-budget .button { min-height: 44px; white-space: normal; }
 .settings-block:last-child { margin-bottom: 0; }
 .settings-block-heading {
   margin: 0 0 10px;

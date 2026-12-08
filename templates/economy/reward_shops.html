@@ -3,17 +3,16 @@
 {% block title %}{% translate "Reward shops" %}{% endblock %}
 {% block content %}
 <section class="panel">
-  <a href="{% url 'parent_dashboard' %}#parent-catalogs" class="button button-secondary">{% translate "Back to dashboard" %}</a>
+  <a href="{% url 'parent_dashboard' %}#settings-reward-budget" class="button button-secondary">{% translate "Back to dashboard" %}</a>
   <h1>{% translate "Reward shops" %}</h1>
+  <h2 id="real-shop-budget">{% translate "Monthly real shop budget" %}</h2>
+  {% include "economy/includes/reward_budget.html" %}
   <h2>{% translate "Real rewards shop" %}</h2>
-  <form method="post" class="stack-form">
-    {% csrf_token %}
-    <input type="hidden" name="action" value="settings">
-    {{ shop_settings.as_p }}
-    <p>{% translate "Turning off the real shop blocks new redemptions. Existing requests can still be resolved." %}</p>
-    <button class="button button-primary">{% translate "Save" %}</button>
-  </form>
+  {% include "economy/includes/real_shop_settings_form.html" %}
   <h2 id="reward-deliveries">{% translate "Real redemption deliveries" %}</h2>
+  {% if pending_only %}
+    <p><a href="{% url 'parent_reward_shops' %}#reward-deliveries">{% translate "View all approved redemptions" %}</a></p>
+  {% endif %}
   {% for order in orders %}
     <details class="settings-section">
       <summary>{{ order.child.name }} · {{ order.reward_title }} · {{ order.cost_snapshot }} {% translate "Points" %}</summary>
@@ -25,11 +24,12 @@
           <p>{% translate "Delivered" %} · {{ order.fulfilled_by|user_display_name }}</p>
         {% else %}
           <form method="post" action="{% url 'parent_reward_delivery' order.pk 'deliver' %}">
-            {% csrf_token %}<button class="button button-secondary">{% translate "Mark delivered" %}</button>
+            {% csrf_token %}{% if pending_only %}<input type="hidden" name="delivery" value="pending">{% endif %}<button class="button button-secondary">{% translate "Mark delivered" %}</button>
           </form>
           {% if request.user.is_staff and order.debit %}
             <form method="post" action="{% url 'parent_reward_delivery' order.pk 'refund' %}" class="stack-form">
               {% csrf_token %}
+              {% if pending_only %}<input type="hidden" name="delivery" value="pending">{% endif %}
               <label>{% translate "Reason" %}<input class="field-control" name="reason" maxlength="200" required></label>
               <button class="button button-secondary">{% translate "Cancel and refund" %}</button>
             </form>
@@ -37,14 +37,14 @@
         {% endif %}
       </div>
     </details>
-  {% empty %}<p>{% translate "No approved redemptions." %}</p>{% endfor %}
+  {% empty %}<p>{% if pending_only %}{% translate "No rewards awaiting delivery." %}{% else %}{% translate "No approved redemptions." %}{% endif %}</p>{% endfor %}
   {% if orders.has_other_pages %}
     <nav class="pagination" aria-label="{% translate 'Real redemption deliveries' %}">
-      {% if orders.has_previous %}<a href="?page={{ orders.previous_page_number }}">{% translate "Previous" %}</a>{% endif %}
-      {% if orders.has_next %}<a href="?page={{ orders.next_page_number }}">{% translate "Next" %}</a>{% endif %}
+      {% if orders.has_previous %}<a href="?{% if pending_only %}delivery=pending&amp;{% endif %}page={{ orders.previous_page_number }}#reward-deliveries">{% translate "Previous" %}</a>{% endif %}
+      {% if orders.has_next %}<a href="?{% if pending_only %}delivery=pending&amp;{% endif %}page={{ orders.next_page_number }}#reward-deliveries">{% translate "Next" %}</a>{% endif %}
     </nav>
   {% endif %}
-  <h2>{% translate "Virtual shop" %}</h2>
+  <h2 id="virtual-shop-settings">{% translate "Virtual shop" %}</h2>
   {% for offer in offers %}
     <form method="post" class="stack-form settings-group">
       {% csrf_token %}

@@ -17,9 +17,9 @@ from economy.models import (
     MissionHelpRequest,
     MissionOccurrence,
     MissionStatus,
-    RequestStatus,
     RewardRequest,
 )
+from economy.shops import pending_reward_deliveries
 
 DETAIL_LIMIT = 5
 ROUTINE_PERIOD_DAYS = 28
@@ -52,10 +52,7 @@ class SummaryFilterForm(StyledFormMixin, forms.Form):
 
 
 def outstanding_deliveries(child_ids):
-    return RewardRequest.objects.filter(
-        child_id__in=child_ids, status=RequestStatus.APPROVED,
-        fulfilled_at__isnull=True, refunded_at__isnull=True,
-    ).count()
+    return pending_reward_deliveries(RewardRequest.objects.filter(child_id__in=child_ids)).count()
 
 
 def _grouped_activity(query, child_field, timestamp_field):

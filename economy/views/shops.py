@@ -2,8 +2,10 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db import transaction
+from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
@@ -13,7 +15,14 @@ from economy.forms import RealShopSettingsForm, VirtualOfferForm
 from economy.models import LotteryTicket, LotteryTicketStatus, RequestStatus, RewardRequest, VirtualOffer
 from economy.pets import FOX_CODE
 from economy.services import reverse_ledger_entry
-from economy.shops import fulfill_real_reward, shop_day, shop_family
+from economy.shops import (
+    fulfill_real_reward,
+    monthly_reward_commitments,
+    pending_reward_deliveries,
+    reward_budget_status,
+    shop_day,
+    shop_family,
+)
 
 
 @transaction.atomic
@@ -41,19 +50,17 @@ def _update_shops(request):
             messages.error(request, next(iter(form.errors.values()))[0])
     else:
         raise Http404
+    if action == "settings" and request.POST.get("from_parent_settings") == "1":
+        return redirect(f"{reverse('parent_dashboard')}#settings-reward-budget")
     return redirect("parent_reward_shops")
 
 
 def _currency_is_locked(family):
     day = shop_day(family, timezone.now())
-    incompatible = RewardRequest.objects.filter(
-        financial_cost_cents__gt=0,
-    ).exclude(financial_currency=family.reward_currency)
+    other_currency = ~Q(financial_currency=family.reward_currency) & Q(financial_cost_cents__gt=0)
     return (
-        incompatible.filter(status=RequestStatus.PENDING).exists()
-        or incompatible.filter(
-            effective_on__range=(day.replace(day=1), day), refunded_at__isnull=True,
-        ).exists()
+        RewardRequest.objects.filter(other_currency, status=RequestStatus.PENDING).exists()
+        or monthly_reward_commitments(day).filter(other_currency).exists()
     )
 
 
@@ -62,11 +69,17 @@ def _currency_is_locked(family):
 def parent_reward_shops(request):
     if request.method == "POST":
         return _update_shops(request)
-    orders = RewardRequest.objects.filter(status=RequestStatus.APPROVED).select_related(
-        "child", "debit",
-    ).order_by("-decided_at", "-pk")
+    family = shop_family()
+    day = shop_day(family, timezone.now())
+    awaiting_delivery = pending_reward_deliveries(RewardRequest.objects.filter(child__is_active=True))
+    pending_only = request.GET.get("delivery") == "pending"
+    orders = awaiting_delivery if pending_only else RewardRequest.objects.filter(status=RequestStatus.APPROVED)
+    orders = orders.select_related("child", "debit", "fulfilled_by").order_by("-decided_at", "-pk")
     return render(request, "economy/reward_shops.html", {
-        "shop_settings": RealShopSettingsForm(instance=shop_family()),
+        "shop_settings": RealShopSettingsForm(instance=family),
+        "reward_budget": reward_budget_status(family, day),
+        "deliveries_pending": awaiting_delivery.count(),
+        "pending_only": pending_only,
         "offers": VirtualOffer.objects.exclude(unlock__code=FOX_CODE).select_related("unlock").order_by("category", "unlock__name"),
         "orders": Paginator(orders, 30).get_page(request.GET.get("page")),
         "tickets_for_review": LotteryTicket.objects.filter(status=LotteryTicketStatus.REVIEW).select_related("child")[:30],
@@ -89,4 +102,6 @@ def parent_reward_delivery(request, order_id, action):
             raise Http404
     except ValidationError as exc:
         messages.error(request, exc.messages[0])
+    if request.POST.get("delivery") == "pending":
+        return redirect(f"{reverse('parent_reward_shops')}?delivery=pending#reward-deliveries")
     return redirect("parent_reward_shops")

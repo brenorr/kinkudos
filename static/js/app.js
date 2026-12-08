@@ -295,6 +295,8 @@ const parentShell = document.querySelector("[data-parent-shell]");
 if (parentShell) {
   const panels = [...parentShell.querySelectorAll("[data-parent-panel]")];
   const links = [...parentShell.querySelectorAll("[data-parent-nav]")];
+  const settingsSections = [...parentShell.querySelectorAll("[data-settings-section]")];
+  const settingsSectionForHash = id => settingsSections.find(section => section.id === id);
   const scrollWorkspaceToTop = () => {
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
@@ -312,6 +314,7 @@ if (parentShell) {
   const parentPanelForHash = id => {
     if (panels.some(panel => panel.id === id)) return id;
     if (manageSectionForHash(id)) return "parent-catalogs";
+    if (settingsSectionForHash(id)) return "parent-settings";
     return panels[0]?.id;
   };
   const showPanel = id => {
@@ -348,6 +351,11 @@ if (parentShell) {
   };
   const showRoute = id => {
     showPanel(id);
+    const settingsSection = settingsSectionForHash(id);
+    if (settingsSection) {
+      window.requestAnimationFrame(() => settingsSection.scrollIntoView({ behavior: "auto", block: "start" }));
+      return true;
+    }
     if (id === "parent-daily-summary" || /^pending-task-\d+$/.test(id)) {
       const request = document.getElementById(id);
       if (request) {

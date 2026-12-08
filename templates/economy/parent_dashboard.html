@@ -676,9 +676,26 @@
 <section class="content-section">
   <div class="section-heading"><h2>{% translate "Settings" %}</h2></div>
 
-  <p><a class="button button-secondary" href="{% url 'parent_reward_shops' %}">{% translate "Reward shops" %}</a></p>
+  <nav class="guardian-actions settings-shortcuts" aria-label="{% translate 'Settings sections' %}">
+    <a class="button button-secondary" href="#settings-reward-budget">{% translate "Reward shops" %}</a>
+    <a class="button button-secondary" href="#settings-everyday-heading">{% translate "Everyday" %}</a>
+    <a class="button button-secondary" href="#settings-people-heading">{% translate "People and devices" %}</a>
+    <a class="button button-secondary" href="#progression-settings-heading">{% translate "Character progression" %}</a>
+    <a class="button button-secondary" href="#settings-server-heading">{% translate "Server" %}</a>
+  </nav>
+  <section id="settings-reward-budget" class="settings-block panel" aria-labelledby="settings-reward-heading" data-settings-section>
+    <h3 id="settings-reward-heading">{% translate "Monthly real shop budget" %}</h3>
+    {% include "economy/includes/reward_budget.html" %}
+    <details class="settings-section">
+      <summary>{% translate "Configure real rewards shop" %}</summary>
+      <div class="settings-group">
+        {% include "economy/includes/real_shop_settings_form.html" with from_parent_settings=True %}
+      </div>
+    </details>
+    <p><a class="button button-secondary" href="{% url 'parent_reward_shops' %}#virtual-shop-settings">{% translate "Virtual shop" %}</a></p>
+  </section>
   <section class="settings-block" aria-labelledby="settings-everyday-heading">
-    <h3 id="settings-everyday-heading" class="settings-block-heading">{% translate "Everyday" %}</h3>
+    <h3 id="settings-everyday-heading" class="settings-block-heading" data-settings-section>{% translate "Everyday" %}</h3>
     <form method="post" action="{% url 'parent_update_family_preferences' %}" class="stack-form settings-form">
       {% csrf_token %}
     <details class="settings-section parent-accordion">
@@ -774,7 +791,7 @@
   </section>
 
   <section class="settings-block" aria-labelledby="settings-people-heading">
-    <h3 id="settings-people-heading" class="settings-block-heading">{% translate "People and devices" %}</h3>
+    <h3 id="settings-people-heading" class="settings-block-heading" data-settings-section>{% translate "People and devices" %}</h3>
     <div class="settings-block-list">
     <details class="settings-section parent-accordion">
       <summary><span class="settings-summary-copy"><span class="settings-summary-label">{% translate "Child devices" %}</span><small class="settings-summary-description">{% translate "Control which devices can access child profiles." %}</small></span></summary>
@@ -1122,7 +1139,12 @@
   </section>
 
   <section class="settings-block" aria-labelledby="progression-settings-heading">
-    <h3 id="progression-settings-heading" class="settings-block-heading">{% translate "Character progression" %}</h3>
+    <h3 id="progression-settings-heading" class="settings-block-heading" data-settings-section>{% translate "Character progression" %}</h3>
+    <nav class="guardian-actions settings-shortcuts" aria-label="{% translate 'Adventure and achievement settings' %}">
+      <a class="button button-secondary" href="{% url 'parent_campaigns' %}">{% translate "Adventure campaigns" %}</a>
+      <a class="button button-secondary" href="{% url 'parent_achievements' %}">{% translate "Achievements" %}</a>
+      <a class="button button-secondary" href="{% url 'parent_guardians' %}">{% translate "Guardians" %}</a>
+    </nav>
     <div class="settings-group">
       <form method="post" action="{% url 'parent_update_xp_curve' %}" class="stack-form">
         {% csrf_token %}
@@ -1146,7 +1168,7 @@
   </section>
 
   <section class="settings-block" aria-labelledby="settings-server-heading">
-    <h3 id="settings-server-heading" class="settings-block-heading">{% translate "Server" %}</h3>
+    <h3 id="settings-server-heading" class="settings-block-heading" data-settings-section>{% translate "Server" %}</h3>
     <div class="settings-block-list">
     <details class="settings-section parent-accordion">
       <summary><span class="settings-summary-copy"><span class="settings-summary-label">{% translate "Network and security" %}</span><small class="settings-summary-description">{% translate "Control network restrictions and device access." %}</small></span>

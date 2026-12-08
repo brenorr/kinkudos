@@ -59,9 +59,14 @@ A rotina vem do registro histórico da missão. As tarefas do catálogo são agr
 
 Algumas missões do catálogo só passam a ter uma ocorrência quando a criança as inicia. O painel usa os registros disponíveis e serve para ajustar rotinas e oferecer apoio.
 
+## Orçamento mensal e configurações
+
+A aba **Configurações** reúne atalhos para as seções existentes de família, contas e dispositivos, progressão e servidor. O formulário da loja real é compartilhado com a página de lojas, usa o mesmo fluxo de gravação e mantém o retorno à tela que iniciou a edição. Há acesso direto às ofertas virtuais, às entregas pendentes e às configurações de aventuras, conquistas e guardiões.
+
+O orçamento usa os resgates efetivados no mês do calendário familiar, na moeda selecionada. A exibição e a aprovação compartilham a consulta de compromissos, que exclui resgates estornados. Resgates aguardando aprovação ficam na fila e não comprometem o valor. Resgates entregues continuam no comprometido. O painel mostra se a loja real está ativa, distingue orçamento em branco de orçamento zero e indica quando um limite reduzido fica abaixo do valor comprometido.
+
 ## Entregas seguintes da Fase 12
 
-- **Orçamento de recompensas e configurações.** Reusar `FamilySettings.reward_budget_cents`, a moeda configurada e a regra de consumo mensal da loja real. Propor extrair a consulta compartilhada de `check_real_policy` para exibir o comprometido e o disponível com as mesmas regras de estorno da aprovação. Mostrar orçamento ausente, loja desativada e entregas pendentes com estados claros. A centralização começa por links para os formulários existentes.
 - **Exportação.** Propor CSV por criança e período, acessível a contas completas, usando os mesmos recortes do relatório. Começar com data, categoria e valores. Preservar escopo, evitar dados sensíveis das evidências e neutralizar fórmulas em colunas de texto livre antes de exportar.
 
 [Economia](ECONOMY_PLAN.md) · [Consequências](CONSEQUENCES_PLAN.md) · [Loja de recompensas](REWARD_SHOPS_PLAN.md)
