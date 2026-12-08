@@ -1,7 +1,7 @@
 from datetime import date, datetime, time, timedelta
 
 from django.core.paginator import Paginator
-from django.db.models import CharField, F, Q, Value
+from django.db.models import CharField, F, IntegerField, Q, Value
 from django.db.models.functions import Coalesce, TruncDate
 from django.utils import timezone
 from django.utils.translation import gettext as _
@@ -72,7 +72,7 @@ def _date_limits(field, *, start, end, zone):
     return limits
 
 
-def _event_references(kind, query, field, start, end, zone):
+def _event_references(kind, query, field, start, end, zone, extra_fields=None):
     event_date = TruncDate(field, tzinfo=zone)
     timestamp_limits = _date_limits(field, start=start, end=end, zone=zone)
     if kind == "ledger":
@@ -86,10 +86,11 @@ def _event_references(kind, query, field, start, end, zone):
         event_date = Coalesce("local_date", event_date)
     else:
         query = query.filter(**timestamp_limits)
+    extra_fields = extra_fields or {}
     return query.order_by().annotate(
         _event_id=F("pk"), _event_time=F(field), _event_day=event_date,
-        _event_kind=Value(kind, output_field=CharField()),
-    ).values_list("_event_id", "_event_time", "_event_day", "_event_kind")
+        _event_kind=Value(kind, output_field=CharField()), **extra_fields,
+    ).values_list("_event_id", "_event_time", "_event_day", "_event_kind", *extra_fields)
 
 
 def _history_sources(child_ids, activity):
@@ -149,19 +150,45 @@ def _history_sources(child_ids, activity):
     return sources
 
 
+def _ordered_history(sources, start, end, zone, extra_fields=None):
+    queries = [
+        _event_references(kind, query, field, start, end, zone, extra_fields(kind) if extra_fields else None)
+        for kind, (query, field) in sources.items()
+    ]
+    return queries[0].union(*queries[1:], all=True).order_by(
+        "-_event_day", "-_event_time", "-_event_id", "_event_kind",
+    )
+
+
+def _export_fields(kind):
+    name_path = {
+        "goal_event": "goal__child__name",
+        "repair_proposed": "episode__child__name",
+        "repair_completed": "episode__child__name",
+    }.get(kind, "child__name")
+    code_field = {"ledger": "kind", "goal_event": "event_type", "proposal_decision": "status"}.get(kind)
+    return {
+        "_export_name": F(name_path),
+        "_export_code": F(code_field) if code_field else Value("", output_field=CharField()),
+        "_export_xp": F("xp") if kind == "xp" else Value(None, output_field=IntegerField()),
+        "_export_coins": F("delta") if kind == "ledger" else Value(None, output_field=IntegerField()),
+    }
+
+
+def history_export_rows(child_ids, activity, start, end, zone):
+    if not child_ids:
+        return ()
+    sources = _history_sources(child_ids, activity)
+    return _ordered_history(sources, start, end, zone, extra_fields=_export_fields).iterator(chunk_size=512)
+
+
 def history_page(child_ids, activity, page_number, start, end):
     """Page lightweight event references in SQL before loading display objects."""
     if not child_ids:
         return Paginator([], 10).get_page(page_number)
     zone = timezone.get_current_timezone()
     sources = _history_sources(child_ids, activity)
-    references = [
-        _event_references(kind, query, field, start, end, zone)
-        for kind, (query, field) in sources.items()
-    ]
-    ordered = references[0].union(*references[1:], all=True).order_by(
-        "-_event_day", "-_event_time", "-_event_id", "_event_kind",
-    )
+    ordered = _ordered_history(sources, start, end, zone)
     page = Paginator(ordered, 10).get_page(page_number)
     rows = list(page.object_list)
     ids_by_kind = {}

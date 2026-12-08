@@ -662,7 +662,7 @@ de missões, aventuras, conquistas e solicitações.
 - [x] Identificação de tarefas que frequentemente exigem ajuda.
 - [x] Controle de orçamento de recompensas.
 - [x] Configuração centralizada.
-- [ ] Exportação de dados.
+- [x] Exportação de dados.
 
 Os relatórios devem servir para identificar dificuldades e ajustar rotinas, não para rotular a criança.
 

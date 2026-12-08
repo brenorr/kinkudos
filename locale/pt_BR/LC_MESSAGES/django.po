@@ -1072,6 +1072,9 @@ msgstr "Escolha uma sessão desta criança."
 msgid "Choose a task"
 msgstr "Escolha uma tarefa"
 
+msgid "Choose a valid activity type."
+msgstr "Escolha um tipo de atividade válido."
+
 msgid "Choose a valid character class."
 msgstr "Escolha uma classe válida."
 
@@ -1782,6 +1785,9 @@ msgstr "Documentação"
 
 msgid "Done"
 msgstr "Pronto"
+
+msgid "Download CSV"
+msgstr "Baixar CSV"
 
 msgid "Dream Enchantments"
 msgstr "Encantadores de Sonhos"
@@ -3703,6 +3709,12 @@ msgstr "Projeto pronto para revisão"
 msgid "Project settings"
 msgstr "Configuração do projeto"
 
+msgid "Proposal approved"
+msgstr "Proposta aprovada"
+
+msgid "Proposal rejected"
+msgstr "Proposta recusada"
+
 msgid "Propose a secret plan"
 msgstr "Propor um plano secreto"
 
@@ -4134,6 +4146,9 @@ msgstr "Entrega registrada."
 
 msgid "Reward redeemed."
 msgstr "Recompensa resgatada."
+
+msgid "Reward rejected"
+msgstr "Recompensa recusada"
 
 msgid "Reward request"
 msgstr "Pedido de recompensa"

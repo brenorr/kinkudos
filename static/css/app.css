@@ -933,6 +933,9 @@ details .stack-form, details .inline-form { margin-top: 14px; }
 .catalog-list .catalog-token { display: inline-block; margin-left: .28em; font-size: .86rem; font-weight: 820; line-height: 1.2; }
 .catalog-list .catalog-token-positive { color: var(--success); }
 .catalog-list .catalog-token-negative { color: var(--danger); }
+.history-section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.history-section-heading h1 { margin: 0; }
+.history-section-heading .button { min-height: 44px; }
 .history-panel { margin-top: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 #parent-settings details > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }
 #parent-settings details > summary::-webkit-details-marker { display: none; }

@@ -1311,7 +1311,12 @@
 {% endif %}
 <section id="parent-history" class="parent-panel" data-parent-panel="history" hidden>
 <section class="content-section history-section">
-  <div class="section-heading parent-section-heading"><h1>{% translate "History" %}</h1></div>
+  <div class="section-heading parent-section-heading history-section-heading">
+    <h1>{% translate "History" %}</h1>
+    {% if not is_caregiver and not history_child_error and not history_date_error %}
+      <a class="button button-secondary" href="{% url 'parent_history_export' %}{% if history_export_query %}?{{ history_export_query }}{% endif %}">{% translate "Download CSV" %}</a>
+    {% endif %}
+  </div>
   <article class="history-panel">
     <form class="history-filter" method="get" action="#parent-history" data-history-child-filter>
       <select class="field-control" id="history-child" name="history_child" aria-label="{% translate "Child" %}">

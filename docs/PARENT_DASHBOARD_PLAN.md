@@ -65,9 +65,11 @@ A aba **Configurações** reúne atalhos para as seções existentes de família
 
 O orçamento usa os resgates efetivados no mês do calendário familiar, na moeda selecionada. A exibição e a aprovação compartilham a consulta de compromissos, que exclui resgates estornados. Resgates aguardando aprovação ficam na fila e não comprometem o valor. Resgates entregues continuam no comprometido. O painel mostra se a loja real está ativa, distingue orçamento em branco de orçamento zero e indica quando um limite reduzido fica abaixo do valor comprometido.
 
-## Entregas seguintes da Fase 12
+## Exportação de dados
 
-- **Exportação.** Propor CSV por criança e período, acessível a contas completas, usando os mesmos recortes do relatório. Começar com data, categoria e valores. Preservar escopo, evitar dados sensíveis das evidências e neutralizar fórmulas em colunas de texto livre antes de exportar.
+A aba **Histórico** oferece **Baixar CSV** para contas completas. O arquivo usa os filtros aplicados de criança, atividade e período, incluindo todas as páginas do recorte. Quando o filtro abrange todas as crianças, a exportação inclui os perfis ativos acessíveis à conta.
+
+O CSV usa UTF-8 com BOM, vírgula como separador, datas no formato `AAAA-MM-DD` e colunas separadas para XP e moedas. As linhas informativas deixam os valores em branco. Estornos aparecem com o próprio lançamento e o sinal do movimento. O arquivo contém data, criança, categoria e valores. Fotos, observações, justificativas, nomes de responsáveis e detalhes de evidências ficam nas telas de origem. O nome da criança recebe proteção contra interpretação como fórmula em planilhas.
 
 [Economia](ECONOMY_PLAN.md) · [Consequências](CONSEQUENCES_PLAN.md) · [Loja de recompensas](REWARD_SHOPS_PLAN.md)
 

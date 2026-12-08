@@ -2018,5 +2018,10 @@
   "No rewards awaiting delivery.": "Nenhuma recompensa aguardando entrega.",
   "Settings sections": "Seções de configurações",
   "Configure real rewards shop": "Configurar loja real",
-  "Adventure and achievement settings": "Configurações de aventuras e conquistas"
+  "Adventure and achievement settings": "Configurações de aventuras e conquistas",
+  "Download CSV": "Baixar CSV",
+  "Choose a valid activity type.": "Escolha um tipo de atividade válido.",
+  "Proposal approved": "Proposta aprovada",
+  "Proposal rejected": "Proposta recusada",
+  "Reward rejected": "Recompensa recusada"
 }

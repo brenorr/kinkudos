@@ -121,6 +121,7 @@ from .views import campaigns as campaign_views
 from .views import guardians as guardian_views
 from .views import pets as pet_views
 from .views.character import child_change_equipment, child_character, child_preview_cosmetic
+from .views.parent_export import parent_history_export
 
 
 def _legacy_query_string(request, url_name):
@@ -320,6 +321,7 @@ urlpatterns = [
     path("child/pin/", child_change_pin, name="child_change_pin"),
     path("child/avatar/", child_set_avatar, name="child_set_avatar"),
     path("parents/", parent_dashboard, name="parent_dashboard"),
+    path("parents/history/export/", parent_history_export, name="parent_history_export"),
     path("parents/adventures/", campaign_views.parent_campaigns, name="parent_campaigns"),
     path("parents/adventures/create/", campaign_views.parent_campaign_editor, name="parent_campaign_create"),
     path("parents/adventures/edit/<int:campaign_id>/", campaign_views.parent_campaign_editor, name="parent_campaign_edit"),

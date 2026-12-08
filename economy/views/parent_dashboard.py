@@ -602,16 +602,15 @@ def parent_dashboard(request):
         not in HISTORY_FILTERS
         for value in request.GET.getlist(key)
     ]
-    history_pagination_params = [
-        *history_preserved_params,
+    history_filter_params = [
         ("history_child", history_child_id),
         ("history_activity", history_activity),
         ("history_date", history_date if history_date != "any" else ""),
         ("history_start", history_custom_start if history_date == "custom" else ""),
         ("history_end", history_custom_end if history_date == "custom" else ""),
     ]
-    history_pagination_params = [(key, value) for key, value in history_pagination_params if value]
-    history_pagination_query = urlencode(history_pagination_params)
+    history_filter_params = [(key, value) for key, value in history_filter_params if value]
+    history_pagination_query = urlencode([*history_preserved_params, *history_filter_params])
     if history_pagination_query:
         history_pagination_query += "&"
     history_child = history_children_by_id.get(history_child_id)
@@ -688,6 +687,7 @@ def parent_dashboard(request):
             ),
             "history_preserved_params": history_preserved_params,
             "history_pagination_query": history_pagination_query,
+            "history_export_query": urlencode(history_filter_params),
             "mission_help": mission_help,
             "task_form": TaskForm(auto_id="id_new_task_%s"),
             "penalty_form": PenaltyForm(auto_id="id_new_penalty_%s"),
