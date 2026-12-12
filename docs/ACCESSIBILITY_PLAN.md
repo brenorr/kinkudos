@@ -44,6 +44,12 @@ A seção **Hoje** dá acesso à missão em andamento e às revisões. Personage
 
 [Perfil infantil](../economy/models.py) · [Envio de notificações](../economy/push.py) · [Manifesto](../economy/views/system.py) · [Service worker](../templates/economy/service-worker.js)
 
+### Segunda entrega implementada
+
+Em **Configurações → Aparência e conforto**, cada criança escolhe o esquema de cores, o movimento, os efeitos sonoros e o modo tranquilo. O modo tranquilo simplifica a decoração e suspende efeitos sonoros e animações enquanto está ligado. O botão de som do cabeçalho grava a escolha no perfil. A configuração anterior do navegador continua valendo para perfis que usam a opção do navegador. O esquema de cores é aplicado na renderização e a redução de movimento do dispositivo continua valendo.
+
+Na missão, **Ouvir instruções** lê o texto geral. No modo de foco, **Ouvir esta etapa** lê somente a etapa exibida. A leitura começa após o toque ou acionamento pelo teclado e usa uma voz local compatível com o idioma da sessão. **Parar leitura** interrompe a fala, assim como trocar de página ou recolher as instruções durante a leitura. O texto continua disponível quando o navegador não oferece uma voz compatível.
+
 ## Sequência proposta e critérios de aceite
 
 1. **Primeira entrega.** Ajustar o fluxo Hoje → Missão, o modo de foco, o checklist, a ajuda e o temporizador silencioso. Conferir situações sem checklist, com texto longo, missão atribuída, missão de campanha, revisão solicitada e aprovação. Testar recarga, duas abas, repetição de POST, prazo expirado e tentativas de acessar a missão de outro perfil. Confirmar que os créditos continuam únicos por ocorrência.

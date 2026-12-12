@@ -684,14 +684,14 @@ para reduzir estímulos.
 - [x] Indicadores visuais de progresso.
 - [x] Checklist interativo.
 - [x] Temporizador visual.
-- [ ] Leitura opcional de instruções.
-- [ ] Sons configuráveis.
-- [ ] Controle de animações.
-- [ ] Modo de movimento reduzido.
-- [ ] Temas claro e escuro.
+- [x] Leitura opcional de instruções e da etapa em foco.
+- [x] Sons configuráveis por perfil.
+- [x] Controle de animações.
+- [x] Modo de movimento reduzido.
+- [x] Esquemas claro, escuro e do dispositivo por perfil.
 - [ ] PWA, caso ainda não exista.
 - [ ] Notificações configuráveis.
-- [ ] Evitar estímulos visuais excessivos.
+- [x] Modo tranquilo opcional por perfil.
 
 ---
 

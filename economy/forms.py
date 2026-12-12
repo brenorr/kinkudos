@@ -711,6 +711,21 @@ class ThemeForm(StyledFormMixin, forms.Form):
     )
 
 
+class ExperiencePreferencesForm(StyledFormMixin, forms.ModelForm):
+    class Meta:
+        model = ChildProfile
+        fields = ("quiet_mode", "sound_preference", "motion_preference", "color_scheme")
+        labels = {
+            "quiet_mode": _("Quiet mode"),
+            "sound_preference": _("Sound effects"),
+            "motion_preference": _("Motion"),
+            "color_scheme": _("Color scheme"),
+        }
+        help_texts = {
+            "quiet_mode": _("Simplifies the screen and pauses sound effects and animations."),
+        }
+
+
 class CharacterClassForm(StyledFormMixin, forms.Form):
     character_class = forms.ChoiceField(
         label=_("Character class"), choices=[("", _("Choose a class")), *CharacterClass.choices],

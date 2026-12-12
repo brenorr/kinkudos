@@ -1,0 +1,4 @@
+{% load i18n %}
+<div id="mission-instructions">{{ mission.instructions|linebreaks }}</div>
+{% translate "Listen to instructions" as listen_label %}
+{% include "economy/includes/mission_read_aloud.html" with text_id="mission-instructions" listen_label=listen_label only %}

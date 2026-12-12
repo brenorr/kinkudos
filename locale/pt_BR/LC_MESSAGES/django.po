@@ -397,6 +397,9 @@ msgstr "Qualquer pessoa com este link pode parear um dispositivo até que ele ex
 msgid "Appearance"
 msgstr "Aparência"
 
+msgid "Appearance and comfort"
+msgstr "Aparência e conforto"
+
 msgid "Application key"
 msgstr "Chave da aplicação"
 
@@ -1219,6 +1222,9 @@ msgstr "Escolha hoje ou uma data anterior."
 msgid "Choose valid checklist steps."
 msgstr "Selecione etapas válidas da lista."
 
+msgid "Choose valid preferences."
+msgstr "Escolha preferências válidas."
+
 msgid "Choose who receives your points and how many to give."
 msgstr "Escolha quem recebe seus pontos e quantos para dar."
 
@@ -1287,6 +1293,9 @@ msgstr "Moedas"
 
 msgid "Collect five different cosmetics."
 msgstr "Colecione cinco cosméticos diferentes."
+
+msgid "Color scheme"
+msgstr "Esquema de cores"
 
 msgid "Comment"
 msgstr "Comentário"
@@ -1668,6 +1677,9 @@ msgstr "Jogada diária"
 
 msgid "Daily summary"
 msgstr "Resumo diário"
+
+msgid "Dark"
+msgstr "Escuro"
 
 msgid "Dark UI + glow — like a game menu."
 msgstr "Interface escura com brilho, como o menu de um jogo."
@@ -2224,6 +2236,9 @@ msgstr "Temporizador de foco"
 msgid "Focus timer (minutes)"
 msgstr "Temporizador de foco (minutos)"
 
+msgid "Follow device"
+msgstr "Seguir o dispositivo"
+
 msgid "For a cooperative medal, choose a completed mission with its participants recorded."
 msgstr "Para uma medalha cooperativa, escolha uma missão concluída com participantes registrados."
 
@@ -2689,6 +2704,9 @@ msgstr "Nível %(level)s"
 msgid "Level unlock catalog"
 msgstr "Catálogo de desbloqueios por nível"
 
+msgid "Light"
+msgstr "Claro"
+
 msgid "Link activity"
 msgstr "Vincular atividade"
 
@@ -2700,6 +2718,12 @@ msgstr "O link expira"
 
 msgid "Linux PC"
 msgstr "Linux PC"
+
+msgid "Listen to instructions"
+msgstr "Ouvir instruções"
+
+msgid "Listen to this step"
+msgstr "Ouvir esta etapa"
 
 msgid "Lithuanian"
 msgstr "Lituano"
@@ -2886,6 +2910,9 @@ msgstr "Mais informações"
 
 msgid "Moss green"
 msgstr "Verde-musgo"
+
+msgid "Motion"
+msgstr "Movimento"
 
 msgid "Move available points into this goal."
 msgstr "Mova os pontos disponíveis para esta meta."
@@ -3129,6 +3156,9 @@ msgstr "Nenhum item equipado."
 
 msgid "No limit set"
 msgstr "Sem limite definido"
+
+msgid "No local voice is available in this language. You can read the instructions on screen."
+msgstr "Nenhuma voz local disponível neste idioma. Você pode ler as instruções na tela."
 
 msgid "No mission occurrences recorded in this period."
 msgstr "Nenhuma ocorrência de missão registrada neste período."
@@ -3694,6 +3724,9 @@ msgstr "Elogio"
 msgid "Praise for the wall (optional)"
 msgstr "Elogio para o mural (opcional)"
 
+msgid "Preferences saved."
+msgstr "Preferências salvas."
+
 msgid "Prepare for an adventure and find out who is waiting at the forest bridge."
 msgstr "Prepare-se para a aventura e descubra quem está esperando na ponte da floresta."
 
@@ -3805,6 +3838,9 @@ msgstr "Dica da missão"
 msgid "Quick actions"
 msgstr "Ações rápidas"
 
+msgid "Quiet mode"
+msgstr "Modo tranquilo"
+
 msgid "Random skin"
 msgstr "Pele aleatória"
 
@@ -3888,6 +3924,9 @@ msgstr "Registrado por"
 
 msgid "Redemption refunded."
 msgstr "As moedas do resgate foram devolvidas."
+
+msgid "Reduce motion"
+msgstr "Reduzir movimento"
 
 msgid "Refresh mission"
 msgstr "Atualizar missão"
@@ -4342,6 +4381,9 @@ msgstr "Salvar a senha"
 msgid "Save password"
 msgstr "Salvar senha"
 
+msgid "Save preferences"
+msgstr "Salvar preferências"
+
 msgid "Save profile"
 msgstr "Salvar perfil"
 
@@ -4606,6 +4648,9 @@ msgstr "Sinal recebido! As provas da missão foram entregues ao QG."
 msgid "Silver Mystery Canvas"
 msgstr "Tela Misteriosa de Prata"
 
+msgid "Simplifies the screen and pauses sound effects and animations."
+msgstr "Simplifica a tela e pausa os efeitos sonoros e as animações."
+
 msgid "Skill practice"
 msgstr "Prática de habilidades"
 
@@ -4626,6 +4671,18 @@ msgstr "Tirar foto"
 
 msgid "Something is not working"
 msgstr "Algo não está funcionando"
+
+msgid "Sound effects"
+msgstr "Efeitos sonoros"
+
+msgid "Sound effects paused in quiet mode"
+msgstr "Efeitos sonoros pausados no modo tranquilo"
+
+msgid "Sounds off"
+msgstr "Som desativado"
+
+msgid "Sounds on"
+msgstr "Som ativado"
 
 msgid "Spawn day"
 msgstr "Dia do Spawn"
@@ -4689,6 +4746,9 @@ msgstr "Etapa %(step)s de %(total)s"
 
 msgid "Step completed"
 msgstr "Etapa concluída"
+
+msgid "Stop reading"
+msgstr "Parar leitura"
 
 msgid "Storage provider"
 msgstr "Prestador de armazenamento"
@@ -5634,6 +5694,9 @@ msgstr "Usar os pontos disponíveis"
 
 msgid "Use installation default"
 msgstr "Usar o padrão da instalação"
+
+msgid "Use this browser's setting"
+msgstr "Usar a configuração deste navegador"
 
 msgid "Use this world"
 msgstr "Use este mundo"

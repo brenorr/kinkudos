@@ -29,8 +29,13 @@
   <p class="status-pill">{{ mission.get_status_display }}</p>
   {% if unavailable %}<p class="notice-block notice-info">{{ unavailable }}</p>{% endif %}
   {% if mission.instructions and focus_mode and checklist_total %}
-    <details><summary>{% translate "Mission instructions" %}</summary>{{ mission.instructions|linebreaks }}</details>
-  {% elif mission.instructions %}<div>{{ mission.instructions|linebreaks }}</div>{% endif %}
+    <details>
+      <summary>{% translate "Mission instructions" %}</summary>
+      {% include "economy/includes/mission_instructions.html" %}
+    </details>
+  {% elif mission.instructions %}
+    {% include "economy/includes/mission_instructions.html" %}
+  {% endif %}
   <div class="notice-block notice-info mission-refresh" data-mission-refresh hidden>
     <p role="status" data-mission-refresh-status
       data-available="{% translate 'This mission has an update.' %}"
@@ -62,7 +67,9 @@
   {% if focus_mode and focus_step %}
     <section class="mission-focus-step" aria-labelledby="mission-step-heading">
       <h2 id="mission-step-heading">{% blocktranslate with step=focus_step.number total=checklist_total %}Step {{ step }} of {{ total }}{% endblocktranslate %}</h2>
-      <p class="mission-step-text">{{ focus_step.text }}</p>
+      <p class="mission-step-text" id="mission-step-text">{{ focus_step.text }}</p>
+      {% translate "Listen to this step" as listen_label %}
+      {% include "economy/includes/mission_read_aloud.html" with text_id="mission-step-text" listen_label=listen_label only %}
       {% if focus_step.checked %}<p>{% translate "Step completed" %}</p>{% endif %}
       {% if can_edit %}
         <form method="post" action="{% url 'child_mission_action' mission.pk %}">

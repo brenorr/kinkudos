@@ -4,9 +4,19 @@
 {% block body_class %}theme-{{ child.theme }} child-area{% endblock %}
 {% block child_state_signature %}{{ child_state_signature }}{% endblock %}
 {% block header_actions %}
-<button id="sound-toggle" class="sound-toggle" type="button" aria-label="{% translate 'Turn sounds off' %}" title="{% translate 'Turn sounds off' %}" aria-pressed="true">
-  <svg class="action-icon" aria-hidden="true"><use href="#icon-volume-high"></use></svg>
-</button>
+{% if child.quiet_mode %}
+  <a class="sound-toggle sound-disabled" href="#experience-preferences" aria-label="{% translate 'Sound effects paused in quiet mode' %}" title="{% translate 'Sound effects paused in quiet mode' %}">
+    <svg class="action-icon" aria-hidden="true"><use href="#icon-volume-xmark"></use></svg>
+  </a>
+{% else %}
+  <form method="post" action="{% url 'child_set_experience' %}">
+    {% csrf_token %}
+    {% if child.sound_preference == "off" %}{% translate "Turn sounds on" as sound_label %}{% else %}{% translate "Turn sounds off" as sound_label %}{% endif %}
+    <button id="sound-toggle" class="sound-toggle {% if child.sound_preference == 'off' %}sound-disabled{% else %}sound-enabled{% endif %}" type="submit" name="quick_sound" value="{% if child.sound_preference == 'off' %}on{% else %}off{% endif %}" aria-label="{{ sound_label }}" title="{{ sound_label }}">
+      <svg class="action-icon" aria-hidden="true"><use href="#{% if child.sound_preference == 'off' %}icon-volume-xmark{% else %}icon-volume-high{% endif %}"></use></svg>
+    </button>
+  </form>
+{% endif %}
 <button id="enable-push" class="push-control push-checking" type="button" title="{% translate 'Checking notifications' %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-bell"></use></svg><span class="sr-only" data-push-label>{% translate "Checking notifications" %}</span></button>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="topbar-icon-button" type="submit" aria-label="{% translate "Switch profile" %}" title="{% translate "Switch profile" %}"><svg class="action-icon" aria-hidden="true"><use href="#icon-right-from-bracket"></use></svg></button></form>
 <dialog id="push-help-dialog" class="action-dialog"><button class="dialog-close" type="button" data-close-dialog aria-label="{% translate 'Close' %}" title="{% translate 'Close' %}">
@@ -42,6 +52,7 @@
 
 <nav class="tabbar" aria-label="{% translate 'Sections' %}">
   <a href="#darbai">{{ child.theme|theme_text:"nav_tasks" }}</a><a href="#prizai">{{ child.theme|theme_text:"nav_rewards" }}</a><a href="#virtual-shop">{% translate "Virtual shop" %}</a>{% if goals %}<a href="#tikslai">{{ child.theme|theme_text:"nav_goals" }}</a>{% endif %}<a href="#istorija">{{ child.theme|theme_text:"nav_history" }}</a>
+  <a href="#experience-preferences">{% translate "Appearance and comfort" %}</a>
 </nav>
 
 <section id="darbai" class="content-section">
@@ -488,6 +499,29 @@
     <h2>{{ child.theme|theme_text:"settings_title" }}</h2>
   </div>
   <div class="child-settings-accordion" data-child-settings-accordion>
+    <details class="child-settings-acc" name="child-settings" id="experience-preferences" data-settings-panel="experience">
+      <summary>
+        <span class="child-settings-acc-icon" aria-hidden="true"><svg class="action-icon"><use href="#icon-gear"></use></svg></span>
+        <span class="child-settings-acc-title">{% translate "Appearance and comfort" %}</span>
+        <span class="child-settings-acc-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="child-settings-acc-body">
+        <form method="post" action="{% url 'child_set_experience' %}" class="stack-form">
+          {% csrf_token %}
+          <div class="checkbox-field">
+            {{ experience_form.quiet_mode }}
+            {{ experience_form.quiet_mode.label_tag }}
+            <span class="helptext" id="{{ experience_form.quiet_mode.auto_id }}_helptext">{{ experience_form.quiet_mode.help_text }}</span>
+          </div>
+          {% for field in experience_form.visible_fields %}
+            {% if field.name != "quiet_mode" %}
+              <div>{{ field.label_tag }}{{ field }}</div>
+            {% endif %}
+          {% endfor %}
+          <button class="button button-secondary" type="submit">{% translate "Save preferences" %}</button>
+        </form>
+      </div>
+    </details>
     <details class="child-settings-acc" name="child-settings" data-settings-panel="world">
       <summary>
         <span class="child-settings-acc-icon" aria-hidden="true">🌍</span>

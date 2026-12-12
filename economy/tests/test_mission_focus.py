@@ -37,6 +37,22 @@ class MissionFocusTests(TestCase):
     def mark(self, step, checked="1"):
         return self.client.post(self.action_url, {"action": "step", "view": "focus", "step": step, "checked": checked})
 
+    def test_reading_controls_target_only_instructions_and_the_current_step(self):
+        self.start()
+        overview = self.client.get(self.mission_url, HTTP_ACCEPT_LANGUAGE="pt-br")
+        self.assertContains(overview, 'data-read-aloud="mission-instructions"')
+        self.assertContains(overview, "Ouvir instruções")
+        self.assertNotContains(overview, 'data-read-aloud="mission-step-text"')
+
+        focus = self.client.get(self.focus_url, HTTP_ACCEPT_LANGUAGE="pt-br")
+        self.assertContains(focus, 'data-read-aloud="mission-step-text"')
+        self.assertContains(focus, 'aria-controls="mission-step-text"')
+        self.assertContains(focus, "Ouvir esta etapa")
+        self.assertContains(focus, "Parar leitura")
+        self.assertContains(focus, "Nenhuma voz local disponível neste idioma.")
+        self.assertContains(focus, "Guardar o estojo")
+        self.assertNotContains(focus, "Fechar a mochila")
+
     def test_today_focus_and_explicit_steps_reuse_saved_checklist(self):
         self.start()
         dashboard = self.client.get(reverse("child_dashboard"))

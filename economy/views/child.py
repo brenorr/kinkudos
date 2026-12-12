@@ -31,6 +31,7 @@ from economy.forms import (
     ChangePinForm,
     CharacterClassForm,
     CosmeticPurchaseForm,
+    ExperiencePreferencesForm,
     FirstThemeForm,
     GoalAmountForm,
     PointGiftForm,
@@ -72,6 +73,7 @@ from economy.models import (
     RewardRequest,
     SavingsGoal,
     SavingsGoalEvent,
+    SoundPreference,
     Task,
     TaskClaim,
     TaskCompletion,
@@ -349,6 +351,7 @@ def child_dashboard(request):
                     "randomize_theme_daily": child.randomize_theme_daily,
                 }
             ),
+            "experience_form": ExperiencePreferencesForm(instance=child),
             "change_pin_form": ChangePinForm(),
             "avatar_form": AvatarForm(),
             "birth_date_form": BirthDateForm(instance=child),
@@ -972,6 +975,27 @@ def child_set_theme(request):
         )
         messages.success(request, _("Theme changed."))
     return redirect(f"{reverse('child_dashboard')}#nustatymai")
+
+@child_required
+@require_POST
+def child_set_experience(request):
+    child = request.child
+    dashboard = reverse("child_dashboard")
+    if "quick_sound" in request.POST:
+        sound = request.POST["quick_sound"]
+        if not child.quiet_mode and sound in (SoundPreference.ON, SoundPreference.OFF):
+            child.sound_preference = sound
+            child.save(update_fields=["sound_preference"])
+        return redirect(dashboard)
+
+    form = ExperiencePreferencesForm(request.POST, instance=child)
+    if form.is_valid():
+        child.save(update_fields=form.fields)
+        messages.success(request, _("Preferences saved."))
+    else:
+        messages.error(request, _("Choose valid preferences."))
+    return redirect(f"{dashboard}#experience-preferences")
+
 
 @child_required
 @require_POST

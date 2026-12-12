@@ -471,6 +471,23 @@ class CharacterAppearance(models.TextChoices):
     OCEAN = "ocean", _("Ocean blue")
 
 
+class SoundPreference(models.TextChoices):
+    BROWSER = "browser", _("Use this browser's setting")
+    ON = "on", _("Sounds on")
+    OFF = "off", _("Sounds off")
+
+
+class MotionPreference(models.TextChoices):
+    SYSTEM = "system", _("Follow device")
+    REDUCE = "reduce", _("Reduce motion")
+
+
+class ColorScheme(models.TextChoices):
+    SYSTEM = "system", _("Follow device")
+    LIGHT = "light", _("Light")
+    DARK = "dark", _("Dark")
+
+
 class ChildProfile(models.Model):
     name = models.CharField(max_length=80, unique=True)
     vocative_name = models.CharField(max_length=80, blank=True)
@@ -478,6 +495,16 @@ class ChildProfile(models.Model):
     theme_selected = models.BooleanField(default=False)
     randomize_theme_daily = models.BooleanField(default=False)
     theme_randomized_on = models.DateField(null=True, blank=True)
+    sound_preference = models.CharField(
+        max_length=7, choices=SoundPreference.choices, default=SoundPreference.BROWSER,
+    )
+    motion_preference = models.CharField(
+        max_length=6, choices=MotionPreference.choices, default=MotionPreference.SYSTEM,
+    )
+    color_scheme = models.CharField(
+        max_length=6, choices=ColorScheme.choices, default=ColorScheme.SYSTEM,
+    )
+    quiet_mode = models.BooleanField(default=False)
     avatar = models.ImageField(upload_to="avatars/%Y/%m/", blank=True)
     birth_date = models.DateField(null=True, blank=True)
     birth_date_initialized = models.BooleanField(default=False)
@@ -499,6 +526,10 @@ class ChildProfile(models.Model):
 
     def __str__(self):
         return self.name
+
+    @property
+    def reduces_motion(self):
+        return self.quiet_mode or self.motion_preference == MotionPreference.REDUCE
 
     @property
     def address_name(self):

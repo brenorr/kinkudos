@@ -1,5 +1,23 @@
 const t = key => window.KINKUDOS?.i18n?.[key] || key;
 
+const systemReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function motionReduced() {
+  return systemReducedMotion.matches || document.documentElement.hasAttribute("data-reduce-motion");
+}
+
+function soundMuted() {
+  const profile = document.documentElement;
+  if (profile.hasAttribute("data-quiet-mode") || document.body.classList.contains("mission-focus-mode")) return true;
+  const preference = profile.dataset.soundPreference;
+  if (preference === "on" || preference === "off") return preference === "off";
+  try {
+    return localStorage.getItem("kinkudos-sound") === "off";
+  } catch {
+    return false;
+  }
+}
+
 function decorateRequiredLabels() {
   document.querySelectorAll("label").forEach(label => {
     const control = label.htmlFor
@@ -146,7 +164,7 @@ function selectTaskSuggestion(card) {
   taskSearch.value = card.dataset.taskSearchText || "";
   updateTaskSearch(false);
   closeTaskSuggestions();
-  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  card.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "center" });
   window.setTimeout(() => {
     card.querySelector("button:not([disabled]), a, input:not([disabled])")?.focus();
   }, 300);
@@ -278,7 +296,7 @@ const revealActiveTab = tabbar => {
   const activeLink = tabbar?.querySelector("a.is-active");
   if (!activeLink) return;
   activeLink.scrollIntoView({
-    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    behavior: motionReduced() ? "auto" : "smooth",
     block: "nearest",
     inline: "nearest",
   });
@@ -390,7 +408,7 @@ document.querySelectorAll("[data-parent-goal-target]").forEach(link => {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     window.setTimeout(() => {
       const target = document.getElementById(`goal-item-${link.dataset.parentGoalTarget}`);
-      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      target?.scrollIntoView({ behavior: motionReduced() ? "auto" : "smooth", block: "center" });
       target?.focus({ preventScroll: true });
     }, 80);
   });
@@ -517,7 +535,7 @@ if (historyFilterForm) {
 function celebrate() {
   if (!document.body.classList.contains("child-area")) return;
   if (document.body.classList.contains("mission-focus-mode")) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (motionReduced()) return;
   const layer = document.createElement("div");
   const theme = [...document.body.classList].find(name => name.startsWith("theme-")) || "theme-neutral";
   layer.className = `confetti-layer ${theme}`;
@@ -533,8 +551,7 @@ function celebrate() {
 }
 
 function prepareThemeSound() {
-  if (document.body.classList.contains("mission-focus-mode")) return;
-  if (localStorage.getItem("kinkudos-sound") === "off") return;
+  if (soundMuted()) return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
   const context = new AudioContext();
@@ -549,8 +566,7 @@ function prepareThemeSound() {
 }
 
 function playThemeSound(effect = "task", preparedContext = null) {
-  if (document.body.classList.contains("mission-focus-mode")) return;
-  if (localStorage.getItem("kinkudos-sound") === "off") return;
+  if (soundMuted()) return;
   const AudioContext = window.AudioContext || window.webkitAudioContext;
   if (!AudioContext) return;
   const context = preparedContext || new AudioContext();
@@ -657,7 +673,7 @@ document.querySelectorAll("form[data-success-effect]").forEach(form => {
 const soundToggle = document.getElementById("sound-toggle");
 function refreshSoundToggle() {
   if (!soundToggle) return;
-  const muted = localStorage.getItem("kinkudos-sound") === "off";
+  const muted = soundMuted();
   const iconUse = soundToggle.querySelector("use");
   iconUse?.setAttribute("href", muted ? "#icon-volume-xmark" : "#icon-volume-high");
   soundToggle.classList.toggle("sound-enabled", !muted);
@@ -667,13 +683,92 @@ function refreshSoundToggle() {
     soundToggle.setAttribute("aria-label", label);
     soundToggle.setAttribute("title", label);
   }
-  soundToggle.setAttribute("aria-pressed", String(!muted));
+  soundToggle.value = muted ? "on" : "off";
 }
-soundToggle?.addEventListener("click", () => {
-  localStorage.setItem("kinkudos-sound", localStorage.getItem("kinkudos-sound") === "off" ? "on" : "off");
-  refreshSoundToggle();
-});
 refreshSoundToggle();
+
+function wireMissionReaders() {
+  const readers = [...document.querySelectorAll("[data-read-aloud]")];
+  if (!readers.length) return;
+
+  const speech = window.speechSynthesis;
+  const Utterance = window.SpeechSynthesisUtterance;
+  const language = document.documentElement.lang.replaceAll("_", "-").toLowerCase();
+  const baseLanguage = language.split("-")[0];
+  let active = null;
+
+  function localVoice() {
+    const voices = speech.getVoices().filter(voice => voice.localService === true);
+    const voiceLanguage = voice => voice.lang.replaceAll("_", "-").toLowerCase();
+    return voices.find(voice => voiceLanguage(voice) === language)
+      || voices.find(voice => voiceLanguage(voice).split("-")[0] === baseLanguage);
+  }
+
+  function finishReading(utterance) {
+    if (active?.utterance !== utterance) return;
+    active.button.textContent = active.listenLabel;
+    active = null;
+  }
+
+  function stopReading() {
+    if (!active) return;
+    finishReading(active.utterance);
+    speech.cancel();
+  }
+
+  const controls = readers.map(reader => ({
+    reader,
+    button: reader.querySelector("[data-read-button]"),
+    status: reader.querySelector("[data-read-status]"),
+    target: document.getElementById(reader.dataset.readAloud),
+  }));
+
+  function updateAvailability() {
+    const available = Boolean(speech && Utterance && localVoice());
+    if (!available) stopReading();
+    controls.forEach(({ button, status }) => {
+      button.hidden = !available;
+      status.textContent = available ? "" : status.dataset.unavailable;
+    });
+  }
+
+  updateAvailability();
+  if (!speech || !Utterance) return;
+  speech.addEventListener("voiceschanged", updateAvailability);
+  window.addEventListener("pagehide", stopReading);
+
+  controls.forEach(({ reader, button, status, target }) => {
+    const listenLabel = button.textContent;
+    button.addEventListener("click", () => {
+      const wasReading = active?.button === button;
+      stopReading();
+      if (wasReading) return;
+      const voice = localVoice();
+      if (!voice) {
+        updateAvailability();
+        return;
+      }
+      const utterance = new Utterance(target.innerText.trim());
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.onend = () => finishReading(utterance);
+      utterance.onerror = () => {
+        if (active?.utterance !== utterance) return;
+        finishReading(utterance);
+        status.textContent = status.dataset.unavailable;
+      };
+      status.textContent = "";
+      active = { button, listenLabel, utterance };
+      button.textContent = reader.dataset.stopLabel;
+      speech.speak(utterance);
+    });
+    const details = reader.closest("details");
+    details?.addEventListener("toggle", () => {
+      if (!details.open && active?.button === button) stopReading();
+    });
+  });
+}
+wireMissionReaders();
 
 const lotteryDialog = document.querySelector("[data-lottery-dialog]");
 if (lotteryDialog) {
@@ -711,7 +806,7 @@ if (lotteryDialog) {
   }
 
   function scratchSound() {
-    if (localStorage.getItem("kinkudos-sound") === "off") return;
+    if (soundMuted()) return;
     const now = performance.now();
     if (now - scratchSoundAt < 65) return;
     scratchSoundAt = now;
@@ -737,7 +832,7 @@ if (lotteryDialog) {
   }
 
   function shedParticle(point) {
-    if (!particles || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!particles || motionReduced()) return;
     const particle = document.createElement("i");
     particle.style.left = `${point.x}px`;
     particle.style.top = `${point.y}px`;

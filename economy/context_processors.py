@@ -39,4 +39,5 @@ def family_context(request):
             email.get("enabled") and email.get("feedback_email")
         ),
         "feedback_available": child is not None,
+        "experience_profile": getattr(request, "child", None),
     }

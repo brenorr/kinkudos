@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="mission-read-aloud" data-read-aloud="{{ text_id }}" data-stop-label="{% translate 'Stop reading' %}">
+  <button class="button button-secondary" type="button" aria-controls="{{ text_id }}" data-read-button hidden>{{ listen_label }}</button>
+  <p data-read-status role="status" data-unavailable="{% translate 'No local voice is available in this language. You can read the instructions on screen.' %}"></p>
+  <noscript><p>{% translate "No local voice is available in this language. You can read the instructions on screen." %}</p></noscript>
+</div>

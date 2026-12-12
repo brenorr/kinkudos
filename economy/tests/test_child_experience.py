@@ -50,6 +50,54 @@ class ChildExperienceTests(TestCase):
         session["child_id"] = (child or self.child).pk
         session.save()
 
+    def test_comfort_preferences_are_rendered_only_for_the_signed_in_child(self):
+        self.sign_in_child()
+        response = self.client.post(
+            reverse("child_set_experience"),
+            {
+                "quiet_mode": "on",
+                "sound_preference": "on",
+                "motion_preference": "system",
+                "color_scheme": "dark",
+                "child_id": self.other_child.pk,
+            },
+        )
+        self.assertRedirects(response, f"{reverse('child_dashboard')}#experience-preferences")
+        self.child.refresh_from_db()
+        self.assertEqual(self.child.theme, Theme.NEUTRAL)
+        dashboard = self.client.get(reverse("child_dashboard"), HTTP_ACCEPT_LANGUAGE="pt-br")
+        self.assertContains(dashboard, "Aparência e conforto")
+        self.assertContains(dashboard, 'data-color-scheme="dark"')
+        self.assertContains(dashboard, 'data-sound-preference="on"')
+        self.assertContains(dashboard, "data-quiet-mode")
+        self.assertContains(dashboard, "data-reduce-motion")
+        self.assertNotContains(dashboard, 'id="sound-toggle"')
+
+        self.sign_in_child(self.other_child)
+        sibling = self.client.get(reverse("child_dashboard"))
+        self.assertContains(sibling, 'data-sound-preference="browser"')
+        self.assertContains(sibling, 'data-color-scheme="system"')
+        self.assertNotContains(sibling, "data-quiet-mode")
+        self.assertNotContains(sibling, "data-reduce-motion")
+
+    def test_quick_sound_only_changes_sound_and_invalid_form_keeps_preferences(self):
+        self.sign_in_child()
+        url = reverse("child_set_experience")
+        self.client.post(
+            url,
+            {"sound_preference": "browser", "motion_preference": "reduce", "color_scheme": "light"},
+        )
+        self.assertRedirects(self.client.post(url, {"quick_sound": "off"}), reverse("child_dashboard"))
+        self.client.post(
+            url,
+            {"quiet_mode": "on", "sound_preference": "on", "motion_preference": "system", "color_scheme": "invalid"},
+        )
+        self.child.refresh_from_db()
+        self.assertEqual(self.child.sound_preference, "off")
+        self.assertEqual(self.child.motion_preference, "reduce")
+        self.assertEqual(self.child.color_scheme, "light")
+        self.assertFalse(self.child.quiet_mode)
+
     def test_rejected_task_has_clear_lithuanian_response(self):
         self.sign_in_child()
         self.client.cookies[settings.LANGUAGE_COOKIE_NAME] = "lt"
@@ -111,7 +159,10 @@ class ChildExperienceTests(TestCase):
         content = response.content.decode()
 
         self.assertEqual(content.count("data-child-settings-accordion"), 1)
-        self.assertEqual(content.count("data-settings-panel="), 4)
+        self.assertCountEqual(
+            re.findall(r'data-settings-panel="([^"]+)"', content),
+            ["experience", "world", "avatar", "birthday", "pin"],
+        )
         self.assertContains(response, 'id="nustatymai"')
         self.assertContains(response, 'id="gimtadienis"')
         self.assertContains(response, 'id="pinas"')
@@ -122,7 +173,7 @@ class ChildExperienceTests(TestCase):
         self.assertNotContains(response, "⌫")
         self.assertContains(response, reverse("child_set_theme"))
         self.assertContains(response, reverse("child_set_avatar"))
-        self.assertEqual(content.count('class="child-settings-acc"'), 4)
+        self.assertEqual(content.count('class="child-settings-acc"'), 5)
         self.assertEqual(content.count('class="theme-choice-check"'), 8)
         self.assertIsNone(
             re.search(r'<details class="child-settings-acc"[^>]*\sopen(?:\s|>)', content)
