@@ -39,6 +39,10 @@ O ensaio de restauração e o calendário podem avançar de forma independente. 
 - Resolver datas no fuso familiar. Exportar como evento de dia inteiro quando houver só uma data civil. Usar a hora sugerida como início quando estiver definida e converter o horário para UTC depois de interpretá-lo no fuso correto. Se a única hora for o prazo, identificar o evento como vencimento. Usar identificadores estáveis por ocorrência, independentes de título, data de exportação e idioma.
 - Validar `America/Sao_Paulo`, virada de dia, outro fuso com horário de verão, eventos de dia inteiro, acentos e exportação repetida. O arquivo é uma fotografia do período. Avaliar uma assinatura revogável se a família precisar de atualização automática. Se houver projeção de rotinas, testar férias, pausa, meses curtos e como a previsão dá lugar à ocorrência criada. [Especificação iCalendar](https://www.rfc-editor.org/info/rfc5545/)
 
+**Entrega implementada.** Em **Histórico → Exportar calendário de missões**, o responsável escolhe uma criança e as duas datas, inclusivas no calendário familiar. A data da ocorrência determina a inclusão no período, inclusive quando seu horário em UTC cai no dia seguinte. Atribuições legadas sem ocorrência usam a data da atribuição como evento de dia inteiro. Missões canceladas ou puladas ficam fora.
+
+O arquivo usa **Rotina familiar** por padrão. O responsável pode incluir títulos das missões comuns. Os títulos de missões surpresa continuam ocultos. Os eventos são marcados como privados, são exportados sem alarmes e mantêm o mesmo identificador em novas exportações. Se o prazo for a única hora, o evento aparece com o rótulo **Prazo**. Quando o período está vazio, o painel avisa e conserva os filtros. [Exportação no painel](site/parents/history.md#mission-calendar)
+
 ## 3. API documentada e Home Assistant
 
 - Propor uma API versionada com um primeiro recurso de leitura para a contagem de pendências parentais. Usar as mesmas regras de contagem do painel e publicar contrato OpenAPI, códigos de resposta e exemplos sintéticos. Manter poucas informações na resposta para que a contagem possa ser usada em painéis ou automações domésticas.

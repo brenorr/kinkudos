@@ -1317,6 +1317,22 @@
       <a class="button button-secondary" href="{% url 'parent_history_export' %}{% if history_export_query %}?{{ history_export_query }}{% endif %}">{% translate "Download CSV" %}</a>
     {% endif %}
   </div>
+  {% if calendar_form %}
+    <details class="panel calendar-export"{% if calendar_export_open %} open{% endif %}>
+      <summary>{% translate "Export mission calendar" %}</summary>
+      <p>{% translate "Download assigned missions to import into your calendar." %}</p>
+      <form class="stack-form" method="get" action="{% url 'parent_calendar_export' %}">
+        {% for field in calendar_form %}
+          {% if field.name == "include_titles" %}
+            <div class="checkbox-field">{{ field }}{{ field.label_tag }}</div>
+          {% else %}
+            <div>{{ field.label_tag }}{{ field }}</div>
+          {% endif %}
+        {% endfor %}
+        <button class="button button-secondary" type="submit">{% translate "Download calendar (.ics)" %}</button>
+      </form>
+    </details>
+  {% endif %}
   <article class="history-panel">
     <form class="history-filter" method="get" action="#parent-history" data-history-child-filter>
       <select class="field-control" id="history-child" name="history_child" aria-label="{% translate "Child" %}">

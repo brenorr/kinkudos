@@ -1,14 +1,20 @@
 import csv
-from itertools import dropwhile
+from itertools import chain, dropwhile
 from unicodedata import category, normalize
+from urllib.parse import urlencode
 
+from django.contrib import messages
 from django.http import Http404, HttpResponseBadRequest, StreamingHttpResponse
+from django.shortcuts import redirect
+from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
+from economy.assignment_calendar import assigned_calendar_rows, calendar_content
 from economy.auth import accessible_children_qs, parent_account_required
+from economy.forms import AssignmentCalendarForm
 from economy.models import GoalActivityType, LedgerKind, RequestStatus
 from economy.parent_history import activity_filters, history_date_range, history_export_rows
 
@@ -87,4 +93,40 @@ def parent_history_export(request):
         content_type="text/csv; charset=utf-8",
     )
     response["Content-Disposition"] = 'attachment; filename="historico-kinkudos.csv"'
+    return response
+
+
+@never_cache
+@parent_account_required
+@require_GET
+def parent_calendar_export(request):
+    children = list(accessible_children_qs(request))
+    form = AssignmentCalendarForm(children, request.GET, prefix="calendar")
+    selected = request.GET.get(form.add_prefix("child"), "")
+    if selected and selected not in {str(child.pk) for child in children}:
+        raise Http404
+    if not form.is_valid():
+        return HttpResponseBadRequest(form.errors.as_text(), content_type="text/plain; charset=utf-8")
+
+    filters = form.cleaned_data
+    rows = assigned_calendar_rows(filters["child"], filters["start"], filters["end"])
+    first = next(rows, None)
+    if first is None:
+        messages.info(request, _("There are no assigned missions in this date range."))
+        query = urlencode([
+            (field.html_name, request.GET[field.html_name])
+            for field in form if field.html_name in request.GET
+        ])
+        return redirect(f"{reverse('parent_dashboard')}?{query}#parent-history")
+
+    response = StreamingHttpResponse(
+        calendar_content(
+            chain((first,), rows), zone=timezone.get_current_timezone(),
+            include_titles=request.GET.get(form.add_prefix("include_titles")) == "on",
+            routine_label=_("Family routine"),
+            deadline_label=_("Due: %(title)s"),
+        ),
+        content_type="text/calendar; charset=utf-8",
+    )
+    response["Content-Disposition"] = 'attachment; filename="calendario-kinkudos.ics"'
     return response

@@ -25,6 +25,7 @@ from economy.auth import (
 )
 from economy.email_config import public_smtp_config
 from economy.forms import (
+    AssignmentCalendarForm,
     BackupSettingsForm,
     ChildAccountForm,
     ChildEditForm,
@@ -615,6 +616,18 @@ def parent_dashboard(request):
         history_pagination_query += "&"
     history_child = history_children_by_id.get(history_child_id)
     history_child_name = history_child.name if history_child else ""
+    calendar_form = None
+    if not is_caregiver and history_children:
+        calendar_start = history_start or history_end or today
+        calendar_form = AssignmentCalendarForm(
+            history_children, prefix="calendar",
+            initial={
+                "child": request.GET.get("calendar-child") or history_child_id,
+                "start": request.GET.get("calendar-start") or calendar_start,
+                "end": request.GET.get("calendar-end") or history_end or calendar_start + timedelta(days=6),
+                "include_titles": request.GET.get("calendar-include_titles") == "on",
+            },
+        )
     pending_requests = _pending_request_items(
         goals_by_child, child_ids=child_ids, include_achievements=not is_caregiver,
     )
@@ -659,6 +672,8 @@ def parent_dashboard(request):
             "goal_children": children,
             "ledger_page": ledger_page,
             "history_children": history_children,
+            "calendar_form": calendar_form,
+            "calendar_export_open": bool(request.GET.get("calendar-child")),
             "history_child_id": history_child_id,
             "history_child_name": history_child_name,
             "history_date": history_date,

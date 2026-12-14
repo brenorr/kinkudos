@@ -954,6 +954,10 @@ details .stack-form, details .inline-form { margin-top: 14px; }
 .history-section-heading h1 { margin: 0; }
 .history-section-heading .button { min-height: 44px; }
 .history-panel { margin-top: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.calendar-export { margin-block-end: 16px; }
+.calendar-export summary { min-height: 44px; padding-block: 12px; cursor: pointer; font-weight: 780; }
+.calendar-export .stack-form { max-width: 480px; }
+.calendar-export .checkbox-field label { min-height: 44px; align-content: center; }
 #parent-settings details > summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }
 #parent-settings details > summary::-webkit-details-marker { display: none; }
 #parent-settings details > summary::after { content: "›"; flex: 0 0 auto; margin-left: auto; color: var(--muted); font-size: 1.7rem; line-height: 1; transform: rotate(90deg); transition: transform .16s; }

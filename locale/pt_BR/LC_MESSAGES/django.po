@@ -1045,6 +1045,9 @@ msgstr "Escolhas (uma por linha)"
 msgid "Choose Save separately before adding points."
 msgstr "Escolha Salvar separadamente antes de adicionar pontos."
 
+msgid "Choose a child"
+msgstr "Escolha uma criança"
+
 msgid "Choose a child available in this account."
 msgstr "Escolha uma criança disponível nesta conta."
 
@@ -1828,11 +1831,20 @@ msgstr "Pronto"
 msgid "Download CSV"
 msgstr "Baixar CSV"
 
+msgid "Download assigned missions to import into your calendar."
+msgstr "Baixe as missões atribuídas para importar no seu calendário."
+
+msgid "Download calendar (.ics)"
+msgstr "Baixar calendário (.ics)"
+
 msgid "Dream Enchantments"
 msgstr "Encantadores de Sonhos"
 
 msgid "Druid"
 msgstr "Druida"
+
+msgid "Due: %(title)s"
+msgstr "Prazo: %(title)s"
 
 msgid "Each child receives this many points once a year on their birthday. Use 0 to disable birthday gifts."
 msgstr "Cada criança recebe tantos pontos uma vez por ano em seu aniversário. Use 0 para desativar presentes de aniversário."
@@ -2110,6 +2122,9 @@ msgstr "Exploradora"
 msgid "Explores mysteries and solves puzzles with magic."
 msgstr "Explora mistérios e resolve enigmas com magia."
 
+msgid "Export mission calendar"
+msgstr "Exportar calendário de missões"
+
 msgid "Extra missions"
 msgstr "Missões extras"
 
@@ -2142,6 +2157,9 @@ msgstr "Nome da família"
 
 msgid "Family name or nickname: "
 msgstr "Nome ou apelido da família: "
+
+msgid "Family routine"
+msgstr "Rotina familiar"
 
 msgid "Family settings"
 msgstr "Configuração da família"
@@ -2571,6 +2589,9 @@ msgstr "No Safari, toque em Compartilhar e escolha Adicionar à Tela de Início.
 
 msgid "In progress"
 msgstr "Em andamento"
+
+msgid "Include mission titles"
+msgstr "Incluir títulos das missões"
 
 msgid "Include your current IP address before restricting all access."
 msgstr "Inclua seu endereço IP atual antes de restringir todo o acesso."
@@ -5283,6 +5304,9 @@ msgstr "Não há penalidades ativas."
 
 msgid "There are no active tasks."
 msgstr "Não existem tarefas ativas."
+
+msgid "There are no assigned missions in this date range."
+msgstr "Nenhuma missão atribuída neste período."
 
 msgid "There are no goals yet."
 msgstr "Ainda não há metas."

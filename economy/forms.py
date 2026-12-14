@@ -512,6 +512,29 @@ ASSIGNED_TASK_NOTE_MAX_LENGTH = 200
 CHILD_CLAIM_NOTE_MAX_LENGTH = 200
 
 
+class AssignmentCalendarForm(StyledFormMixin, forms.Form):
+    child = forms.TypedChoiceField(label=_("Child"), coerce=int)
+    start = forms.DateField(label=_("From"), widget=ConstrainedDateInput(format="%Y-%m-%d", attrs={"type": "date"}))
+    end = forms.DateField(label=_("To"), widget=ConstrainedDateInput(format="%Y-%m-%d", attrs={"type": "date"}))
+    include_titles = forms.BooleanField(label=_("Include mission titles"), required=False)
+
+    def __init__(self, children, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["child"].choices = [("", _("Choose a child"))] + [
+            (child.pk, child.name) for child in children
+        ]
+
+    def clean(self):
+        cleaned = super().clean()
+        start, end = cleaned.get("start"), cleaned.get("end")
+        if start and end:
+            if start.year == 1 or end.year == 9999:
+                raise forms.ValidationError(_("Enter a valid date range."))
+            if start > end:
+                raise forms.ValidationError(_("From date must not be later than To date."))
+        return cleaned
+
+
 class AssignTasksForm(forms.Form):
     operation_token = forms.UUIDField(required=False, widget=forms.HiddenInput)
     task_ids = forms.ModelMultipleChoiceField(

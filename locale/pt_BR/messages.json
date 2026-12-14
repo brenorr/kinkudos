@@ -2091,5 +2091,13 @@
   "KinKudos needs a connection to open this page. Reconnect and try again.": "O KinKudos precisa de internet para abrir esta página. Reconecte-se e tente novamente.",
   "Try again": "Tentar novamente",
   "Page navigation": "Navegação da página",
-  "Open your browser menu to see its installation options.": "Abra o menu do navegador para ver as opções de instalação."
+  "Open your browser menu to see its installation options.": "Abra o menu do navegador para ver as opções de instalação.",
+  "Choose a child": "Escolha uma criança",
+  "Include mission titles": "Incluir títulos das missões",
+  "Export mission calendar": "Exportar calendário de missões",
+  "Download assigned missions to import into your calendar.": "Baixe as missões atribuídas para importar no seu calendário.",
+  "Download calendar (.ics)": "Baixar calendário (.ics)",
+  "There are no assigned missions in this date range.": "Nenhuma missão atribuída neste período.",
+  "Family routine": "Rotina familiar",
+  "Due: %(title)s": "Prazo: %(title)s"
 }

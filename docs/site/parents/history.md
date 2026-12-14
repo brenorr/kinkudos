@@ -96,6 +96,18 @@ A separate camera control opens the task photo when one is still stored.
 The main themed child balance uses the child’s selected world. The green and
 red point-change colors described here apply to History and other logs.
 
+## Mission calendar
+
+In **History → Export mission calendar**, choose a child and an inclusive date
+range, then download the `.ics` file. Import the file into your calendar app.
+It includes assigned missions scheduled for the selected dates in the family
+time zone. An assigned mission with no time appears as an all-day event.
+
+Event names default to **Family routine**. Turn on **Include mission titles**
+to include ordinary mission titles. Surprise missions keep the generic label.
+The download is a snapshot of the selected period. Calendars that identify
+events by their iCalendar UID can match them across repeated exports.
+
 See also [Points, penalties, and corrections](points-and-corrections.md),
 [Rewards, goals, and scratch tickets](rewards-goals-and-lottery.md), and
 [Savings goals and suggestions](savings-goals.md).

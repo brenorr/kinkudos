@@ -96,6 +96,7 @@ CANONICAL_EXAMPLES = {
     "child_push_subscribe": "/child/push/subscribe/",
     "child_push_status": "/child/push/status/",
     "child_set_notifications": "/child/notifications/",
+    "parent_calendar_export": "/parents/calendar/export/",
     "child_push_unsubscribe": "/child/push/unsubscribe/",
 }
 

@@ -706,7 +706,7 @@ de um caso de uso confirmado.
 - [ ] API documentada.
 - [ ] Webhooks.
 - [ ] Integração com Home Assistant.
-- [ ] Integração com calendário.
+- [x] Exportação de missões atribuídas para calendário iCalendar.
 - [ ] Notificações externas.
 - [ ] Integração opcional com assistentes de voz.
 - [x] Backup agendado e ensaio automatizado de restauração do banco e da mídia.
