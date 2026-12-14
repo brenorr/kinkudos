@@ -698,13 +698,18 @@ para reduzir estímulos.
 
 **Prioridade: P3**
 
+O [plano técnico da Fase 14](docs/INTEGRATIONS_PLAN.md) prioriza o ensaio de
+restauração e a exportação de rotinas para calendário. A API de leitura e o
+piloto no Home Assistant vêm a seguir. Webhooks e canais adicionais dependem
+de um caso de uso confirmado.
+
 - [ ] API documentada.
 - [ ] Webhooks.
 - [ ] Integração com Home Assistant.
 - [ ] Integração com calendário.
 - [ ] Notificações externas.
 - [ ] Integração opcional com assistentes de voz.
-- [ ] Backup e restauração automatizados.
+- [x] Backup agendado e ensaio automatizado de restauração do banco e da mídia.
 
 ---
 

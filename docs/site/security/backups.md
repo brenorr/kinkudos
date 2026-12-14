@@ -38,6 +38,6 @@ If credentials or the endpoint are wrong, KinKudos does not save the new configu
 
 **Back up now** requests an additional backup. It does not restore files, overwrite the live database, or bypass the normal encryption and integrity checks.
 
-Restore is deliberately a server-administrator operation. It must be done from the server following the deployment recovery documentation, preferably first in a separate test directory. Never use a live family installation as the first restore test.
+The server administrator can run the automated restore drill from the backup agent. The drill verifies the database and its uploaded files in a fresh private directory and records a separate result. Activation of a restored copy is a separate server operation. [Restore drill](../../../deploy/README.md#restore-drill)
 
 [Parent settings →](../parents/settings.md) · [Installation and maintenance →](../deployment-and-maintenance.md) · [Lietuviškai](backups.lt.md)

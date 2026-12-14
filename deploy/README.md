@@ -414,6 +414,43 @@ successful scheduled run is not repeated that day.
 Keep an offline copy of `secrets/restic_password`. Restore is intentionally a
 server-administrator procedure and must be tested in a separate directory.
 
+### Restore drill
+
+From the standard Compose deployment directory, run the drill in the backup
+agent with a fresh name. Use the application image that corresponds to the
+snapshot's database schema.
+
+```bash
+docker compose exec -T -e KINKUDOS_DEBUG=true backup-agent \
+  python manage.py rehearse_restore --snapshot latest --name drill-2026-12-14
+```
+
+`--snapshot` also accepts a full ID or a unique hexadecimal prefix of at least
+eight characters. The command reads snapshots tagged `kinkudos` from the same
+repository as the scheduled backup. Use a dedicated repository per installation
+or select the exact snapshot ID when the repository is shared.
+
+The command creates a new private directory under `backups/restore-drills/`
+and verifies the restored database in read-only mode. It checks SQLite
+integrity, foreign keys, the image's migrations and readability of the
+referenced attachments in the extracted media. Only the repository download
+needs network access. The drill starts no web server or scheduled jobs.
+
+Allow space for the database, the extracted media and a temporary media archive.
+By default the drill removes its copy after verification. Use `--keep` to retain
+a successful copy as `kinkudos.sqlite3` and `media/` (when the snapshot includes
+media) for private inspection. A failed verification returns a nonzero exit
+status. The last result is recorded in `backup-state/restore-drill.json` with
+timestamps, the selected snapshot ID and the outcome. A pre-existing
+destination is left intact.
+
+Keep the restic password, storage credentials, deployment configuration and
+runtime secrets in separate protected recovery storage. That includes the
+Django, VAPID and SMTP configuration used by the instance. Promotion is an
+explicit server-administrator operation. Before opening a restored copy to
+users, verify it in a separate installation with external notifications and
+scheduled jobs disabled, and review restored sessions and device access.
+
 ## Password reset email
 
 The application supports standard SMTP and is not tied to a particular email
