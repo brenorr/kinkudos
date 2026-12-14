@@ -2397,6 +2397,7 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
 }
 .character-item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   min-width: 0;
   gap: 11px;
@@ -2433,7 +2434,9 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
   flex-wrap: wrap;
   gap: 8px;
 }
+.character-actions > form { min-width: 0; max-width: 100%; }
 .character-page .button {
+  max-width: 100%;
   min-height: 44px;
   white-space: normal;
 }
@@ -2634,17 +2637,38 @@ body:has(.onboarding-panel) .floating-actions { display: none; }
 .mission-focus-mode .mission-other-actions { padding-block-start: 2px; }
 .mission-focus-mode .button { box-shadow: none; transform: none; transition: none; }
 
-#experience-preferences { scroll-margin-top: 80px; }
-#experience-preferences :is(summary, select, input, button):focus-visible {
+#experience-preferences, #notification-preferences { scroll-margin-top: 80px; }
+:is(#experience-preferences, #notification-preferences) :is(summary, select, input, button):focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 3px;
 }
-#experience-preferences .checkbox-field label {
+:is(#experience-preferences, #notification-preferences) .checkbox-field label {
   display: flex;
   align-items: center;
   min-height: 44px;
 }
 .child-settings-acc-icon .action-icon { width: 20px; height: 20px; }
+[data-install-app] { min-height: 44px; }
+[data-install-app][hidden], [data-install-help]:empty { display: none; }
+[data-install-help] { flex: 0 0 100%; }
+.profile-card,
+.guardian-workspace,
+.character-page { overflow-wrap: anywhere; }
+.profile-card .button { min-height: 44px; }
+.guardian-grid > *, .character-editor > * { min-width: 0; }
+.guardian-workspace :is(a, button, select, input, textarea, summary):focus-visible,
+.profile-grid .button:focus-visible,
+.pin-dialog :is(button, input):focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.guardian-workspace details summary { min-height: 44px; }
+.guardian-workspace .guardian-actions :is(a, button) { max-width: 100%; }
+.adventure-page [id], #collection { scroll-margin-top: 84px; }
+.parent-panel[data-parent-panel="catalogs"] .catalog-grid,
+#manage-tasks, #manage-tasks .stack-form { grid-template-columns: minmax(0, 1fr); }
+#manage-tasks { min-width: 0; overflow-wrap: anywhere; }
+#manage-tasks :is(.field-control, .button) { min-width: 0; max-width: 100%; }
 .mission-read-aloud { margin-block: 8px 12px; }
 .mission-read-aloud button[hidden],
 .mission-read-aloud [data-read-status]:empty { display: none; }

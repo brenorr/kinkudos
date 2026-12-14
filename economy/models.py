@@ -505,6 +505,10 @@ class ChildProfile(models.Model):
         max_length=6, choices=ColorScheme.choices, default=ColorScheme.SYSTEM,
     )
     quiet_mode = models.BooleanField(default=False)
+    push_messages = models.BooleanField(default=True)
+    push_reviews = models.BooleanField(default=True)
+    push_reminders = models.BooleanField(default=True)
+    push_celebrations = models.BooleanField(default=True)
     avatar = models.ImageField(upload_to="avatars/%Y/%m/", blank=True)
     birth_date = models.DateField(null=True, blank=True)
     birth_date_initialized = models.BooleanField(default=False)

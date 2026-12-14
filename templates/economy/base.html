@@ -10,7 +10,7 @@
   <title>{% block title %}{{ project_name }}{% endblock %}</title>
   <link rel="manifest" href="{% url 'manifest' %}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'icons/favicon-32.png' %}?v={{ app_version }}">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ app_version }}&amp;r=responsive-controls-experience">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v={{ app_version }}&amp;r=responsive-controls-pwa">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}?v={{ app_version }}">
 </head>
 <body class="{% block body_class %}system-page theme-neutral{% endblock %}">
@@ -118,6 +118,8 @@
   </main>
   {% block site_footer %}
     <footer class="site-footer">
+      <button class="button button-secondary" type="button" data-install-app hidden>{% translate "Install KinKudos" %}</button>
+      <span data-install-help role="status"></span>
       <a class="footer-release" href="{% url 'changelog' %}" aria-label="{% translate 'Open release notes' %}">
         <span class="footer-product">{{ project_name }} · </span>v{{ app_version }}
       </a>
@@ -192,13 +194,17 @@
   <script nonce="{{ request.csp_nonce }}">
     window.KINKUDOS = {
       vapidPublicKey: "{{ vapid_public_key|escapejs }}",
-      pushUrl: "{% if user.is_authenticated %}{% url 'push_subscribe' %}{% else %}{% url 'child_push_subscribe' %}{% endif %}",
-      pushUnsubscribeUrl: "{% if user.is_authenticated %}{% url 'push_unsubscribe' %}{% else %}{% url 'child_push_unsubscribe' %}{% endif %}",
+      pushUrl: "{% if experience_profile or not user.is_authenticated %}{% url 'child_push_subscribe' %}{% else %}{% url 'push_subscribe' %}{% endif %}",
+      pushUnsubscribeUrl: "{% if experience_profile or not user.is_authenticated %}{% url 'child_push_unsubscribe' %}{% else %}{% url 'push_unsubscribe' %}{% endif %}",
+      pushStatusUrl: "{% if experience_profile or not user.is_authenticated %}{% url 'child_push_status' %}{% else %}{% url 'push_status' %}{% endif %}",
       {% block parent_state_config %}{% endblock %}
       childStateUrl: "{% block child_state_url %}{% if request.session.child_id %}{% url 'child_state' %}{% endif %}{% endblock %}",
       childStateSignature: "{% block child_state_signature %}{% endblock %}",
       csrfToken: "{{ csrf_token }}",
       i18n: {
+        iosAppInstall: "{% translate 'In Safari, open Share and choose Add to Home Screen. Open KinKudos from its new icon.' %}",
+        installMenuHelp: "{% translate 'Open your browser menu to see its installation options.' %}",
+        notificationsRetry: "{% translate 'Check notification status again' %}",
         iosInstall: "{% translate "On iPhone and iPad, notifications only work in the installed app. In Safari tap Share, choose Add to Home Screen, enable Open as Web App, then launch the app from its icon." %}",
         notificationsDenied: "{% translate "Notifications are blocked in the device settings. Allow this app's notifications and try again." %}",
         notificationsUnsupportedHelp: "{% translate "This browser or device mode does not support web notifications." %}",
@@ -222,6 +228,6 @@
       }
     };
   </script>
-  <script src="{% static 'js/app.js' %}?v={{ app_version }}&amp;r=responsive-controls-experience" defer></script>
+  <script src="{% static 'js/app.js' %}?v={{ app_version }}&amp;r=responsive-controls-pwa" defer></script>
 </body>
 </html>

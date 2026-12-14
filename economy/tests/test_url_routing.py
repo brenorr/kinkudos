@@ -91,8 +91,11 @@ CANONICAL_EXAMPLES = {
     "parent_run_backup": "/parents/settings/backup/run/",
     "parent_update_feedback_status": "/parents/feedback/25/status/",
     "push_subscribe": "/push/subscribe/",
+    "push_status": "/push/status/",
     "push_unsubscribe": "/push/unsubscribe/",
     "child_push_subscribe": "/child/push/subscribe/",
+    "child_push_status": "/child/push/status/",
+    "child_set_notifications": "/child/notifications/",
     "child_push_unsubscribe": "/child/push/unsubscribe/",
 }
 

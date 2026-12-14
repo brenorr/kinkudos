@@ -676,10 +676,8 @@ O [plano técnico da Fase 13](docs/ACCESSIBILITY_PLAN.md) prioriza o
 fluxo infantil em celular e tablet, o modo de foco na missão e controles
 para reduzir estímulos.
 
-- [ ] Layout mobile-first.
-- [ ] Interface adaptada para tablets.
-- [ ] Botões grandes.
-- [ ] Navegação simplificada.
+- [x] Fluxo infantil prioritário e telas secundárias adaptados a celular e tablet.
+- [x] Alvos de toque e navegação consistentes nas telas revisadas.
 - [x] Modo de foco em uma missão.
 - [x] Indicadores visuais de progresso.
 - [x] Checklist interativo.
@@ -689,9 +687,10 @@ para reduzir estímulos.
 - [x] Controle de animações.
 - [x] Modo de movimento reduzido.
 - [x] Esquemas claro, escuro e do dispositivo por perfil.
-- [ ] PWA, caso ainda não exista.
-- [ ] Notificações configuráveis.
+- [x] PWA com instalação e tela de recuperação quando a conexão cai.
+- [x] Categorias de notificações por perfil infantil.
 - [x] Modo tranquilo opcional por perfil.
+- [ ] Aceite em dispositivos físicos com instalação, Web Push, VoiceOver e TalkBack.
 
 ---
 

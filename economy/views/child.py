@@ -30,6 +30,7 @@ from economy.forms import (
     BirthDateForm,
     ChangePinForm,
     CharacterClassForm,
+    ChildNotificationForm,
     CosmeticPurchaseForm,
     ExperiencePreferencesForm,
     FirstThemeForm,
@@ -352,6 +353,7 @@ def child_dashboard(request):
                 }
             ),
             "experience_form": ExperiencePreferencesForm(instance=child),
+            "notification_form": ChildNotificationForm(instance=child),
             "change_pin_form": ChangePinForm(),
             "avatar_form": AvatarForm(),
             "birth_date_form": BirthDateForm(instance=child),
@@ -995,6 +997,17 @@ def child_set_experience(request):
     else:
         messages.error(request, _("Choose valid preferences."))
     return redirect(f"{dashboard}#experience-preferences")
+
+
+@child_required
+@require_POST
+def child_set_notifications(request):
+    child = request.child
+    form = ChildNotificationForm(request.POST, instance=child)
+    if form.is_valid():
+        child.save(update_fields=form.fields)
+        messages.success(request, _("Preferences saved."))
+    return redirect(f"{reverse('child_dashboard')}#notification-preferences")
 
 
 @child_required

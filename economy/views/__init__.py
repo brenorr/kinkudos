@@ -35,6 +35,7 @@ from economy.views.child import (
     child_set_character_class,
     child_set_experience,
     child_set_goal_mode,
+    child_set_notifications,
     child_set_theme,
     child_state,
     child_start_mission,
@@ -109,8 +110,10 @@ from economy.views.parent_settings import (
     parent_update_xp_curve,
 )
 from economy.views.push_subscriptions import (
+    child_push_status,
     child_push_subscribe,
     child_push_unsubscribe,
+    push_status,
     push_subscribe,
     push_unsubscribe,
 )
@@ -154,6 +157,7 @@ __all__ = [
     "child_give_points",
     "child_purchase_cosmetic",
     "child_purchase_lottery_ticket",
+    "child_push_status",
     "child_push_subscribe",
     "child_push_unsubscribe",
     "child_request_goal_completion",
@@ -166,6 +170,7 @@ __all__ = [
     "child_set_character_class",
     "child_set_experience",
     "child_set_goal_mode",
+    "child_set_notifications",
     "child_set_theme",
     "child_state",
     "child_mission",
@@ -237,6 +242,7 @@ __all__ = [
     "parent_update_feedback_status",
     "parent_update_network_access",
     "parent_update_xp_curve",
+    "push_status",
     "push_subscribe",
     "push_unsubscribe",
     "service_worker",

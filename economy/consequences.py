@@ -14,6 +14,7 @@ from .models import (
     PenaltyTemplate,
     RepairAction,
 )
+from .push import notify_guardian_message
 from .services import post_ledger_entry
 
 
@@ -151,4 +152,6 @@ def send_guardian_message(*, child, actor, text, token, kind=GuardianMessageKind
     )
     if not created and any(getattr(message, field) != value for field, value in details.items()):
         raise ValidationError(_("This message request has already been used."))
+    if created:
+        notify_guardian_message(message)
     return message

@@ -181,11 +181,13 @@ class ServiceWorkerStabilityTests(TestCase):
         self.assertNotIn("family_settings", source)
         self.assertIn('{{ app_version }}', source)
 
-    def test_service_worker_does_not_intercept_document_navigation(self):
+    def test_service_worker_fetches_documents_without_cache_and_has_generic_offline_fallback(self):
         source = (ROOT / "templates/economy/service-worker.js").read_text(encoding="utf-8")
 
-        self.assertNotIn('addEventListener("fetch"', source)
-        self.assertNotIn("respondWith", source)
+        self.assertIn('request.method !== "GET" || request.mode !== "navigate"', source)
+        self.assertIn('fetch(request, { cache: "no-store" })', source)
+        self.assertIn('offline_document|escapejs', source)
+        self.assertNotIn("caches.", source)
         self.assertIn('self.addEventListener("push"', source)
         self.assertIn('self.addEventListener("notificationclick"', source)
         self.assertIn("kinkudos-state-changed", source)
@@ -209,6 +211,7 @@ class ServiceWorkerStabilityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(manifest["display"], "standalone")
         self.assertEqual(manifest["start_url"], "/")
+        self.assertEqual(manifest["scope"], "/")
         self.assertEqual(len(manifest["icons"]), 2)
         self.assertTrue(all(icon["src"].startswith("/static/icons/") for icon in manifest["icons"]))
         for icon in manifest["icons"]:

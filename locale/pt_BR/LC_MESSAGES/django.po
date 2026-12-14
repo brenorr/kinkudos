@@ -499,6 +499,9 @@ msgstr "Tarefa atribuída concluída. Recebeste seus pontos."
 msgid "Assignments"
 msgstr "Atribuição"
 
+msgid "Assignments and reminders"
+msgstr "Missões atribuídas e lembretes"
+
 msgid "At least 12 characters; cannot be similar to the username, commonly used, or entirely numeric."
 msgstr "Pelo menos 12 caracteres; não pode ser semelhante ao nome de usuário, comumente usado, ou inteiramente numérico."
 
@@ -811,6 +814,9 @@ msgstr "Celebrar a aventura"
 msgid "Celebration day"
 msgstr "Dia de celebração"
 
+msgid "Celebrations and gifts"
+msgstr "Celebrações e presentes"
+
 msgid "Ch."
 msgstr "Cap."
 
@@ -879,6 +885,9 @@ msgstr "Prévia do personagem"
 
 msgid "Character progression"
 msgstr "Progressão do personagem"
+
+msgid "Check notification status again"
+msgstr "Verificar novamente o estado das notificações"
 
 msgid "Check the PIN fields."
 msgstr "Verifique os campos PIN."
@@ -2386,6 +2395,9 @@ msgstr "Cumprimentar"
 msgid "Guardian"
 msgstr "Guardião"
 
+msgid "Guardian messages and replies"
+msgstr "Mensagens e respostas dos guardiões"
+
 msgid "Guardian profile"
 msgstr "Perfil do guardião"
 
@@ -2554,6 +2566,9 @@ msgstr "Se você não fez esta solicitação, ignore este e-mail; sua senha não
 msgid "Immediate redemption"
 msgstr "Resgate imediato"
 
+msgid "In Safari, open Share and choose Add to Home Screen. Open KinKudos from its new icon."
+msgstr "No Safari, toque em Compartilhar e escolha Adicionar à Tela de Início. Abra o KinKudos pelo novo ícone."
+
 msgid "In progress"
 msgstr "Em andamento"
 
@@ -2583,6 +2598,9 @@ msgstr "Configuração inicial por IP"
 
 msgid "Inspiration Shop"
 msgstr "Loja de Inspiração"
+
+msgid "Install KinKudos"
+msgstr "Instalar KinKudos"
 
 msgid "Install for notifications"
 msgstr "Instalar para notificações"
@@ -2655,6 +2673,9 @@ msgstr "Pareamento de dispositivo infantil do KinKudos"
 
 msgid "KinKudos feedback #%(report_id)s: %(report_type)s"
 msgstr "KinKudos feedback #%(report_id)s: %(report_type)s"
+
+msgid "KinKudos needs a connection to open this page. Reconnect and try again."
+msgstr "O KinKudos precisa de internet para abrir esta página. Reconecte-se e tente novamente."
 
 msgid "Language"
 msgstr "Idioma"
@@ -3136,6 +3157,9 @@ msgstr "Ainda não foram criados perfis de filhos."
 msgid "No children available."
 msgstr "Nenhuma criança disponível."
 
+msgid "No connection"
+msgstr "Sem conexão"
+
 msgid "No cosmetics are available."
 msgstr "Nenhum cosmético disponível."
 
@@ -3272,7 +3296,7 @@ msgid "On demand"
 msgstr "Sob demanda"
 
 msgid "On iPhone and iPad, notifications only work in the installed app. In Safari tap Share, choose Add to Home Screen, enable Open as Web App, then launch the app from its icon."
-msgstr "No iPhone e iPad, as notificações só funcionam no aplicativo instalado. No Safari toque em Comcompartilhar, escolha Adicionar à Tela Inicial, habilite Abrir como Aplicativo da Web e, em seguida, inicie a aplicação a partir do ícone."
+msgstr "No iPhone e no iPad, as notificações funcionam no app instalado. No Safari, toque em Compartilhar, escolha Adicionar à Tela de Início e ative Abrir como App da Web, se a opção aparecer. Depois, abra o KinKudos pelo novo ícone."
 
 msgid "Once a month"
 msgstr "Uma vez por mês"
@@ -3334,6 +3358,9 @@ msgstr "Só são utilizadas as opções para o calendário escolhido."
 msgid "Open"
 msgstr "Abrir"
 
+msgid "Open KinKudos to read it."
+msgstr "Abra o KinKudos para ler a mensagem."
+
 msgid "Open child's note"
 msgstr "Abrir a nota da criança"
 
@@ -3378,6 +3405,9 @@ msgstr "Abra este link no dispositivo da criança. Pode ser usado uma vez e expi
 
 msgid "Open treat chest"
 msgstr "Caixa de tratamento aberto"
+
+msgid "Open your browser menu to see its installation options."
+msgstr "Abra o menu do navegador para ver as opções de instalação."
 
 msgid "Opening for free mode"
 msgstr "Abertura do modo livre"
@@ -3453,6 +3483,9 @@ msgstr "Página"
 
 msgid "Page %(number)s of %(total)s"
 msgstr "Página %(number)s de %(total)s"
+
+msgid "Page navigation"
+msgstr "Navegação da página"
 
 msgid "Paint this world"
 msgstr "Pinte este mundo"
@@ -4218,6 +4251,9 @@ msgstr "Rever etapas"
 
 msgid "Reviewed"
 msgstr "Revisado"
+
+msgid "Reviews and decisions"
+msgstr "Revisões e decisões"
 
 msgid "Revoke"
 msgstr "Revogar"
@@ -5284,6 +5320,9 @@ msgstr "Estes pontos estarão novamente disponíveis para recompensas."
 msgid "These points will no longer be available for rewards."
 msgstr "Estes pontos não estarão mais disponíveis para recompensas."
 
+msgid "These preferences apply to your profile. Use the bell to turn on notifications for this device. A shared browser sends push notifications to one profile at a time."
+msgstr "Essas preferências valem para o seu perfil. Use o sino para ativar os avisos neste dispositivo. Em um navegador compartilhado, só um perfil recebe avisos por vez."
+
 msgid "This activity already belongs to another requirement."
 msgstr "Esta atividade já pertence a outro requisito."
 
@@ -5604,6 +5643,9 @@ msgstr "Túnica de viagem"
 
 msgid "Treat Chest"
 msgstr "Tratar o tórax"
+
+msgid "Try again"
+msgstr "Tentar novamente"
 
 msgid "Try on"
 msgstr "Experimentar"
@@ -5991,6 +6033,9 @@ msgstr "Não tem pontos suficientes para esta recompensa."
 
 msgid "You earned the medal %(medal)s!"
 msgstr "Você recebeu a medalha %(medal)s!"
+
+msgid "You have a new guardian message"
+msgstr "Você recebeu uma mensagem de um guardião"
 
 msgid "You have already used all %(limit)s surprise cards this week."
 msgstr "Você já usou todos os %(limit)s cartões surpresa esta semana."

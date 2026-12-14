@@ -2106,8 +2106,8 @@ class AccessAndWorkflowTests(TestCase):
         self.assertContains(worker, "/static/icons/icon-192.png?v=26.8.4")
         self.assertContains(worker, 'self.addEventListener("push"', html=False)
         self.assertContains(worker, 'self.addEventListener("notificationclick"', html=False)
-        self.assertNotContains(worker, 'self.addEventListener("fetch"', html=False)
-        self.assertNotContains(worker, "respondWith", html=False)
+        self.assertContains(worker, 'fetch(request, { cache: "no-store" })', html=False)
+        self.assertContains(worker, "status: 503", html=False)
         self.assertEqual(worker["Service-Worker-Allowed"], "/")
         self.assertEqual(
             worker["Cache-Control"],

@@ -1223,6 +1223,8 @@ function showPushHelp(reason = "unsupported") {
   if (!pushHelpDialog || !pushHelpText) return;
   if (isIosDevice() && !isStandaloneApp()) {
     pushHelpText.textContent = t("iosInstall");
+  } else if (reason === "failed") {
+    pushHelpText.textContent = t("notificationsFailed");
   } else if (reason === "denied") {
     pushHelpText.textContent = t("notificationsDenied");
   } else {
@@ -1255,109 +1257,156 @@ function setPushState(state, label) {
   pushButton.title = label;
 }
 
-async function getPushSubscription() {
-  if (!supportsPush()) {
-    return null;
+const installButton = document.querySelector("[data-install-app]");
+let installPrompt = null;
+if (installButton) {
+  installButton.hidden = isStandaloneApp() || !isIosDevice();
+  window.addEventListener("beforeinstallprompt", event => {
+    if (isStandaloneApp()) return;
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    installButton.hidden = true;
+  });
+  installButton.addEventListener("click", async () => {
+    if (installPrompt) {
+      const prompt = installPrompt;
+      installPrompt = null;
+      try {
+        await prompt.prompt();
+      } catch {
+        document.querySelector("[data-install-help]").textContent = t("installMenuHelp");
+      } finally {
+        installButton.hidden = true;
+      }
+    } else if (isIosDevice()) {
+      document.querySelector("[data-install-help]").textContent = t("iosAppInstall");
+    }
+  });
+}
+
+let pushRegistration = null;
+let pushBusy = false;
+let pushRefresh = 0;
+
+function showPushState(mode, label, style = mode) {
+  pushButton.dataset.pushMode = mode;
+  setPushState(style, t(label));
+}
+
+async function pushRequest(url, payload) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": window.KINKUDOS.csrfToken },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+      redirect: "error",
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error("Could not update push registration");
+    return await response.json();
+  } finally {
+    window.clearTimeout(timeout);
   }
-  const registration = await navigator.serviceWorker.ready;
-  return registration.pushManager.getSubscription();
 }
 
 async function refreshPushState() {
-  if (!pushButton) return;
+  if (!pushButton || pushBusy) return;
+  const refresh = ++pushRefresh;
   if (isIosDevice() && !isStandaloneApp()) {
-    setPushState("install", t("installForNotifications"));
-    pushButton.dataset.pushMode = "install";
-    pushButton.disabled = false;
-    return;
-  }
-  if (!supportsPush()) {
-    setPushState("unsupported", t("notificationsUnsupported"));
-    pushButton.dataset.pushMode = "unsupported";
-    pushButton.disabled = false;
-    return;
-  }
-  if (Notification.permission === "denied") {
-    setPushState("disabled", t("notificationsBlocked"));
-    pushButton.dataset.pushMode = "denied";
-    return;
-  }
-  const subscription = await getPushSubscription();
-  if (subscription && Notification.permission === "granted") {
-    setPushState("enabled", t("notificationsEnabled"));
-    pushButton.dataset.pushMode = "enabled";
-  } else {
-    setPushState("disabled", t("notificationsDisabled"));
-    pushButton.dataset.pushMode = "disabled";
+    showPushState("install", "installForNotifications");
+  } else if (!supportsPush()) {
+    showPushState("unsupported", "notificationsUnsupported");
+  } else if (Notification.permission === "denied") {
+    showPushState("denied", "notificationsBlocked", "disabled");
+  } else if (pushRegistration && Notification.permission !== "granted") {
+    showPushState("disabled", "notificationsDisabled");
+  } else if (pushRegistration) {
+    try {
+      const subscription = await pushRegistration.pushManager.getSubscription();
+      const enabled = subscription
+        && (await pushRequest(window.KINKUDOS.pushStatusUrl, { endpoint: subscription.endpoint })).enabled;
+      if (refresh !== pushRefresh || pushBusy) return;
+      if (enabled) showPushState("enabled", "notificationsEnabled");
+      else showPushState("disabled", "notificationsDisabled");
+    } catch {
+      if (refresh === pushRefresh) showPushState("retry", "notificationsRetry", "disabled");
+    }
   }
 }
 
 async function enablePush() {
+  // Request permission in the click handler's user activation, before making network calls.
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") {
-    await refreshPushState();
-    return;
-  }
-  const registration = await navigator.serviceWorker.ready;
-  let subscription = await registration.pushManager.getSubscription();
-  if (!subscription) {
-    subscription = await registration.pushManager.subscribe({
+  if (permission !== "granted") return;
+  const subscription = await pushRegistration.pushManager.getSubscription()
+    || await pushRegistration.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: urlBase64ToUint8Array(window.KINKUDOS.vapidPublicKey)
     });
-  }
-  const response = await fetch(window.KINKUDOS.pushUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-CSRFToken": window.KINKUDOS.csrfToken },
-    body: JSON.stringify(subscription)
-  });
-  if (!response.ok) throw new Error("Push subscription failed");
-  setPushState("enabled", t("notificationsEnabled"));
+  await pushRequest(window.KINKUDOS.pushUrl, subscription);
 }
 
-async function disablePush(subscription) {
-  const response = await fetch(window.KINKUDOS.pushUnsubscribeUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "X-CSRFToken": window.KINKUDOS.csrfToken },
-    body: JSON.stringify({ endpoint: subscription.endpoint })
-  });
-  if (!response.ok) throw new Error("Push unsubscribe failed");
-  await subscription.unsubscribe();
-  setPushState("disabled", t("notificationsDisabled"));
+async function disablePush() {
+  const subscription = await pushRegistration.pushManager.getSubscription();
+  if (!subscription) return;
+  // A single browser subscription may be reassigned by another profile. Delete
+  // only the signed-in profile's binding on the server.
+  await pushRequest(window.KINKUDOS.pushUnsubscribeUrl, { endpoint: subscription.endpoint });
 }
 
-pushButton?.addEventListener("click", () => {
-  if (pushButton.dataset.pushMode === "install") {
-    showPushHelp("install");
+pushButton?.addEventListener("click", async () => {
+  const mode = pushButton.dataset.pushMode;
+  if (["install", "unsupported", "denied"].includes(mode)) {
+    showPushHelp(mode);
     return;
   }
-  if (pushButton.dataset.pushMode === "unsupported") {
-    showPushHelp("unsupported");
+  if (mode === "retry") {
+    await refreshPushState();
     return;
   }
-  if (pushButton.dataset.pushMode === "denied") {
-    showPushHelp("denied");
-    return;
-  }
+  if (pushBusy || !pushRegistration || !mode) return;
+  pushBusy = true;
+  pushRefresh += 1;
   pushButton.disabled = true;
-  getPushSubscription()
-    .then(subscription => subscription ? disablePush(subscription) : enablePush())
-    .catch(() => alert(t("notificationsFailed")))
-    .finally(() => {
-      pushButton.disabled = false;
-      refreshPushState().catch(() => {});
-    });
+  try {
+    if (mode === "enabled") await disablePush();
+    else await enablePush();
+  } catch {
+    showPushHelp("failed");
+  } finally {
+    pushBusy = false;
+    await refreshPushState();
+    pushButton.disabled = false;
+  }
 });
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker
       .register("/service-worker.js", { updateViaCache: "none" })
-      .then(() => refreshPushState())
-      .catch(() => setPushState("unsupported", t("notificationsUnsupported")));
+      .then(async registration => {
+        pushRegistration = registration.active ? registration : await navigator.serviceWorker.ready;
+        await refreshPushState();
+      })
+      .catch(() => {
+        if (pushButton) showPushState("unsupported", "notificationsUnsupported");
+      });
   });
-} else {
-  setPushState("unsupported", t("notificationsUnsupported"));
+}
+refreshPushState();
+if (pushButton) {
+  window.addEventListener("online", refreshPushState);
+  window.addEventListener("pageshow", refreshPushState);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshPushState();
+  });
 }
 
 document.querySelectorAll("form[data-single-submit]").forEach(form => {

@@ -4,7 +4,8 @@
 {% block body_class %}theme-{{ child.theme }} child-area{% endblock %}
 {% block content %}
 <div class="guardian-workspace">
-  <nav class="guardian-actions">
+  <nav class="guardian-actions" aria-label="{% translate 'Page navigation' %}">
+    <a class="button button-secondary" href="{% url 'child_dashboard' %}">{% translate "Back to dashboard" %}</a>
     <a class="button button-secondary" href="{% url 'child_character' %}">{% translate "My character" %}</a>
     <a class="button button-secondary" href="{% url 'child_adventures' %}">{% translate "Adventure map" %}</a>
   </nav>

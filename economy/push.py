@@ -10,7 +10,7 @@ from django.utils import translation
 from django.utils.translation import gettext as _
 from pywebpush import WebPushException, webpush
 
-from .models import FamilySettings, LevelAdvance, PushSubscription
+from .models import FamilySettings, GuardianMessageKind, LevelAdvance, PushSubscription
 from .templatetags.economy_tags import currency_unit, theme_text
 
 logger = logging.getLogger(__name__)
@@ -36,8 +36,10 @@ def _parent_subscriptions():
     )
 
 
-def _child_subscriptions(child):
-    return PushSubscription.objects.filter(child=child, child__is_active=True)
+def _child_subscriptions(child, preference):
+    return PushSubscription.objects.filter(
+        child=child, child__is_active=True, **{f"child__{preference}": True},
+    )
 
 
 def _deliver_webpush(data, subscription_rows):
@@ -113,7 +115,23 @@ def notify_level_advance(advance_id):
     _send(
         {"title": title, "body": body, "url": _child_dashboard_url("progression"),
          "tag": f"level-advance-{advance.pk}"},
-        _child_subscriptions(advance.credit.child),
+        _child_subscriptions(advance.credit.child, "push_celebrations"),
+    )
+
+
+@in_family_language
+def notify_guardian_message(message):
+    url = _child_dashboard_url("guardian-wall")
+    if message.kind == GuardianMessageKind.HELP and message.mission_id:
+        url = reverse("child_mission", args=[message.mission_id])
+    _send(
+        {
+            "title": _("You have a new guardian message"),
+            "body": _("Open KinKudos to read it."),
+            "url": url,
+            "tag": f"guardian-message-{message.pk}",
+        },
+        _child_subscriptions(message.child, "push_messages"),
     )
 
 
@@ -191,7 +209,7 @@ def notify_assigned_tasks(batch):
             "url": _child_dashboard_url("paskirti-darbai"),
             "tag": f"assigned-tasks-{batch.pk}",
         },
-        _child_subscriptions(batch.child),
+        _child_subscriptions(batch.child, "push_reminders"),
     )
 
 
@@ -204,7 +222,7 @@ def notify_assigned_tasks_nudge(batch):
             "url": _child_dashboard_url("paskirti-darbai"),
             "tag": f"assigned-tasks-nudge-{batch.pk}",
         },
-        _child_subscriptions(batch.child),
+        _child_subscriptions(batch.child, "push_reminders"),
     )
 
 
@@ -238,7 +256,7 @@ def notify_task_revision(claim):
             "url": _child_dashboard_url("darbai"),
             "tag": f"task-revision-{claim.pk}",
         },
-        _child_subscriptions(claim.child),
+        _child_subscriptions(claim.child, "push_reviews"),
     )
 
 
@@ -264,7 +282,7 @@ def notify_task_decision(claim, *, approved, credited=None):
             "url": _child_dashboard_url("darbai"),
             "tag": f"task-{state}-{claim.pk}",
         },
-        _child_subscriptions(claim.child),
+        _child_subscriptions(claim.child, "push_reviews"),
     )
 
 
@@ -287,7 +305,7 @@ def notify_reward_decision(reward_request, *, approved):
             "url": _child_dashboard_url("prizai"),
             "tag": f"reward-{state}-{reward_request.pk}",
         },
-        _child_subscriptions(reward_request.child),
+        _child_subscriptions(reward_request.child, "push_reviews"),
     )
 
 
@@ -310,7 +328,7 @@ def notify_proposal_decision(proposal, *, approved):
             "url": _child_dashboard_url("prizai"),
             "tag": f"proposal-{state}-{proposal.pk}",
         },
-        _child_subscriptions(proposal.child),
+        _child_subscriptions(proposal.child, "push_reviews"),
     )
 
 
@@ -325,7 +343,7 @@ def notify_birth_date_decision(change, *, approved):
             "url": _child_dashboard_url("profilis"),
             "tag": f"birthday-change-{'approved' if approved else 'rejected'}-{change.pk}",
         },
-        _child_subscriptions(change.child),
+        _child_subscriptions(change.child, "push_reviews"),
     )
 
 
@@ -341,7 +359,7 @@ def notify_gift_received(gift):
             "url": _child_dashboard_url("istorija"),
             "tag": f"point-gift-{gift.pk}",
         },
-        _child_subscriptions(gift.recipient),
+        _child_subscriptions(gift.recipient, "push_celebrations"),
     )
 
 
@@ -356,7 +374,7 @@ def notify_birthday_award(award):
             "url": _child_dashboard_url("istorija"),
             "tag": f"birthday-award-{award.pk}",
         },
-        _child_subscriptions(award.child),
+        _child_subscriptions(award.child, "push_celebrations"),
     )
 
 
@@ -376,7 +394,7 @@ def notify_lottery_reminder(child):
             "url": _child_dashboard_url("prizai"),
             "tag": f"lottery-reminder-{child.pk}",
         },
-        _child_subscriptions(child),
+        _child_subscriptions(child, "push_reminders"),
     )
 
 
@@ -409,4 +427,4 @@ def notify_achievement_decision(claim_id, revision):
             "body": f"{claim.achievement.display_title}: {claim.get_status_display()}",
             "url": reverse("child_achievements"),
             "tag": f"achievement-decision-{claim.pk}",
-        }, _child_subscriptions(claim.child))
+        }, _child_subscriptions(claim.child, "push_reviews"))

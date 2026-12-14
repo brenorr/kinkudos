@@ -6,14 +6,14 @@
 {% block child_state_signature %}{{ state_signature }}{% endblock %}
 {% block content %}
 <div class="guardian-workspace adventure-page">
-  <div class="guardian-actions">
+  <nav class="guardian-actions" aria-label="{% translate 'Page navigation' %}">
     {% if parent_view %}
       <a class="button button-secondary" href="{% url 'parent_campaigns' %}">{% translate "Adventure campaigns" %}</a>
       <a class="button button-secondary" href="{% url 'parent_guardian_child' child.pk %}">{% translate "Guardian wall" %}</a>
     {% else %}
       <a class="button button-secondary" href="{% url 'child_dashboard' %}">{% translate "Back to dashboard" %}</a>
     {% endif %}
-  </div>
+  </nav>
   {% if parent_view %}
     <h1>{% translate "Adventure campaigns" %} · {{ child.name }}</h1>
     {% if start_form.fields.edition.queryset or start_form.errors %}

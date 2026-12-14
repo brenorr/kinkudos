@@ -50,10 +50,20 @@ Em **Configurações → Aparência e conforto**, cada criança escolhe o esquem
 
 Na missão, **Ouvir instruções** lê o texto geral. No modo de foco, **Ouvir esta etapa** lê somente a etapa exibida. A leitura começa após o toque ou acionamento pelo teclado e usa uma voz local compatível com o idioma da sessão. **Parar leitura** interrompe a fala, assim como trocar de página ou recolher as instruções durante a leitura. O texto continua disponível quando o navegador não oferece uma voz compatível.
 
+### Terceira entrega implementada
+
+As telas de seleção de perfil, personagem e inventário, mascote, mapa, sessão narrada, conquistas e painel do responsável reaproveitam a navegação atual. As áreas revisadas ganharam ajustes de foco, espaço para toque e quebra de texto em telas estreitas. O mascote ganhou um atalho direto ao painel infantil.
+
+Em **Notificações**, cada criança pode ajustar mensagens e respostas dos guardiões, revisões e decisões, missões atribuídas e lembretes, e celebrações e presentes. As categorias começam habilitadas para preservar os avisos existentes. O sino controla a inscrição do perfil aberto naquele navegador. Ao ativá-lo explicitamente em outro perfil no mesmo navegador, a inscrição passa para esse perfil. As escolhas de categoria valem para todos os dispositivos inscritos no perfil. As mensagens e revisões continuam acessíveis dentro do app quando o Web Push está desligado.
+
+A PWA mantém a mesma identidade e abre no modo independente quando instalada. O botão de instalação aparece quando o navegador disponibiliza o comando. No Safari do iPhone ou iPad, ele mostra o caminho para adicionar o app à Tela de Início. Se a rede falhar ao abrir uma tela, o service worker mostra uma página genérica com **Tentar novamente**. As telas de cada perfil vêm da rede. [Orientações do WebKit](https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/) · [Orientações do Chromium sobre instalação](https://developer.chrome.com/docs/modern-web-guidance/guides/pwa/install-web-app)
+
+No Chromium e no WebKit, nove vistas passaram pela verificação de reflow em 320, 390 e 810 px CSS em retrato, nas respectivas larguras em paisagem e em 390 px CSS com texto a 200%. A passagem incluiu o diálogo de PIN, a navegação até o inventário, a sessão nas duas interfaces e o formulário de tarefa aberto. No Chromium também foram verificados o foco e o retorno por teclado, a gravação das categorias e a recuperação da rota depois de uma queda de conexão. A ativação e o cancelamento do sino e o comando de instalação foram exercitados com as APIs do navegador simuladas.
+
 ## Sequência proposta e critérios de aceite
 
 1. **Primeira entrega.** Ajustar o fluxo Hoje → Missão, o modo de foco, o checklist, a ajuda e o temporizador silencioso. Conferir situações sem checklist, com texto longo, missão atribuída, missão de campanha, revisão solicitada e aprovação. Testar recarga, duas abas, repetição de POST, prazo expirado e tentativas de acessar a missão de outro perfil. Confirmar que os créditos continuam únicos por ocorrência.
 2. **Segunda entrega.** Adicionar preferências de aparência e estímulos e leitura de instruções. Conferir perfis diferentes no mesmo dispositivo, alteração do movimento reduzido no sistema, ausência de voz compatível, alto contraste e uso com teclado e leitor de tela.
 3. **Terceira entrega.** Validar navegação nas telas secundárias e ajustar notificações e PWA. Conferir Safari no iPhone/iPad, Chrome no Android, VoiceOver e TalkBack, além de uma passagem com teclado no desktop. Testar modo instalado, conexão instável, permissões de notificações e retorno da suspensão. A matriz inclui 320, 390 e 810 pixels CSS e orientação retrato e paisagem.
 
-A auditoria desta etapa foi feita no código. A verificação em dispositivos e leitores de tela faz parte do aceite da implementação.
+A passagem em aparelhos físicos inclui instalação, retorno após suspender o app, entrega real de Web Push, VoiceOver e TalkBack.

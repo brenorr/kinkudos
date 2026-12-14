@@ -1,0 +1,18 @@
+{% load i18n %}{% get_current_language as offline_language %}
+<!doctype html>
+<html lang="{{ offline_language }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% translate "No connection" %} · KinKudos</title>
+<style>
+  body { font: 1.125rem/1.5 system-ui, sans-serif; margin: 0; }
+  main { max-width: 36rem; margin: 12vh auto 0; padding: 1.5rem; }
+  a { display: inline-flex; align-items: center; min-height: 44px; }
+</style>
+<main>
+  <h1>{% translate "No connection" %}</h1>
+  <p>{% translate "KinKudos needs a connection to open this page. Reconnect and try again." %}</p>
+  <a href="">{% translate "Try again" %}</a>
+</main>
+</html>

@@ -9,6 +9,7 @@ from django.contrib.auth import (
 from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
 from django.utils import translation
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import never_cache
@@ -155,6 +156,8 @@ def manifest(request):
             "short_name": family.family_name or str(_("Family")),
             "id": "/",
             "start_url": "/",
+            "scope": "/",
+            "lang": family.default_language or settings.LANGUAGE_CODE,
             "display": "standalone",
             "background_color": "#F9FAFB",
             "theme_color": "#4C1D95",
@@ -175,7 +178,12 @@ def manifest(request):
     )
 
 def service_worker(request):
-    response = render(request, "economy/service-worker.js", content_type="application/javascript")
+    with translation.override(FamilySettings.load().default_language or settings.LANGUAGE_CODE):
+        offline_document = render_to_string("economy/pwa_offline.html")
+    response = render(
+        request, "economy/service-worker.js", {"offline_document": offline_document},
+        content_type="application/javascript",
+    )
     response["Service-Worker-Allowed"] = "/"
     response["Cache-Control"] = "no-store, no-cache, must-revalidate"
     return response

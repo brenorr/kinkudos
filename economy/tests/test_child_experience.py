@@ -161,7 +161,7 @@ class ChildExperienceTests(TestCase):
         self.assertEqual(content.count("data-child-settings-accordion"), 1)
         self.assertCountEqual(
             re.findall(r'data-settings-panel="([^"]+)"', content),
-            ["experience", "world", "avatar", "birthday", "pin"],
+            ["experience", "notifications", "world", "avatar", "birthday", "pin"],
         )
         self.assertContains(response, 'id="nustatymai"')
         self.assertContains(response, 'id="gimtadienis"')
@@ -173,7 +173,7 @@ class ChildExperienceTests(TestCase):
         self.assertNotContains(response, "⌫")
         self.assertContains(response, reverse("child_set_theme"))
         self.assertContains(response, reverse("child_set_avatar"))
-        self.assertEqual(content.count('class="child-settings-acc"'), 5)
+        self.assertEqual(content.count('class="child-settings-acc"'), 6)
         self.assertEqual(content.count('class="theme-choice-check"'), 8)
         self.assertIsNone(
             re.search(r'<details class="child-settings-acc"[^>]*\sopen(?:\s|>)', content)

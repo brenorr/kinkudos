@@ -53,6 +53,7 @@
 <nav class="tabbar" aria-label="{% translate 'Sections' %}">
   <a href="#darbai">{{ child.theme|theme_text:"nav_tasks" }}</a><a href="#prizai">{{ child.theme|theme_text:"nav_rewards" }}</a><a href="#virtual-shop">{% translate "Virtual shop" %}</a>{% if goals %}<a href="#tikslai">{{ child.theme|theme_text:"nav_goals" }}</a>{% endif %}<a href="#istorija">{{ child.theme|theme_text:"nav_history" }}</a>
   <a href="#experience-preferences">{% translate "Appearance and comfort" %}</a>
+  <a href="#notification-preferences">{% translate "Notifications" %}</a>
 </nav>
 
 <section id="darbai" class="content-section">
@@ -517,6 +518,23 @@
             {% if field.name != "quiet_mode" %}
               <div>{{ field.label_tag }}{{ field }}</div>
             {% endif %}
+          {% endfor %}
+          <button class="button button-secondary" type="submit">{% translate "Save preferences" %}</button>
+        </form>
+      </div>
+    </details>
+    <details class="child-settings-acc" name="child-settings" id="notification-preferences" data-settings-panel="notifications">
+      <summary>
+        <span class="child-settings-acc-icon" aria-hidden="true"><svg class="action-icon"><use href="#icon-bell"></use></svg></span>
+        <span class="child-settings-acc-title">{% translate "Notifications" %}</span>
+        <span class="child-settings-acc-chevron" aria-hidden="true">▾</span>
+      </summary>
+      <div class="child-settings-acc-body">
+        <p>{% translate "These preferences apply to your profile. Use the bell to turn on notifications for this device. A shared browser sends push notifications to one profile at a time." %}</p>
+        <form method="post" action="{% url 'child_set_notifications' %}" class="stack-form">
+          {% csrf_token %}
+          {% for field in notification_form %}
+            <div class="checkbox-field">{{ field }}{{ field.label_tag }}</div>
           {% endfor %}
           <button class="button button-secondary" type="submit">{% translate "Save preferences" %}</button>
         </form>

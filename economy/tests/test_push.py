@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.utils.translation import override
 from py_vapid import Vapid
 
+from economy.consequences import send_guardian_message
 from economy.models import (
     AssignedTask,
     AssignedTaskBatch,
@@ -117,6 +118,34 @@ class ChildDecisionPushTests(SyncPushDeliveryMixin, TestCase):
             p256dh="parent-key",
             auth="parent-auth",
         )
+
+    @patch("economy.push.webpush")
+    def test_guardian_messages_respect_profile_and_remain_in_the_app(self, webpush):
+        from uuid import uuid4
+
+        session = self.client.session
+        session["child_id"] = self.child.pk
+        session.save()
+        self.client.post(reverse("child_set_notifications"), {"push_reviews": "on"})
+        self.child.refresh_from_db()
+        self.other_child.refresh_from_db()
+        self.assertFalse(self.child.push_messages)
+        self.assertTrue(self.child.push_reviews)
+        self.assertTrue(self.other_child.push_messages)
+        send_guardian_message(
+            child=self.child, actor=self.parent, token=uuid4(), text="Leia no painel.",
+        )
+        webpush.assert_not_called()
+        self.assertContains(self.client.get(reverse("child_guardian_wall")), "Leia no painel.")
+
+        token = uuid4()
+        for _ in range(2):
+            send_guardian_message(
+                child=self.other_child, actor=self.parent, token=token, text="Mensagem particular.",
+            )
+        webpush.assert_called_once()
+        self.assertEqual(webpush.call_args.kwargs["subscription_info"]["endpoint"], "https://push.example/child_two")
+        self.assertNotIn("Mensagem particular.", json.loads(webpush.call_args.kwargs["data"])["body"])
 
     @patch("economy.push.webpush")
     def test_assigned_task_notification_uses_child_theme(self, webpush):
@@ -449,6 +478,30 @@ class PushSubscriptionValidationTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertTrue(PushSubscription.objects.filter(child=self.child).exists())
+
+    @override_settings(DEVICE_PAIRING_REQUIRED=False)
+    def test_shared_subscription_status_and_unsubscribe_are_scoped_to_the_profile(self):
+        endpoint = "https://push.example.test/shared"
+        self.assertEqual(self.subscribe_parent(endpoint).status_code, 200)
+        body = {"endpoint": endpoint}
+        session = self.client.session
+        session["child_id"] = self.child.pk
+        session.save()
+        status = reverse("child_push_status")
+        unsubscribe = reverse("child_push_unsubscribe")
+        self.assertEqual(self.client.post(status, body, content_type="application/json").json(), {"enabled": False})
+        self.client.post(unsubscribe, body, content_type="application/json")
+        self.assertTrue(PushSubscription.objects.filter(user=self.parent, endpoint=endpoint).exists())
+
+        self.assertEqual(self.client.post(
+            reverse("child_push_subscribe"), self.payload(endpoint), content_type="application/json",
+        ).status_code, 200)
+        self.assertEqual(self.client.post(status, body, content_type="application/json").json(), {"enabled": True})
+        self.assertEqual(self.client.post(
+            reverse("push_status"), body, content_type="application/json",
+        ).json(), {"enabled": False})
+        self.client.post(unsubscribe, body, content_type="application/json")
+        self.assertFalse(PushSubscription.objects.filter(endpoint=endpoint).exists())
 
 
 class InactiveParentPushTests(SyncPushDeliveryMixin, TestCase):

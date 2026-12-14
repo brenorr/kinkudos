@@ -726,6 +726,18 @@ class ExperiencePreferencesForm(StyledFormMixin, forms.ModelForm):
         }
 
 
+class ChildNotificationForm(StyledFormMixin, forms.ModelForm):
+    class Meta:
+        model = ChildProfile
+        fields = ("push_messages", "push_reviews", "push_reminders", "push_celebrations")
+        labels = {
+            "push_messages": _("Guardian messages and replies"),
+            "push_reviews": _("Reviews and decisions"),
+            "push_reminders": _("Assignments and reminders"),
+            "push_celebrations": _("Celebrations and gifts"),
+        }
+
+
 class CharacterClassForm(StyledFormMixin, forms.Form):
     character_class = forms.ChoiceField(
         label=_("Character class"), choices=[("", _("Choose a class")), *CharacterClass.choices],
