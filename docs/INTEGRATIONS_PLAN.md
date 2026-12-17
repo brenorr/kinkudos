@@ -45,6 +45,11 @@ O arquivo usa **Rotina familiar** por padrão. O responsável pode incluir títu
 
 ## 3. API documentada e Home Assistant
 
+A API `GET /api/v1/pending-requests/` retorna a contagem da fila parental.
+O administrador emite e revoga credenciais em **Configurações → Tokens de integração**.
+Cada token expira em 90 dias e permite até 60 consultas por minuto.
+O piloto usa um sensor REST com o token em `secrets.yaml`. [Contrato OpenAPI](pending-requests.openapi.yaml) · [Configuração do piloto](HOME_ASSISTANT.md)
+
 - Propor uma API versionada com um primeiro recurso de leitura para a contagem de pendências parentais. Usar as mesmas regras de contagem do painel e publicar contrato OpenAPI, códigos de resposta e exemplos sintéticos. Manter poucas informações na resposta para que a contagem possa ser usada em painéis ou automações domésticas.
 - Configurar a integração em sessão autenticada de responsável administrador. Emitir um token exclusivo com escopo de leitura, validade, revogação e armazenamento do verificador em vez do token em claro. Impor limites de consulta e registrar operações administrativas sem credenciais ou conteúdo infantil. As ações de missão, aprovação e economia continuam nos fluxos autenticados que já as validam.
 - Testar como sensor REST do Home Assistant usando acesso privado ao KinKudos e segredo próprio no Home Assistant. Um caso inicial é exibir no painel doméstico a quantidade de solicitações aguardando um responsável. Validar contagem zero, credencial revogada, indisponibilidade e recuperação sem confundir falha de conexão com ausência de pendências. [Sensor REST do Home Assistant](https://www.home-assistant.io/integrations/sensor.rest/)

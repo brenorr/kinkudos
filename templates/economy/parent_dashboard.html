@@ -1260,6 +1260,9 @@
     {% endif %}
   </article>
   </details>
+    {% if user.is_staff and not is_caregiver %}
+      <p><a class="button button-secondary" href="{% url 'parent_integration_tokens' %}">{% translate "Integration tokens" %}</a></p>
+    {% endif %}
     <details class="settings-section parent-accordion" data-backup-section data-backup-status-url="{% url 'parent_backup_status' %}" data-label-provider="{% translate 'Provider' %}" data-label-repository="{% translate 'Repository' %}" data-label-last-success="{% translate 'Last successful backup' %}" data-label-last-check="{% translate 'Last integrity check' %}">
       <summary><span class="settings-summary-copy"><span class="settings-summary-label">{% translate "Backups" %}</span><small class="settings-summary-description">{% translate "Protect the family database and uploaded photos." %}</small></span>
         <span class="service-status settings-summary-status service-status-bad" data-backup-summary>

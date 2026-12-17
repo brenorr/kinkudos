@@ -418,6 +418,7 @@ class AttemptCounter(models.Model):
         CAREGIVER_INVITE_PARENT = "caregiver_invite_parent", _("Caregiver invite by parent")
         CAREGIVER_PIN_PROFILE = "caregiver_pin_profile", _("Caregiver PIN by profile")
         CAREGIVER_PIN_IP = "caregiver_pin_ip", _("Caregiver PIN by IP")
+        PENDING_API_TOKEN = "pending_api_token", _("Pending API by token")
 
     scope = models.CharField(max_length=32, choices=Scope.choices)
     key_hash = models.CharField(max_length=64)
@@ -440,6 +441,8 @@ class SecurityAuditEvent(models.Model):
         DEVICE_REVOKED = "device_revoked", _("Child device revoked")
         ALL_DEVICES_REVOKED = "all_devices_revoked", _("All child devices revoked")
         NETWORK_POLICY_CHANGED = "network_policy_changed", _("Network access changed")
+        INTEGRATION_TOKEN_CREATED = "integration_token_created", _("Integration token created")
+        INTEGRATION_TOKEN_REVOKED = "integration_token_revoked", _("Integration token revoked")
 
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -454,6 +457,15 @@ class SecurityAuditEvent(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-pk"]
+
+
+class PendingRequestsToken(models.Model):
+    label = models.CharField(max_length=80)
+    digest = models.CharField(max_length=64, unique=True, editable=False)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    revoked_at = models.DateTimeField(null=True, blank=True)
 
 
 class CharacterClass(models.TextChoices):

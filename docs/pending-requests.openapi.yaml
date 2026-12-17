@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: KinKudos Pending Requests
+  version: 1.0.0
+paths:
+  /api/v1/pending-requests/:
+    get:
+      operationId: getPendingRequests
+      summary: Read the parent dashboard's pending request count
+      security:
+        - integrationToken: []
+      responses:
+        "200":
+          description: Current count
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [pending_count]
+                additionalProperties: false
+                properties:
+                  pending_count:
+                    type: integer
+                    minimum: 0
+              example:
+                pending_count: 2
+        "302":
+          description: The installation is awaiting setup.
+        "401":
+          description: Missing, invalid, expired or revoked integration token
+          headers:
+            WWW-Authenticate:
+              schema:
+                type: string
+                example: Bearer
+          content:
+            application/json:
+              example:
+                error: unauthorized
+        "403":
+          description: The installation's network access policy denied the request.
+        "429":
+          description: Token exceeded 60 requests in the current minute.
+          headers:
+            Retry-After:
+              schema:
+                type: integer
+          content:
+            application/json:
+              example:
+                error: rate_limited
+components:
+  securitySchemes:
+    integrationToken:
+      type: http
+      scheme: bearer

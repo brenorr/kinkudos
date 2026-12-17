@@ -1,0 +1,48 @@
+{% extends "economy/base.html" %}
+{% load i18n l10n %}
+{% block title %}{% translate "Integration tokens" %} · KinKudos{% endblock %}
+{% block content %}
+<div class="guardian-workspace">
+  <nav class="guardian-actions">
+    <a class="button button-secondary" href="{% url 'parent_dashboard' %}#parent-settings">{% translate "Back to settings" %}</a>
+  </nav>
+  <h1>{% translate "Integration tokens" %}</h1>
+  <section class="panel">
+    <p>{% translate "Tokens can read the pending request count and expire after 90 days." %}</p>
+    {% if secret %}
+      <div class="notice-block notice-info">
+        <label for="integration-token">{% translate "Copy this token now. It is shown only once." %}</label>
+        <input class="field-control" id="integration-token" type="text" readonly value="{{ secret }}" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+    {% endif %}
+    <form class="stack-form" method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="button button-primary" type="submit">{% translate "Create token" %}</button>
+    </form>
+  </section>
+  {% if tokens %}
+    <section class="panel">
+      <h2>{% translate "Issued tokens" %}</h2>
+      <ul class="guardian-links">
+        {% for token in tokens %}
+          <li>
+            <strong>{{ token.label }}</strong>
+            {% if token.revoked_at %}
+              <p>{% translate "Revoked" %}</p>
+            {% else %}
+              <p>{% translate "Expires at" %} {{ token.expires_at|date:"SHORT_DATETIME_FORMAT" }}</p>
+              {% if token.expires_at > now %}
+                <form method="post" action="{% url 'parent_revoke_integration_token' token.pk %}">
+                  {% csrf_token %}
+                  <button class="button button-secondary" type="submit">{% translate "Revoke token" %}</button>
+                </form>
+              {% endif %}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

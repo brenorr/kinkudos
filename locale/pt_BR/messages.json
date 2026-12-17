@@ -2099,5 +2099,17 @@
   "Download calendar (.ics)": "Baixar calendário (.ics)",
   "There are no assigned missions in this date range.": "Nenhuma missão atribuída neste período.",
   "Family routine": "Rotina familiar",
-  "Due: %(title)s": "Prazo: %(title)s"
+  "Due: %(title)s": "Prazo: %(title)s",
+  "Integration tokens": "Tokens de integração",
+  "Token name": "Nome do token",
+  "Tokens can read the pending request count and expire after 90 days.": "Os tokens permitem consultar a contagem de pendências e expiram em 90 dias.",
+  "Copy this token now. It is shown only once.": "Copie este token agora. Ele é exibido uma única vez.",
+  "Create token": "Criar token",
+  "Issued tokens": "Tokens emitidos",
+  "Revoked": "Revogado",
+  "Expires at": "Expira em",
+  "Revoke token": "Revogar token",
+  "Integration token created": "Token de integração criado",
+  "Integration token revoked": "Token de integração revogado",
+  "Pending API by token": "API de pendências por token"
 }

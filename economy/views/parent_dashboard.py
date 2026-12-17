@@ -303,7 +303,7 @@ def _pending_request_revision(pending_requests):
     )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
-def _parent_pending_state_data(request=None):
+def pending_requests_for_scope(request=None):
     children = list(accessible_children_qs(request) if request is not None else ChildProfile.objects.filter(is_active=True))
     child_ids = [child.pk for child in children]
     goals = list(
@@ -322,9 +322,13 @@ def _parent_pending_state_data(request=None):
     goals_by_child = {child.pk: [] for child in children}
     for goal in goals:
         goals_by_child.setdefault(goal.child_id, []).append(goal)
-    pending_requests = _pending_request_items(
+    return _pending_request_items(
         goals_by_child, child_ids=child_ids, include_achievements=getattr(request, "caregiver", None) is None,
     )
+
+
+def _parent_pending_state_data(request=None):
+    pending_requests = pending_requests_for_scope(request)
     return pending_requests, _pending_request_revision(pending_requests)
 
 def _pending_requests_fragment(request, pending_requests, pending_revision):

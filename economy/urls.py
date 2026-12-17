@@ -125,6 +125,11 @@ from .views import campaigns as campaign_views
 from .views import guardians as guardian_views
 from .views import pets as pet_views
 from .views.character import child_change_equipment, child_character, child_preview_cosmetic
+from .views.integrations import (
+    parent_integration_tokens,
+    parent_revoke_integration_token,
+    pending_requests_api,
+)
 from .views.parent_export import parent_calendar_export, parent_history_export
 
 
@@ -327,6 +332,13 @@ urlpatterns = [
     path("child/pin/", child_change_pin, name="child_change_pin"),
     path("child/avatar/", child_set_avatar, name="child_set_avatar"),
     path("parents/", parent_dashboard, name="parent_dashboard"),
+    path("api/v1/pending-requests/", pending_requests_api, name="pending_requests_api"),
+    path("parents/settings/integrations/", parent_integration_tokens, name="parent_integration_tokens"),
+    path(
+        "parents/settings/integrations/<int:token_id>/revoke/",
+        parent_revoke_integration_token,
+        name="parent_revoke_integration_token",
+    ),
     path("parents/history/export/", parent_history_export, name="parent_history_export"),
     path("parents/calendar/export/", parent_calendar_export, name="parent_calendar_export"),
     path("parents/adventures/", campaign_views.parent_campaigns, name="parent_campaigns"),

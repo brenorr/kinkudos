@@ -1492,6 +1492,9 @@ msgstr "Copiar"
 msgid "Copy link"
 msgstr "Copiar link"
 
+msgid "Copy this token now. It is shown only once."
+msgstr "Copie este token agora. Ele é exibido uma única vez."
+
 msgid "Copying"
 msgstr "Copiar"
 
@@ -1581,6 +1584,9 @@ msgstr "Crie a primeira ocorrência antes de adicionar outra."
 
 msgid "Create the first parent administrator account. Email setup is optional and can be configured later in Settings."
 msgstr "Crie a primeira conta de responsável com permissão de administrador. Você pode configurar o e-mail depois, em Configurações."
+
+msgid "Create token"
+msgstr "Criar token"
 
 msgid "Create your PIN"
 msgstr "Crie seu PIN"
@@ -2116,6 +2122,9 @@ msgstr "Experimenta misturas e inventa ferramentas."
 msgid "Expired"
 msgstr "Expirado"
 
+msgid "Expires at"
+msgstr "Expira em"
+
 msgid "Explorer"
 msgstr "Exploradora"
 
@@ -2629,6 +2638,15 @@ msgstr "Instalar para notificações"
 msgid "Instructions"
 msgstr "Instruções"
 
+msgid "Integration token created"
+msgstr "Token de integração criado"
+
+msgid "Integration token revoked"
+msgstr "Token de integração revogado"
+
+msgid "Integration tokens"
+msgstr "Tokens de integração"
+
 msgid "Intentional damage"
 msgstr "Dano intencional"
 
@@ -2649,6 +2667,9 @@ msgstr "Mestre do inventário"
 
 msgid "Invite link:"
 msgstr "Ligação para convites:"
+
+msgid "Issued tokens"
+msgstr "Tokens emitidos"
 
 msgid "It costs %(cost)s earned %(unit)s. Your points may go up by up to 150, stay the same, or go down by up to 50. The result cannot reduce your balance below your credit limit."
 msgstr "O cartão custa %(cost)s %(unit)s que você ganhou. Você pode ganhar até 150 pontos, perder até 50 pontos ou ficar com o mesmo saldo. O resultado não pode deixar seu saldo abaixo do limite de crédito."
@@ -3652,6 +3673,9 @@ msgstr "Penalidade “%(penalty)s” atribuída a %(name)s."
 msgid "Pending"
 msgstr "Pendente"
 
+msgid "Pending API by token"
+msgstr "API de pendências por token"
+
 msgid "Pending Verification..."
 msgstr "Verificação pendente..."
 
@@ -4287,6 +4311,12 @@ msgstr "Revogar todos os dispositivos"
 
 msgid "Revoke child access for this device?"
 msgstr "Revogar o acesso das crianças a este dispositivo?"
+
+msgid "Revoke token"
+msgstr "Revogar token"
+
+msgid "Revoked"
+msgstr "Revogado"
 
 msgid "Reward"
 msgstr "Recompensa"
@@ -5614,6 +5644,9 @@ msgstr "Histórico do 'Token'"
 msgid "Token history is empty."
 msgstr "A história do 'token' está vazia."
 
+msgid "Token name"
+msgstr "Nome do token"
+
 msgid "Token shop"
 msgstr "Loja Token"
 
@@ -5625,6 +5658,9 @@ msgstr "As transações de 'Token' não podem ser apagadas."
 
 msgid "Tokens"
 msgstr "Tokens"
+
+msgid "Tokens can read the pending request count and expire after 90 days."
+msgstr "Os tokens permitem consultar a contagem de pendências e expiram em 90 dias."
 
 msgid "Too many PIN attempts. Try again later."
 msgstr "Muitas tentativas de PIN. Tenta outra vez mais tarde."

@@ -703,9 +703,9 @@ restauração e a exportação de rotinas para calendário. A API de leitura e o
 piloto no Home Assistant vêm a seguir. Webhooks e canais adicionais dependem
 de um caso de uso confirmado.
 
-- [ ] API documentada.
+- [x] API documentada para leitura de pendências parentais.
 - [ ] Webhooks.
-- [ ] Integração com Home Assistant.
+- [x] Piloto de sensor de pendências no Home Assistant.
 - [x] Exportação de missões atribuídas para calendário iCalendar.
 - [ ] Notificações externas.
 - [ ] Integração opcional com assistentes de voz.
